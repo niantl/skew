@@ -1,0 +1,12 @@
+2026-12-25T20:46:42+00:00
+   Compiling skew v0.1.0 (/home/user/skew)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.87s
+     Running unittests src/lib.rs (target/debug/build/skew/e942e2fde8ce3686/out/skew-e942e2fde8ce3686)
+
+running 2 tests
+test run::database::docker_tests::clones ... ok
+test run::session::docker_tests::nothing_is_left_for_the_next_process ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 175 filtered out; finished in 134.00s
+
+exit code 0

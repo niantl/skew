@@ -67,6 +67,13 @@ impl<T> PerVersion<T> {
             Version::V2 => &self.v2,
         }
     }
+
+    pub fn get_mut(&mut self, version: Version) -> &mut T {
+        match version {
+            Version::V1 => &mut self.v1,
+            Version::V2 => &mut self.v2,
+        }
+    }
 }
 
 #[derive(Debug, Clone, Deserialize)]
@@ -130,15 +137,34 @@ pub struct Request {
     pub method: String,
     pub path: String,
     pub json: Option<Value>,
+    #[serde(default)]
+    pub headers: BTreeMap<String, String>,
 }
 
 #[derive(Debug, Clone, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Capture {
-    pub path: String,
+    /// Exactly one of `path`, `header` and `cookie` says where the value is.
+    pub path: Option<String>,
+    pub header: Option<String>,
+    pub cookie: Option<String>,
     pub identity: Option<String>,
-    #[serde(default)]
-    pub secret: bool,
+    secret: Option<bool>,
+}
+
+impl Capture {
+    /// What comes from a header is a secret unless the file says otherwise.
+    pub fn is_secret(&self) -> bool {
+        self.secret.unwrap_or(self.path.is_none())
+    }
+}
+
+/// A service that both versions need, such as a cache. It is new in every schedule, and reached by its name.
+#[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Support {
+    /// Runs in the container until it succeeds.
+    pub ready: Vec<String>,
 }
 
 #[derive(Debug, Clone, Deserialize)]
@@ -223,6 +249,7 @@ pub struct Scenario {
     pub compose: PathBuf,
     pub versions: PerVersion<App>,
     pub schema: PerVersion<ServiceCommand>,
+    pub support_services: BTreeMap<String, Support>,
     pub rollout: Rollout,
     pub setup: Vec<Operation>,
     pub operations: Vec<Operation>,

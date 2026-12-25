@@ -88,3 +88,14 @@ Uses the fallback the plan gives for P1. On the owner's computer, three tries ea
 - `Resource` also has `Image`, because built images must be cleaned up too.
 - `skew validate` and `skew up` are new commands. The plan's tests need a real process that loads a scenario, and one that
   holds a session.
+
+## J. Reused containers, failed migrations, sampling
+
+- [ADR 012](adr/012-reuse-read-only-containers.md): a `read_only` service without `tmpfs` or volumes gets a new process per schedule, not a new container.
+- [ADR 013](adr/013-failed-migration-can-be-a-divergence.md): a migration that fails only after traffic, every time, is a divergence.
+- P9-T3 names 110 repositories as the population. `bench/protocol/selection.md`, frozen later in `protocol-v1`, defines another one: a GitHub search
+  sorted by a hash. The frozen text applies.
+- Failures are confirmed after the exploration and not right after each schedule, because several workers run schedules at once. The number of
+  reruns is the same. After a time limit, what was found is still confirmed. After Ctrl+C it isn't, so it is reported as inconclusive.
+- `skew plan --orders` is new. It prints the orders and fixed scenarios of the protocol, so that saved results can be scored for them.
+- Request headers in a scenario are new. Without them a captured cookie couldn't be sent (P7-T4).

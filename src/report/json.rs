@@ -101,6 +101,17 @@ pub fn report(e: &Experiment, s: &Scenario, times: Times, seed: Option<u64>) -> 
             "schedule": text::print(t.plan.explored(s)),
             "why": redact::redact_text(&why.to_string(), &secrets),
         })).collect::<Vec<_>>(),
+        // Every schedule in the order it ran, so that other orders can be scored without running them.
+        "runs": e.schedules.iter().map(|j| json!({
+            "schedule": text::print(j.trace.plan.explored(s)),
+            "outcome": j.trace.plan.kind.outcome(),
+            "valid": j.trace.is_valid(),
+            "inconclusive": is_inconclusive(&j.judgement),
+            "findings": j.judgement.findings().iter().map(|f| json!({
+                "class": f.class, "identity": f.signature, "downstream": f.downstream,
+            })).collect::<Vec<_>>(),
+            "ms": j.trace.timings.iter().map(|t| t.ms).sum::<u64>(),
+        })).collect::<Vec<_>>(),
         "rules": s.rules.iter().enumerate().map(|(n, r)| {
             let count = e.uses.get(n).copied().unwrap_or_default();
             json!({"kind": r.kind.name(), "op": r.op, "path": r.path.to_string(), "reason": r.reason, "used": count.used, "hidden": count.hidden})
@@ -174,6 +185,9 @@ mod tests {
         let e = Experiment::run(&mut Leaky(Fake(app)), &s, [plan], &options(true));
         assert_eq!(e.groups.len(), 2);
         let value = report(&e, &s, Times::default(), None);
+        assert_eq!(value["runs"].as_array().unwrap().len(), 1);
+        assert_eq!(value["runs"][0]["schedule"], steps);
+        assert_eq!(value["runs"][0]["findings"].as_array().unwrap().len(), 2);
         for field in ["legal", "executed", "coverage", "valid", "inconclusive"] {
             assert!(
                 value["schedules"].get(field).is_some_and(|v| !v.is_null()),

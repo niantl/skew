@@ -7,7 +7,9 @@ pub mod docker;
 pub mod execute;
 pub mod http;
 pub mod journal;
+pub mod pool;
 pub mod process;
+mod reuse;
 pub mod session;
 #[cfg(all(test, feature = "docker-tests"))]
 mod testing;
@@ -25,6 +27,20 @@ use journal::JournalError;
 pub trait Execute {
     /// Returns a trace even when something fails, so that a failure can't be lost.
     fn execute(&mut self, s: &Scenario, plan: &RunPlan) -> Trace;
+
+    /// Runs plans until `each` returns `false`. `each` gets the traces in the order of the plans.
+    fn execute_all(
+        &mut self,
+        s: &Scenario,
+        plans: &[RunPlan],
+        each: &mut dyn FnMut(Trace) -> bool,
+    ) {
+        for plan in plans {
+            if !each(self.execute(s, plan)) {
+                break;
+            }
+        }
+    }
 
     /// Whether an app that can't diverge passes the no-transition check here.
     fn self_test(&mut self) -> Result<bool, String>;

@@ -88,20 +88,33 @@ impl Bindings {
         })
     }
 
-    fn capture(&mut self, op: &Operation, body: &Body) {
-        let Body::Json(body) = body else { return };
+    fn capture(&mut self, op: &Operation, headers: &http::HeaderMap, body: &Body) {
         for (name, capture) in &op.capture {
-            let value = JsonPath::parse(&capture.path)
-                .ok()
-                .and_then(|p| p.get(body).cloned());
+            let from_body = capture.path.as_ref().and_then(|path| match body {
+                Body::Json(body) => JsonPath::parse(path).ok()?.get(body).cloned(),
+                _ => None,
+            });
+            let header = |name: &String| Some(headers.get(name)?.to_str().ok()?.to_string());
+            let value = from_body
+                .or_else(|| capture.header.as_ref().and_then(header).map(Value::from))
+                .or_else(|| Some(cookie(headers, capture.cookie.as_ref()?)?.into()));
             if let Some(value) = value.filter(|v| !v.is_null()) {
-                if capture.secret {
+                if capture.is_secret() {
                     self.secrets.push(plain(&value));
                 }
                 self.values.insert(name.clone(), value);
             }
         }
     }
+}
+
+/// The value that the answer gives this cookie. The last one counts, as in a browser.
+fn cookie(headers: &http::HeaderMap, name: &str) -> Option<String> {
+    let all = headers.get_all("Set-Cookie").iter();
+    all.rev()
+        .filter_map(|h| h.to_str().ok()?.split(';').next()?.split_once('='))
+        .find(|(n, _)| n.trim() == name)
+        .map(|(_, value)| value.trim().to_string())
 }
 
 fn plain(value: &Value) -> String {
@@ -132,6 +145,11 @@ pub fn prepare(op: &Operation, v: Version, bindings: &Bindings) -> Result<SentRe
             .as_ref()
             .map(|j| bindings.fill_json(j))
             .transpose()?,
+        headers: request
+            .headers
+            .iter()
+            .map(|(name, value)| Ok((name.clone(), bindings.fill(value, str::to_string)?)))
+            .collect::<Result<_, String>>()?,
     })
 }
 
@@ -154,9 +172,12 @@ pub fn perform(
         .build()
         .into();
     let transport = |e: &dyn std::fmt::Display| HttpFailure::Transport(e.to_string());
-    let builder = http::Request::builder()
+    let mut builder = http::Request::builder()
         .method(request.method.as_str())
         .uri(format!("{base}{}", request.path));
+    for (name, value) in &request.headers {
+        builder = builder.header(name, value);
+    }
     let sent = match &request.json {
         None => agent.run(builder.body(()).map_err(|e| transport(&e))?),
         Some(json) => {
@@ -178,7 +199,7 @@ pub fn perform(
         .read_to_vec()
         .map_err(failure)?;
     let body = body(bytes, is_json);
-    bindings.capture(op, &body);
+    bindings.capture(op, response.headers(), &body);
     Ok(OpOutcome::Response {
         status: response.status().as_u16(),
         body,
@@ -274,6 +295,36 @@ mod tests {
             OpOutcome::Response { status, body } => (status, body),
             other => panic!("{other:?}"),
         }
+    }
+
+    #[test]
+    fn cookies_and_headers_are_captured_as_secrets() {
+        let mut s = example();
+        let capture = json!({
+            "session": {"cookie": "sid"}, "csrf": {"header": "X-CSRF"}, "page": {"header": "X-Page", "secret": false},
+            "gone": {"cookie": "nope"},
+        });
+        s.setup[0].capture = serde_json::from_value(capture).unwrap();
+        let mut bindings = Bindings::new(&s);
+        let mut headers = http::HeaderMap::new();
+        for (name, value) in [
+            ("set-cookie", "sid=old; Path=/"),
+            ("set-cookie", "other=1"),
+            ("set-cookie", "sid=a=b; HttpOnly"),
+            ("x-csrf", "c1"),
+            ("x-page", "7"),
+        ] {
+            headers.append(name, value.parse().unwrap());
+        }
+        // The body is no JSON, which doesn't matter here.
+        bindings.capture(&s.setup[0], &headers, &Body::Empty);
+        assert_eq!(bindings.secrets, ["c1", "a=b"]);
+        let mut op = s.setup[0].clone();
+        op.request.headers = [("Cookie".to_string(), "sid={session}; p={page}".to_string())].into();
+        let sent = prepare(&op, Version::V1, &bindings).unwrap();
+        assert_eq!(sent.headers["Cookie"], "sid=a=b; p=7");
+        op.request.headers = [("Cookie".to_string(), "{gone}".to_string())].into();
+        assert_eq!(prepare(&op, Version::V1, &bindings).unwrap_err(), "gone");
     }
 
     #[test]

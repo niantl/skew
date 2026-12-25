@@ -14,7 +14,7 @@ use crate::replay::{self, ReplayError, Verdict};
 use crate::report::{Times, json, terminal};
 use crate::run::clean::{self, RunState};
 use crate::run::compose::{self, ComposeError};
-use crate::run::execute::Runner;
+use crate::run::pool::{self, Pool};
 use crate::run::session::Session;
 use crate::scenario::{self, Outcome, Scenario, ScenarioError, Version};
 use crate::schedule::fixed::fixed;
@@ -46,6 +46,9 @@ enum Command {
         /// Show every schedule.
         #[arg(long)]
         all: bool,
+        /// Print the exploration orders of the evaluation protocol as JSON
+        #[arg(long)]
+        orders: bool,
     },
     /// Run a saved finding again.
     Replay { file: PathBuf },
@@ -84,6 +87,9 @@ struct CheckArgs {
     /// Start no new schedule after this many minutes.
     #[arg(long, value_parser = clap::value_parser!(u32).range(1..))]
     max_minutes: Option<u32>,
+    /// Schedules to run at the same time, each on its own database server; by default as many as fit in memory
+    #[arg(long, value_parser = clap::value_parser!(u32).range(1..=8))]
+    workers: Option<u32>,
     /// Exit with 2 if a limit left schedules out.
     #[arg(long)]
     require_complete: bool,
@@ -136,7 +142,12 @@ fn run(command: Command) -> anyhow::Result<i32> {
             Ok(OK)
         }
         Command::Check(args) => check(&args),
-        Command::Plan { scenario, all } => show_plan(&scenario, all),
+        Command::Plan {
+            scenario,
+            orders: true,
+            ..
+        } => show_orders(&scenario),
+        Command::Plan { scenario, all, .. } => show_plan(&scenario, all),
         Command::Replay { file } => replay(&file),
         Command::Up { scenario, version } => up(&scenario, version).map(|()| OK),
         Command::Clean { apply } => clean(apply).map(|()| OK),
@@ -160,7 +171,7 @@ fn parse_outcome(text: &str) -> Result<Outcome, String> {
 }
 
 /// Starts a runner that ends after the current step at the first Ctrl+C, and at once at the second.
-fn runner(s: &Scenario) -> anyhow::Result<Runner> {
+fn runner(s: &Scenario, workers: usize) -> anyhow::Result<Pool> {
     let services = compose::resolve(s)?;
     let stop = Arc::new(AtomicBool::new(false));
     let flag = stop.clone();
@@ -170,7 +181,7 @@ fn runner(s: &Scenario) -> anyhow::Result<Runner> {
         }
         eprintln!("stopping and cleaning up; press Ctrl+C again to exit at once");
     })?;
-    Ok(Runner::start(s, services, Path::new(RUNS), stop)?)
+    Ok(Pool::start(s, &services, Path::new(RUNS), &stop, workers)?)
 }
 
 fn check(args: &CheckArgs) -> anyhow::Result<i32> {
@@ -222,13 +233,16 @@ fn check(args: &CheckArgs) -> anyhow::Result<i32> {
             .map(|m| Duration::from_secs(60 * u64::from(m))),
         attribute: !args.no_attribution,
     };
-    let mut runner = runner(&s)?;
+    let workers = args
+        .workers
+        .map_or_else(|| pool::default_workers(&s), |n| n as usize);
+    let mut runner = runner(&s, workers)?;
     let setup = started.elapsed();
     let experiment = Experiment::run(&mut runner, &s, plans, &options);
     let folder = runner.folder().to_path_buf();
     let mut saved = Vec::new();
     if !experiment.groups.is_empty() {
-        let images = runner.session.image_layers()?;
+        let images = runner.image_layers()?;
         for (n, group) in experiment.groups.iter().enumerate() {
             let file = folder.join(format!("finding-{}.json", n + 1));
             let trace = &experiment.schedules[group.first].trace;
@@ -243,12 +257,14 @@ fn check(args: &CheckArgs) -> anyhow::Result<i32> {
             saved.push(file);
         }
     }
-    timings(&experiment, runner.finish()?);
+    let stages = timings(&experiment, runner.finish()?);
     let times = Times {
         setup,
         total: started.elapsed(),
     };
-    let json = json::report(&experiment, &s, times, seed);
+    let mut json = json::report(&experiment, &s, times, seed);
+    json["stages"] = stages;
+    json["workers"] = workers.into();
     write_private(
         &folder.join("report.json"),
         &serde_json::to_vec_pretty(&json)?,
@@ -265,6 +281,36 @@ fn check(args: &CheckArgs) -> anyhow::Result<i32> {
     } else {
         code
     })
+}
+
+/// The orders and seeds that the evaluation protocol fixes, so that saved results can be scored for each of them.
+fn show_orders(path: &Path) -> anyhow::Result<i32> {
+    const SEEDS: std::ops::RangeInclusive<u64> = 1..=20;
+    let s = scenario::load(path)?;
+    let mut all = Vec::new();
+    for outcome in s.rollout.outcomes.clone() {
+        all.extend(schedules(&s, outcome)?);
+    }
+    let name =
+        |p: &plan::RunPlan| serde_json::json!([p.kind.outcome(), text::print(p.explored(&s))]);
+    let names = |plans: &[plan::RunPlan]| plans.iter().map(name).collect::<Vec<_>>();
+    let random: std::collections::BTreeMap<_, _> = SEEDS
+        .map(|seed| {
+            let ordered = order::order(all.clone(), &Order::Random { seed });
+            (seed.to_string(), names(&ordered.plans))
+        })
+        .collect();
+    let fixed: std::collections::BTreeMap<_, _> =
+        fixed(&s).iter().map(|(id, p)| (*id, name(p))).collect();
+    let value = serde_json::json!({
+        "scenario": s.name,
+        "exhaustive": names(&all),
+        "systematic": names(&order::order(all.clone(), &Order::Systematic).plans),
+        "random": random,
+        "fixed": fixed,
+    });
+    println!("{value}");
+    Ok(OK)
 }
 
 fn show_plan(path: &Path, all: bool) -> anyhow::Result<i32> {
@@ -303,9 +349,9 @@ fn replay(path: &Path) -> anyhow::Result<i32> {
     let started = Instant::now();
     let file = replay::load(path)?;
     let s = scenario::load(&file.scenario)?;
-    let mut runner = runner(&s)?;
+    let mut runner = runner(&s, 1)?;
     let setup = started.elapsed();
-    let same_images = runner.session.image_layers()? == file.images;
+    let same_images = runner.image_layers()? == file.images;
     let options = Options {
         started,
         legal: 1,
@@ -403,19 +449,24 @@ fn clean(apply: bool) -> anyhow::Result<()> {
 }
 
 /// Prints where the time went, as the median and total of each stage.
-fn timings(e: &Experiment, session: Vec<crate::trace::Timing>) {
+fn timings(e: &Experiment, session: Vec<crate::trace::Timing>) -> serde_json::Value {
     let mut stages: std::collections::BTreeMap<String, Vec<u64>> = Default::default();
     let runs = e.traces().flat_map(|t| t.timings.iter().cloned());
     for t in session.into_iter().chain(runs) {
         stages.entry(t.stage).or_default().push(t.ms);
     }
+    let mut all = serde_json::Map::new();
     for (stage, mut ms) in stages {
         ms.sort();
         let total: u64 = ms.iter().sum();
+        let at = |part: usize| ms[(ms.len() - 1) * part / 100];
+        let row = serde_json::json!({"times": ms.len(), "median": at(50), "p95": at(95), "max": at(100), "total": total});
+        all.insert(stage.clone(), row);
         eprintln!(
             "time {stage}: {} times, median {} ms, total {total} ms",
             ms.len(),
-            ms[ms.len() / 2]
+            at(50)
         );
     }
+    all.into()
 }

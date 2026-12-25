@@ -139,6 +139,7 @@ mod tests {
                 method: "POST".into(),
                 path: path.into(),
                 json: Some(sent),
+                headers: Default::default(),
             }),
             outcome: OpOutcome::Response { status: 200, body },
             sent_at_ms: 1,

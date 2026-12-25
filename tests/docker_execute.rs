@@ -147,3 +147,45 @@ fn invariants_never_pass_by_accident() {
     // The write inside an invariant changed nothing.
     assert_eq!(tables["public.notes"].len(), 1);
 }
+
+#[test]
+fn support_services_are_new_in_every_schedule() {
+    let dir = tempfile::tempdir().unwrap();
+    let file = concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/fixtures/controls/login/scenario.yaml"
+    );
+    let mut s = scenario::load(Path::new(file)).unwrap();
+    let mut started = runner(&s, dir.path());
+    let steps = text::parse("!start_v2 visit@v2 !stop_v1", &s, Outcome::Complete).unwrap();
+    let mixed = plan::schedule(&s, Outcome::Complete, steps);
+    for plan in [&plan::r1(&s), &mixed, &mixed] {
+        let trace = started.execute(&s, plan);
+        let seen: Vec<String> = outcomes(&trace).iter().map(|o| format!("{o:?}")).collect();
+        // The session cookie works, and the cache has never counted a visit before.
+        assert!(
+            seen[1].contains("ada") && seen[1].contains("Number(1)"),
+            "{seen:?}"
+        );
+        assert!(seen[2].contains("Number(2)"), "{seen:?}");
+        let [secret] = &trace.secrets[..] else {
+            panic!("one cookie")
+        };
+        assert_eq!(secret.len(), 32);
+        for file in std::fs::read_dir(started.folder().join("traces")).unwrap() {
+            let text = std::fs::read_to_string(file.unwrap().path()).unwrap();
+            assert!(!text.contains(secret), "the cookie was saved");
+        }
+    }
+    // One that never becomes ready is a failure of the harness, not a finding.
+    s.support_services.get_mut("cache").unwrap().ready = vec!["false".into()];
+    s.limits.ready_ms = 1_000;
+    started.finish().unwrap();
+    let mut never = runner(&s, dir.path());
+    let trace = never.execute(&s, &plan::r1(&s));
+    never.finish().unwrap();
+    let RunStatus::Invalid(InvalidReason::Harness(why)) = &trace.status else {
+        panic!("{:?}", trace.status)
+    };
+    assert!(why.contains("support"), "{why}");
+}

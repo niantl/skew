@@ -1,0 +1,42 @@
+work before the P7 commit, 2026-12-25T20:38:15+00:00
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.91s
+     Running unittests src/lib.rs (target/debug/build/skew/e942e2fde8ce3686/out/skew-e942e2fde8ce3686)
+
+running 3 tests
+test run::session::docker_tests::a_service_that_can_write_gets_new_containers ... ok
+test run::session::docker_tests::a_waiting_container_runs_a_new_process_each_time ... ok
+test run::session::docker_tests::nothing_is_left_for_the_next_process ... FAILED
+
+failures:
+
+---- run::session::docker_tests::nothing_is_left_for_the_next_process stdout ----
+
+thread 'run::session::docker_tests::nothing_is_left_for_the_next_process' (59708) panicked at src/run/session.rs:1014:9:
+assertion `left == right` failed: sleep and this shell
+  left: (Some(0), "3")
+ right: (Some(0), "2")
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    run::session::docker_tests::nothing_is_left_for_the_next_process
+
+test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 174 filtered out; finished in 165.72s
+
+error: test failed, to rerun pass `--lib`
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.24s
+     Running tests/docker_pool.rs (target/debug/build/skew/997014463e642441/out/docker_pool-997014463e642441)
+
+running 1 test
+test a_broken_worker_does_not_affect_the_others ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 126.67s
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.35s
+     Running tests/docker_execute.rs (target/debug/build/skew/4ffaa82ec58a9191/out/docker_execute-4ffaa82ec58a9191)
+
+running 1 test
+test support_services_are_new_in_every_schedule ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 156.26s
+

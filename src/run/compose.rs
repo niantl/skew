@@ -89,6 +89,7 @@ pub fn resolve(scenario: &Scenario) -> Result<Resolved, ComposeError> {
             names.push(&c.service);
         }
     }
+    names.extend(scenario.support_services.keys().map(String::as_str));
     select(&config, &names, &scenario.folder)
 }
 

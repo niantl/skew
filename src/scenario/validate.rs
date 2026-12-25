@@ -85,6 +85,14 @@ fn services(s: &Scenario, compose: &Value) -> Checked {
             used.push((format!("{field}.service"), &c.service));
         }
     }
+    for (name, support) in &s.support_services {
+        let field = format!("support_services.{name}");
+        if used.iter().any(|(_, other)| *other == name) {
+            return Err(invalid(field, "is already an app or a migration"));
+        }
+        command(&field, &support.ready)?;
+        used.push((field, name));
+    }
     for (field, name) in used {
         let Some(service) = compose.get("services").and_then(|all| all.get(name)) else {
             return Err(invalid(
@@ -240,22 +248,39 @@ fn operations(s: &Scenario) -> Checked {
             }
             let path = format!("{field}.request.path");
             origin_form(&path, &request.path)?;
-            for name in placeholders(&request.path)
-                .ok_or_else(|| invalid(&path, "a '{' or '}' has no partner"))?
-            {
-                if !ever.contains(&name) {
-                    return Err(invalid(path, format!("nothing captures '{name}'")));
+            let mut texts = vec![(path, &request.path)];
+            for (name, value) in &request.headers {
+                header_name(&format!("{field}.request.headers"), name)?;
+                let header = format!("{field}.request.headers.{name}");
+                if value.contains(char::is_control) {
+                    return Err(invalid(header, "must not contain control characters"));
                 }
-                if !made.contains(&name) {
-                    return Err(invalid(
-                        path,
-                        format!("'{name}' is used before it is captured"),
-                    ));
+                texts.push((header, value));
+            }
+            for (path, text) in texts {
+                for name in placeholders(text)
+                    .ok_or_else(|| invalid(&path, "a '{' or '}' has no partner"))?
+                {
+                    if !ever.contains(&name) {
+                        return Err(invalid(path, format!("nothing captures '{name}'")));
+                    }
+                    if !made.contains(&name) {
+                        return Err(invalid(
+                            path,
+                            format!("'{name}' is used before it is captured"),
+                        ));
+                    }
                 }
             }
         }
         for (name, capture) in &op.capture {
-            path_syntax(&format!("{field}.capture.{name}.path"), &capture.path)?;
+            let field = format!("{field}.capture.{name}");
+            match (&capture.path, &capture.header, &capture.cookie) {
+                (Some(path), None, None) => path_syntax(&format!("{field}.path"), path)?,
+                (None, Some(header), None) => header_name(&format!("{field}.header"), header)?,
+                (None, None, Some(cookie)) => header_name(&format!("{field}.cookie"), cookie)?,
+                _ => return Err(invalid(field, "needs one of path, header and cookie")),
+            }
         }
         made.extend(op.capture.keys().cloned());
     }
@@ -292,6 +317,15 @@ fn operations(s: &Scenario) -> Checked {
         }
     }
     Ok(())
+}
+
+/// Header and cookie names follow the same rule: letters, digits and a few signs.
+fn header_name(field: &str, name: &str) -> Checked {
+    let is_token = |b: u8| b.is_ascii_alphanumeric() || b"!#$%&'*+-.^_`|~".contains(&b);
+    match !name.is_empty() && name.bytes().all(is_token) {
+        true => Ok(()),
+        false => Err(invalid(field, format!("'{name}' is not a valid name"))),
+    }
 }
 
 /// The path is appended to the app's address, so it must not be able to change the host.

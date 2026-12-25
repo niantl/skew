@@ -1,17 +1,19 @@
 //! One run's network, database server, forwarders and apps (ADR 007).
 
-use std::cell::RefCell;
 use std::collections::BTreeMap;
-use std::path::Path;
-use std::rc::Rc;
+use std::os::unix::fs::OpenOptionsExt;
+use std::path::{Path, PathBuf};
+use std::process::Child;
+use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
 use super::compose::{Resolved, Source};
 use super::database::{DatabaseHandle, Databases, Server};
-use super::journal::{Journal, Resource};
+use super::journal::{Journal, Resource, locked};
 use super::process::Output;
+use super::reuse::{self, ImageConfig};
 use super::{Failure, HarnessError, RunIdentity, clean, docker, random_hex};
-use crate::scenario::{Scenario, Version};
+use crate::scenario::{PerVersion, Scenario, Version};
 
 const POSTGRES: &str =
     "postgres@sha256:d010eedf02d9fddccef1645e12d6ea4154b2b412606e130bc2149740613fcbc0";
@@ -31,7 +33,7 @@ pub enum AppState {
 /// Removes everything the run created when it goes out of scope, also if starting fails halfway.
 struct Run {
     identity: RunIdentity,
-    journal: Rc<RefCell<Journal>>,
+    journal: Arc<Mutex<Journal>>,
     finished: bool,
 }
 
@@ -46,6 +48,19 @@ pub struct Session {
     commands: u32,
     /// Containers of commands that have ended.
     used: Vec<Resource>,
+    /// The services whose containers may be used again (ADR 012).
+    reusable: BTreeMap<String, ImageConfig>,
+    waiting: BTreeMap<String, Waiting>,
+    /// The apps that run in a waiting container.
+    apps: PerVersion<Option<Child>>,
+    folder: PathBuf,
+}
+
+/// A container that runs one process after another.
+struct Waiting {
+    resource: Resource,
+    /// What was in it before its first use.
+    clean: String,
 }
 
 /// A container, network, volume or image, and the `docker` arguments that create it.
@@ -66,11 +81,12 @@ impl Session {
         let stage = "starting a run";
         let identity =
             RunIdentity::random().map_err(|e| HarnessError::failed(stage, "run ID", e))?;
-        let journal = Journal::create(&dir.join(&identity.id))
-            .map_err(|e| HarnessError::new(stage, &identity.id, e))?;
+        let folder = dir.join(&identity.id);
+        let journal =
+            Journal::create(&folder).map_err(|e| HarnessError::new(stage, &identity.id, e))?;
         let run = Run {
             identity,
-            journal: Rc::new(RefCell::new(journal)),
+            journal: Arc::new(Mutex::new(journal)),
             finished: false,
         };
         let id = &run.identity;
@@ -88,7 +104,7 @@ impl Session {
                 resource: Resource::Volume(data.clone()),
                 args: words(&["volume", "create"], id, &[&data]),
                 env: vec![],
-                timeout: docker::QUICK,
+                timeout: docker::CREATE,
             },
         ])?;
 
@@ -159,6 +175,12 @@ impl Session {
             app_password,
         };
         server.prepare()?;
+        let mut reusable = BTreeMap::new();
+        for (name, service) in &services {
+            if let Some(config) = reuse::config_if_reusable(service, &images[name])? {
+                reusable.insert(name.clone(), config);
+            }
+        }
         Ok(Session {
             run,
             scenario: scenario.clone(),
@@ -168,6 +190,10 @@ impl Session {
             server,
             commands: 0,
             used: Vec::new(),
+            reusable,
+            waiting: BTreeMap::new(),
+            apps: PerVersion { v1: None, v2: None },
+            folder,
         })
     }
 
@@ -212,6 +238,19 @@ impl Session {
         let part = format!("app-{v}");
         let service = self.scenario.versions.get(v).service.clone();
         let alias = self.run.identity.host(&part);
+        if let Some((container, command)) =
+            self.waiting(&part, &service, None, &["--network-alias", &alias])?
+        {
+            let args = in_container(&container, &command);
+            let log = self.app_log(v);
+            let child = create_private(&log)
+                .and_then(|log| docker::start(&args, &[("DATABASE_URL", db.url())], log))
+                .map_err(|e| HarnessError::failed("starting the app", &container, e))?;
+            *self.apps.get_mut(v) = Some(child);
+            let start = Instant::now();
+            self.wait_until_ready(v)?;
+            return Ok(start.elapsed());
+        }
         let creation = self.service_container(
             &part,
             &service,
@@ -227,6 +266,13 @@ impl Session {
 
     /// Removes the app's container. Starting it again gives a new process with empty memory.
     pub fn stop_app(&mut self, v: Version) -> Result<(), HarnessError> {
+        if let Some(mut child) = self.apps.get_mut(v).take() {
+            let cleaned = self.clean_waiting(&format!("app-{v}"));
+            // Its process is gone, so this only collects the `docker` command that watched it.
+            let _ = child.kill();
+            let _ = child.wait();
+            return cleaned;
+        }
         self.run.remove(&self.app_container(v))
     }
 
@@ -236,13 +282,39 @@ impl Session {
         apps: impl IntoIterator<Item = Version>,
     ) -> Result<(), HarnessError> {
         let mut all = std::mem::take(&mut self.used);
-        all.extend(apps.into_iter().map(|v| self.app_container(v)));
-        let mut journal = self.run.journal.borrow_mut();
+        for v in apps {
+            match self.apps.get(v) {
+                Some(_) => self.stop_app(v)?,
+                None => all.push(self.app_container(v)),
+            }
+        }
+        if all.is_empty() {
+            return Ok(());
+        }
+        let mut journal = locked(&self.run.journal);
         clean::remove(&self.run.identity.id, &mut journal, &all)
     }
 
-    pub fn app_state(&self, v: Version) -> Result<AppState, HarnessError> {
+    pub fn app_state(&mut self, v: Version) -> Result<AppState, HarnessError> {
         let stage = "checking the app";
+        if let Some(child) = self.apps.get_mut(v) {
+            let container = self.run.identity.name(&format!("wait-app-{v}"));
+            let failed = |e: &str| HarnessError::failed(stage, &container, e);
+            let Some(status) = child.try_wait().map_err(|e| failed(&e.to_string()))? else {
+                return Ok(AppState::Running);
+            };
+            let code = status
+                .code()
+                .ok_or_else(|| failed("`docker exec` was killed"))?;
+            // `docker` also ends with 1 when it loses its connection. Then the app may still be there.
+            if code == 1 && reuse::is_busy(&container)? {
+                return Err(failed("lost sight of the app"));
+            }
+            return Ok(AppState::Exited {
+                code: code.into(),
+                oom: false,
+            });
+        }
         let name = self.run.identity.name(&format!("app-{v}"));
         let format = "{{.State.Running}} {{.State.ExitCode}} {{.State.OOMKilled}}";
         let text = docker::ok(
@@ -275,6 +347,28 @@ impl Session {
         db: &DatabaseHandle,
     ) -> Result<Output, HarnessError> {
         let stage = "running a command";
+        let part = format!("cmd-{service}");
+        if let Some((container, command)) = self.waiting(&part, service, Some(cmd), &[])? {
+            let limit = Duration::from_millis(self.scenario.limits.migrate_ms);
+            let args = in_container(&container, &command);
+            let result = docker::run(&args, &[("DATABASE_URL", db.url())], limit);
+            let resource = format!("{service}: {}", cmd.join(" "));
+            // This also ends a command that ran out of time, and fails if Docker is the problem.
+            self.clean_waiting(&part)?;
+            let output = result.map_err(|e| docker::error(stage, &resource, e))?;
+            let docker_failed = [
+                "Error response from daemon",
+                "Cannot connect to the Docker daemon",
+            ];
+            let failed = output.code != Some(0)
+                && docker_failed
+                    .iter()
+                    .any(|text| output.stderr.contains(text));
+            return match output.code {
+                Some(_) if !failed => Ok(output),
+                _ => Err(HarnessError::failed(stage, resource, output.stderr.trim())),
+            };
+        }
         self.commands += 1;
         let mut creation = self.service_container(
             &format!("cmd-{}", self.commands),
@@ -306,6 +400,125 @@ impl Session {
         self.run.finish()
     }
 
+    /// The container in which this service may run its next process, and the command for it. `None` if the
+    /// service needs a new container each time.
+    fn waiting(
+        &mut self,
+        part: &str,
+        service: &str,
+        command: Option<&[String]>,
+        options: &[&str],
+    ) -> Result<Option<(String, Vec<String>)>, HarnessError> {
+        let Some(image) = self.reusable.get(service) else {
+            return Ok(None);
+        };
+        let name = self.run.identity.name(&format!("wait-{part}"));
+        let settings = &self.services[service];
+        let command = reuse::command_line(settings, image, command);
+        if self.waiting.contains_key(part) {
+            return Ok(Some((name, command)));
+        }
+        let limits = &self.scenario.limits;
+        let image = &self.images[service];
+        let mut args =
+            reuse::waiting(settings).run_args(&self.run.identity, limits, &name, image, None);
+        let options = ["--detach"].iter().chain(options).map(|o| o.to_string());
+        args.splice(1..1, options);
+        let resource = Resource::Container(name.clone());
+        let creation = Creation {
+            resource: resource.clone(),
+            args,
+            env: vec![],
+            timeout: docker::CREATE,
+        };
+        self.run.intend(&resource)?;
+        // An image without `sleep` or a shell can't wait. That is no failure: it gets new containers.
+        let started = creation.run()?.code == Some(0);
+        let clean = if started { reuse::wipe(&name)? } else { None };
+        let Some(clean) = clean else {
+            self.run.remove(&resource)?;
+            self.reusable.remove(service);
+            return Ok(None);
+        };
+        self.waiting
+            .insert(part.into(), Waiting { resource, clean });
+        Ok(Some((name, command)))
+    }
+
+    /// Ends what runs in a waiting container. If anything is left, the container is never used again.
+    fn clean_waiting(&mut self, part: &str) -> Result<(), HarnessError> {
+        let Some(waiting) = self.waiting.get(part) else {
+            return Ok(());
+        };
+        let name = self.run.identity.name(&format!("wait-{part}"));
+        let left = reuse::wipe(&name);
+        if !matches!(&left, Ok(Some(left)) if *left == waiting.clean) {
+            self.run.remove(&waiting.resource)?;
+            self.waiting.remove(part);
+        }
+        left.map(|_| ())
+    }
+
+    /// Starts every support service and waits until it is ready. `remove_used` ends them.
+    pub fn start_support(&mut self) -> Result<(), HarnessError> {
+        let mut creations = Vec::new();
+        for service in self.scenario.support_services.keys() {
+            let name = self.run.identity.name(&format!("support-{service}"));
+            let limits = &self.scenario.limits;
+            let image = &self.images[service];
+            let mut args =
+                self.services[service].run_args(&self.run.identity, limits, &name, image, None);
+            args.splice(
+                1..1,
+                ["--detach", "--network-alias", service].map(String::from),
+            );
+            let resource = Resource::Container(name);
+            self.used.push(resource.clone());
+            let timeout = docker::CREATE;
+            creations.push(Creation {
+                resource,
+                args,
+                env: vec![],
+                timeout,
+            });
+        }
+        self.run.create(creations)?;
+        let limit = Duration::from_millis(self.scenario.limits.ready_ms);
+        for (service, support) in &self.scenario.support_services {
+            let name = self.run.identity.name(&format!("support-{service}"));
+            let args: Vec<_> = ["exec", &name]
+                .map(String::from)
+                .into_iter()
+                .chain(support.ready.clone())
+                .collect();
+            let start = Instant::now();
+            loop {
+                let stage = "waiting for a support service";
+                let output = docker::run(&args, &[], docker::QUICK)
+                    .map_err(|e| docker::error(stage, &name, e))?;
+                if output.code == Some(0) {
+                    break;
+                }
+                if start.elapsed() >= limit {
+                    let last = format!("{}{}", output.stdout, output.stderr)
+                        .trim()
+                        .to_string();
+                    return Err(HarnessError::new(
+                        stage,
+                        &name,
+                        Failure::NotReady { after: limit, last },
+                    ));
+                }
+                std::thread::sleep(Duration::from_millis(200));
+            }
+        }
+        Ok(())
+    }
+
+    fn app_log(&self, v: Version) -> PathBuf {
+        self.folder.join(format!("app-{v}.log"))
+    }
+
     fn app_container(&self, v: Version) -> Resource {
         Resource::Container(self.run.identity.name(&format!("app-{v}")))
     }
@@ -332,13 +545,13 @@ impl Session {
             resource: Resource::Container(name),
             args,
             env: vec![("DATABASE_URL", db.url().into())],
-            timeout: docker::QUICK,
+            timeout: docker::CREATE,
         }
     }
 
-    fn wait_until_ready(&self, v: Version) -> Result<(), HarnessError> {
+    fn wait_until_ready(&mut self, v: Version) -> Result<(), HarnessError> {
         let stage = "waiting for the app";
-        let ready = &self.scenario.versions.get(v).ready;
+        let ready = self.scenario.versions.get(v).ready.clone();
         let after = Duration::from_millis(self.scenario.limits.ready_ms);
         let url = format!("{}{}", self.base_url(v), ready.path);
         let agent: ureq::Agent = ureq::Agent::config_builder()
@@ -357,13 +570,13 @@ impl Session {
             };
             let name = self.run.identity.name(&format!("app-{v}"));
             if let AppState::Exited { code, oom } = self.app_state(v)? {
-                let log = docker::run(
-                    &["container", "logs", "--tail", "20", &name],
-                    &[],
-                    docker::QUICK,
-                )
-                .map(|o| format!("{}{}", o.stdout, o.stderr).trim().to_string())
-                .unwrap_or_default();
+                let args = ["container", "logs", "--tail", "20", &name];
+                let log = match self.apps.get(v) {
+                    Some(_) => last_lines(&std::fs::read(self.app_log(v)).unwrap_or_default()),
+                    None => docker::run(&args, &[], docker::QUICK)
+                        .map(|o| format!("{}{}", o.stdout, o.stderr).trim().to_string())
+                        .unwrap_or_default(),
+                };
                 return Err(HarnessError::new(
                     stage,
                     name,
@@ -402,7 +615,7 @@ impl Creation {
 
 impl Run {
     fn intend(&self, resource: &Resource) -> Result<(), HarnessError> {
-        let mut journal = self.journal.borrow_mut();
+        let mut journal = locked(&self.journal);
         journal
             .intend(resource)
             .map_err(|e| HarnessError::new("recording", &self.identity.id, e))
@@ -433,7 +646,7 @@ impl Run {
                     output.stderr.trim(),
                 ));
             }
-            let mut journal = self.journal.borrow_mut();
+            let mut journal = locked(&self.journal);
             journal
                 .created(&creation.resource)
                 .map_err(|e| HarnessError::new("recording", &self.identity.id, e))?;
@@ -449,7 +662,7 @@ impl Run {
             resource: Resource::Network(name.into()),
             args,
             env: vec![],
-            timeout: docker::QUICK,
+            timeout: docker::CREATE,
         }
     }
 
@@ -462,7 +675,7 @@ impl Run {
             resource: Resource::Container(name),
             args,
             env: vec![],
-            timeout: docker::QUICK,
+            timeout: docker::CREATE,
         }
     }
 
@@ -552,7 +765,7 @@ impl Run {
     fn remove(&self, resource: &Resource) -> Result<(), HarnessError> {
         clean::remove(
             &self.identity.id,
-            &mut self.journal.borrow_mut(),
+            &mut locked(&self.journal),
             std::slice::from_ref(resource),
         )
     }
@@ -560,7 +773,7 @@ impl Run {
     fn finish(&mut self) -> Result<(), HarnessError> {
         self.finished = true;
         let id = &self.identity.id;
-        let mut journal = self.journal.borrow_mut();
+        let mut journal = locked(&self.journal);
         let outstanding = Journal::outstanding(journal.path())
             .map_err(|e| HarnessError::new("finishing", id, e))?;
         clean::remove(id, &mut journal, &outstanding)?;
@@ -583,6 +796,31 @@ impl Drop for Run {
             eprintln!("warning: run {} was not cleaned up: {e}", self.identity.id);
         }
     }
+}
+
+/// The arguments of `docker` that run a command in a waiting container.
+fn in_container(container: &str, command: &[String]) -> Vec<String> {
+    let mut args = ["exec", "--env", "DATABASE_URL", container]
+        .map(String::from)
+        .to_vec();
+    args.extend(command.iter().cloned());
+    args
+}
+
+fn create_private(path: &Path) -> std::io::Result<std::fs::File> {
+    let mut options = std::fs::OpenOptions::new();
+    options
+        .write(true)
+        .create(true)
+        .truncate(true)
+        .mode(0o600)
+        .open(path)
+}
+
+fn last_lines(bytes: &[u8]) -> String {
+    let text = String::from_utf8_lossy(&bytes[bytes.len().saturating_sub(16 << 10)..]).into_owned();
+    let lines: Vec<&str> = text.trim().lines().collect();
+    lines[lines.len().saturating_sub(20)..].join("\n")
 }
 
 fn words(before: &[&str], identity: &RunIdentity, after: &[&str]) -> Vec<String> {
@@ -666,6 +904,7 @@ mod tests {
 #[cfg(all(test, feature = "docker-tests"))]
 mod docker_tests {
     use super::*;
+    use crate::run::compose::Service;
     use crate::run::testing::*;
 
     const V1: Version = Version::V1;
@@ -698,6 +937,142 @@ mod docker_tests {
         s.stop_app(V1).unwrap();
         s.start_app(V1, &db).unwrap();
         assert_eq!(get(&s, V1, "/requests-seen").1, r#"{"count": 1}"#);
+        s.finish().unwrap();
+    }
+
+    /// The stable app with a read-only file system, so that its containers wait (ADR 012).
+    fn read_only(dir: &Path, change: impl FnOnce(&mut Service)) -> Session {
+        stable_with(
+            dir,
+            |_| {},
+            |services| {
+                let app = services.get_mut("app").unwrap();
+                app.read_only = true;
+                change(app);
+            },
+        )
+    }
+
+    fn container_id(s: &Session, part: &str) -> String {
+        let name = s.run.identity.name(part);
+        let args = ["container", "inspect", "--format", "{{.Id}}", &name];
+        docker::ok("test", &name, &args, docker::QUICK).unwrap()
+    }
+
+    #[test]
+    fn a_waiting_container_runs_a_new_process_each_time() {
+        let dir = tempfile::tempdir().unwrap();
+        let mut s = read_only(dir.path(), |_| {});
+        let db = v1_database(&mut s);
+        s.start_app(V1, &db).unwrap();
+        let id = container_id(&s, "wait-app-v1");
+        get(&s, V1, "/requests-seen");
+        assert_eq!(get(&s, V1, "/requests-seen").1, r#"{"count": 2}"#);
+        s.stop_app(V1).unwrap();
+        assert!(s.app_state(V1).is_err());
+        s.start_app(V1, &db).unwrap();
+        assert_eq!(get(&s, V1, "/requests-seen").1, r#"{"count": 1}"#);
+        assert_eq!(
+            container_id(&s, "wait-app-v1"),
+            id,
+            "the container was used again"
+        );
+        // An app that is killed from inside looks as it does in a container of its own.
+        let name = s.run.identity.name("wait-app-v1");
+        let kill = ["exec", "--user", "0", &name, "sh", "-c", "kill -9 -1"];
+        docker::ok("test", &name, &kill, docker::QUICK).unwrap();
+        std::thread::sleep(Duration::from_millis(500));
+        assert!(matches!(
+            s.app_state(V1).unwrap(),
+            AppState::Exited { code: 137, .. }
+        ));
+        s.finish().unwrap();
+    }
+
+    #[test]
+    fn nothing_is_left_for_the_next_process() {
+        let dir = tempfile::tempdir().unwrap();
+        // As root, because root can write in more places.
+        let mut s = read_only(dir.path(), |app| app.user = Some("0".into()));
+        let db = v1_database(&mut s);
+        let sh = |s: &mut Session, script: &str| {
+            let command = ["sh", "-c", script].map(String::from);
+            let output = s.run_command("app", &command, &db).unwrap();
+            (
+                output.code,
+                format!("{}{}", output.stdout, output.stderr)
+                    .trim()
+                    .to_string(),
+            )
+        };
+        assert_eq!(sh(&mut s, "true").0, Some(0));
+        let id = container_id(&s, "wait-cmd-app");
+
+        // A process that stays behind is killed, and the container can still be used.
+        sh(&mut s, "sleep 1000 >/dev/null 2>&1 &");
+        // It stays listed as a zombie (state Z), because `sleep` as process 1 doesn't collect it (ADR 012).
+        let count = "n=0; for p in /proc/[0-9]*; do read -r l <$p/stat; \
+                     case ${l##*) } in Z*) ;; *) n=$((n+1));; esac; done; echo $n";
+        assert_eq!(
+            sh(&mut s, count),
+            (Some(0), "2".into()),
+            "sleep and this shell"
+        );
+        assert_eq!(container_id(&s, "wait-cmd-app"), id);
+
+        // Whoever leaves something in memory loses the container.
+        for place in ["/dev/shm/x", "/dev/x", "/dev/mqueue/x"] {
+            let before = container_id(&s, "wait-cmd-app");
+            assert_eq!(sh(&mut s, &format!("touch {place}")).0, Some(0), "{place}");
+            assert_eq!(
+                sh(&mut s, &format!("test ! -e {place}")).0,
+                Some(0),
+                "{place}"
+            );
+            assert_ne!(container_id(&s, "wait-cmd-app"), before, "{place}");
+        }
+        // Everything else can't be written at all.
+        for place in [
+            "/x",
+            "/tmp/x",
+            "/etc/hosts",
+            "/etc/resolv.conf",
+            "/etc/hostname",
+            "/run/x",
+        ] {
+            let (code, text) = sh(&mut s, &format!("echo x >> {place}"));
+            assert!(
+                code != Some(0) && text.contains("Read-only"),
+                "{place}: {text}"
+            );
+        }
+        // A command reports its own exit code, and one that takes too long ends there.
+        assert_eq!(sh(&mut s, "exit 3").0, Some(3));
+        s.scenario.limits.migrate_ms = 1_000;
+        let slow = ["sleep", "30"].map(String::from);
+        let error = s.run_command("app", &slow, &db).unwrap_err();
+        assert!(matches!(error.failure, Failure::TimedOut(_)), "{error}");
+        s.scenario.limits.migrate_ms = 60_000;
+        let command = ["sh", "-c", count].map(String::from);
+        assert_eq!(
+            s.run_command("app", &command, &db).unwrap().stdout.trim(),
+            "2"
+        );
+        s.finish().unwrap();
+    }
+
+    #[test]
+    fn a_service_that_can_write_gets_new_containers() {
+        let dir = tempfile::tempdir().unwrap();
+        let mut s = read_only(dir.path(), |app| app.tmpfs = vec!["/tmp".into()]);
+        assert!(s.reusable.is_empty());
+        let db = v1_database(&mut s);
+        let mut sh = |script: &str| {
+            let command = ["sh", "-c", script].map(String::from);
+            s.run_command("app", &command, &db).unwrap().code
+        };
+        assert_eq!(sh("touch /tmp/x"), Some(0));
+        assert_eq!(sh("test ! -e /tmp/x"), Some(0));
         s.finish().unwrap();
     }
 

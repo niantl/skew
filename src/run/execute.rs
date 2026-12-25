@@ -148,6 +148,10 @@ impl Runner {
             .ok_or_else(|| harness("no template"))?;
         let clone = || self.databases.clone_from(template);
         state.database = Some(timed(&mut trace.timings, "clone", clone).map_err(harness)?);
+        if !s.support_services.is_empty() {
+            let support = || self.session.start_support();
+            timed(&mut trace.timings, "support", support).map_err(harness)?;
+        }
         self.start_app(plan.initial, trace, state)?;
         let mut bindings = Bindings::new(s);
         let result = plan.steps.iter().enumerate().try_for_each(|(n, step)| {
@@ -284,7 +288,7 @@ impl Runner {
 
     /// Only an app that ended by itself is an observation. Everything else is a failure of the harness.
     fn after_lost_connection(
-        &self,
+        &mut self,
         op: &Operation,
         v: Version,
         failure: &HttpFailure,

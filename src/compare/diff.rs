@@ -78,7 +78,7 @@ pub fn traces(
 /// A capture with an identity says that the value at its path is generated.
 fn captured_ids(op: &Operation, declared: &[Rule]) -> Vec<Rule> {
     let implied = op.capture.values().filter_map(|c| {
-        let path = JsonPath::parse(&c.path).ok()?;
+        let path = JsonPath::parse(c.path.as_ref()?).ok()?;
         let taken = declared
             .iter()
             .any(|r| r.is_for(&op.id) && r.path == path && !matches!(r.kind, Kind::View(_)));

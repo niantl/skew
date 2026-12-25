@@ -1,7 +1,7 @@
 # Progress
 
-**Approved phases: P2 to P6** (authorized by the owner on 2026-12-25, if P1's full verification passes). Checkpoint A at the
-end of P2 is a technical gate: if a mandatory criterion fails, stop. **P7 is not approved.**
+**Approved phases: P7 to P10** (authorized by the owner on 2026-12-25; P2 to P6 and Checkpoint A are accepted). Checkpoint B at the
+end of P10 is a technical gate, and its decision is signed by the owner. **P11 is not approved.**
 
 | Task | Status | Commit | Evidence | Active time | Machine time |
 |---|---|---|---|---|---|

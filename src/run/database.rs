@@ -1,8 +1,7 @@
 //! Databases in the run's own PostgreSQL. There is no way to name any other server.
 
-use std::cell::RefCell;
 use std::fmt;
-use std::rc::Rc;
+use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
 use postgres::error::SqlState;
@@ -11,7 +10,7 @@ use postgres::{Client, Config, NoTls};
 use serde_json::Value;
 use sha2::{Digest, Sha256};
 
-use super::journal::{Journal, Resource};
+use super::journal::{Journal, Resource, locked};
 use super::session::Session;
 use super::{Failure, HarnessError, RunIdentity};
 use crate::explore::Tables;
@@ -66,7 +65,7 @@ pub struct Databases {
     admin: Client,
     server: Server,
     identity: RunIdentity,
-    journal: Rc<RefCell<Journal>>,
+    journal: Arc<Mutex<Journal>>,
 }
 
 impl Server {
@@ -126,7 +125,7 @@ impl Databases {
     pub(super) fn connect(
         server: &Server,
         identity: &RunIdentity,
-        journal: Rc<RefCell<Journal>>,
+        journal: Arc<Mutex<Journal>>,
     ) -> Result<Databases, HarnessError> {
         Ok(Databases {
             admin: server.open("connecting to PostgreSQL", "postgres")?,
@@ -350,7 +349,7 @@ impl Databases {
         &self,
         write: impl FnOnce(&mut Journal) -> Result<(), super::journal::JournalError>,
     ) -> Result<(), HarnessError> {
-        write(&mut self.journal.borrow_mut())
+        write(&mut locked(&self.journal))
             .map_err(|e| HarnessError::new("recording", &self.identity.id, e))
     }
 }

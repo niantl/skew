@@ -106,15 +106,23 @@ impl Experiment {
             deadline: o.max_time.map(|t| o.started + t),
             ..Experiment::default()
         };
-        for (plan, slot) in [(plan::r1(s), 0), (plan::r2(s), 1)] {
-            for _ in 0..REPEATS {
-                let trace = exec.execute(s, &plan);
-                [&mut e.refs.r1, &mut e.refs.r2][slot].push(trace);
-                // Nothing can be judged without every reference.
-                if e.invalid().next().is_some() {
-                    return e;
-                }
-            }
+        let references: Vec<RunPlan> = [plan::r1(s), plan::r2(s)]
+            .iter()
+            .flat_map(|p| vec![p.clone(); REPEATS])
+            .collect();
+        exec.execute_all(s, &references, &mut |trace| {
+            let runs = if e.refs.r1.len() < REPEATS {
+                &mut e.refs.r1
+            } else {
+                &mut e.refs.r2
+            };
+            let valid = trace.is_valid();
+            runs.push(trace);
+            valid
+        });
+        // Nothing can be judged without every reference.
+        if e.invalid().next().is_some() {
+            return e;
         }
         e.r2_migrated = Some(exec.execute(s, &plan::r2_migrated(s)));
         if e.is_broken() {
@@ -131,54 +139,61 @@ impl Experiment {
             return e;
         }
 
-        let mut failures = 0;
-        for (n, plan) in schedules.into_iter().enumerate() {
-            if o.max_schedules.is_some_and(|most| n >= most) {
-                e.stopped = Some(format!("the limit of {n} schedules was reached"));
-                break;
-            }
-            if !e.has_time() {
-                e.stopped = Some("the time limit was reached".into());
-                break;
-            }
-            let trace = exec.execute(s, &plan);
-            let judged = e.judge(trace, s);
-            let code = match &judged.trace.status {
-                RunStatus::Invalid(reason) => e.code_of(reason),
-                RunStatus::Valid => OK,
-            };
-            let interrupted = judged.trace.status == RunStatus::Invalid(InvalidReason::Interrupted);
-            let unusable = match &judged.judgement {
-                Judgement::Inconclusive(why) if judged.trace.is_valid() => Some(why.clone()),
-                _ => None,
-            };
-            e.schedules.push(judged);
-            if let Some(why) = unusable {
-                e.blocked = Some(e.diagnose(exec, s, &plan, why));
-                break;
-            }
-            failures = if code == HARNESS_FAILURE {
-                failures + 1
-            } else {
-                0
-            };
-            if interrupted || code == INVALID || failures == MOST_FAILURES {
-                e.stopped = Some(match () {
-                    () if interrupted => "interrupted by the user".into(),
-                    () if code == INVALID => "the scenario can't be tested".into(),
-                    () => format!("{failures} harness failures in a row"),
-                });
-                break;
-            }
+        let plans: Vec<RunPlan> = schedules.into_iter().collect();
+        let most = o.max_schedules.unwrap_or(plans.len()).min(plans.len());
+        let mut unusable = None;
+        if e.has_time() {
+            let mut in_a_row = 0;
+            exec.execute_all(s, &plans[..most], &mut |trace| {
+                let judged = e.judge(trace, s);
+                if e.first_finding.is_none() && !failures(&judged).is_empty() {
+                    e.first_finding = Some(o.started.elapsed());
+                }
+                e.stopped = e.reason_to_stop(&judged, &mut in_a_row);
+                if let (Judgement::Inconclusive(why), true) =
+                    (&judged.judgement, judged.trace.is_valid())
+                {
+                    unusable = Some((judged.trace.plan.clone(), why.clone()));
+                }
+                e.schedules.push(judged);
+                e.stopped.is_none() && unusable.is_none() && e.has_time()
+            });
+        }
+        if let Some((plan, why)) = unusable {
+            e.blocked = Some(e.diagnose(exec, s, &plan, why));
+        } else if e.stopped.is_none() && e.schedules.len() < plans.len() {
+            e.stopped = Some(match e.schedules.len() == most {
+                true => format!("the limit of {most} schedules was reached"),
+                false => "the time limit was reached".into(),
+            });
+        }
+        for n in 0..e.schedules.len() {
             e.confirm(exec, s, n);
-            if e.first_finding.is_none() && !e.groups.is_empty() {
-                e.first_finding = Some(o.started.elapsed());
-            }
         }
         if o.attribute && e.blocked.is_none() {
             e.explain(exec, s);
         }
         e
+    }
+
+    /// One failed run is counted and the next one starts. These are the cases in which that is pointless.
+    fn reason_to_stop(&self, judged: &Judged, in_a_row: &mut usize) -> Option<String> {
+        let code = match &judged.trace.status {
+            RunStatus::Invalid(InvalidReason::Interrupted) => {
+                return Some("interrupted by the user".into());
+            }
+            RunStatus::Invalid(reason) => self.code_of(reason),
+            RunStatus::Valid => OK,
+        };
+        *in_a_row = if code == HARNESS_FAILURE {
+            *in_a_row + 1
+        } else {
+            0
+        };
+        if code == INVALID {
+            return Some("the scenario can't be tested".into());
+        }
+        (*in_a_row == MOST_FAILURES).then(|| format!("{in_a_row} harness failures in a row"))
     }
 
     pub fn has_time(&self) -> bool {
@@ -239,10 +254,13 @@ impl Experiment {
     }
 
     /// Runs a schedule again, outside of the coverage.
-    pub fn rerun(&mut self, exec: &mut dyn Execute, s: &Scenario, plan: &RunPlan) {
-        let trace = exec.execute(s, plan);
-        let judged = self.judge(trace, s);
-        self.reruns.push(judged);
+    pub fn rerun(&mut self, exec: &mut dyn Execute, s: &Scenario, plan: &RunPlan, times: usize) {
+        exec.execute_all(s, &vec![plan.clone(); times], &mut |trace| {
+            let judged = self.judge(trace, s);
+            let valid = judged.trace.is_valid();
+            self.reruns.push(judged);
+            valid
+        });
     }
 
     /// Reruns a schedule that shows a new failure. Whatever doesn't repeat every time is inconclusive.
@@ -260,12 +278,7 @@ impl Experiment {
         }
         let plan = self.schedules[n].trace.plan.clone();
         let first = self.reruns.len();
-        for _ in 0..REPEATS {
-            self.rerun(exec, s, &plan);
-            if self.reruns.last().is_some_and(|j| !j.trace.is_valid()) {
-                break;
-            }
-        }
+        self.rerun(exec, s, &plan, REPEATS);
         let again: Vec<Vec<Signature>> = self.reruns[first..].iter().map(failures).collect();
         let Judgement::Judged(findings) = &mut self.schedules[n].judgement else {
             return;

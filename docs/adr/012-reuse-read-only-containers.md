@@ -5,7 +5,7 @@
 **Decision.** A service's containers may serve several schedules if its Compose entry has `read_only: true`, and it has no
 `tmpfs`, and its image declares no volume. Skew then starts every app and every migration as a **new process** in a waiting
 container. After each one it kills every process as root and compares what is left with what the container held when it was
-new: processes, `/dev` with its message queues, and System V IPC. Shared memory (`/dev/shm`) isn't mounted at all. If anything
+new: processes, `/dev` with its shared memory and message queues, and System V IPC. If anything
 differs, or the check itself fails, the container is removed and a new one is made. All other services get new containers as before.
 The database is new for every schedule in both cases.
 

@@ -262,7 +262,8 @@ fn attempt(
         if !e.has_time() {
             return Tried::Unknown("the time limit was reached".into());
         }
-        e.rerun(exec, s, plan);
+        let done = e.reruns.iter().filter(|j| j.trace.plan == *plan).count();
+        e.rerun(exec, s, plan, REPEATS - done);
     }
 }
 

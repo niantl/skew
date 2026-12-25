@@ -41,6 +41,8 @@ struct File {
     compose: PathBuf,
     versions: PerVersion<App>,
     schema: PerVersion<ServiceCommand>,
+    #[serde(default)]
+    support_services: BTreeMap<String, Support>,
     rollout: RolloutFile,
     #[serde(default)]
     setup: Vec<Operation>,
@@ -133,6 +135,7 @@ pub fn load(path: &Path) -> Result<Scenario, ScenarioError> {
         operations: file.operations,
         probes: file.probes,
         rules,
+        support_services: file.support_services,
         invariants: file.invariants,
         limits: file.limits,
     };
@@ -241,7 +244,7 @@ mod tests {
         let backfill = &s.rollout.transitions[2];
         assert_eq!(backfill.after, [TransitionId("start_v2".into())]);
         assert!(s.rollout.transitions[0].after.is_empty());
-        assert_eq!(s.setup[0].capture["customer"].path, "$.id");
+        assert_eq!(s.setup[0].capture["customer"].path.as_deref(), Some("$.id"));
         assert_eq!(s.limits.request_ms, 5000);
     }
 

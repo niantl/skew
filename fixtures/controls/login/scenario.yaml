@@ -1,0 +1,35 @@
+skew: 1
+name: login
+compose: compose.yaml
+
+versions:
+  v1: { service: app, port: 8080, ready: { path: /health, status: 200 } }
+  v2: { service: app, port: 8080, ready: { path: /health, status: 200 } }
+
+schema:
+  v1: { service: app, command: ["python", "app.py", "migrate"] }
+  v2: { service: app, command: ["python", "app.py", "migrate"] }
+
+support_services:
+  cache: { ready: ["redis-cli", "ping"] }
+
+rollout:
+  outcomes: [complete]
+  transitions:
+    - { id: start_v2, kind: start, version: v2 }
+    - { id: stop_v1, kind: stop, version: v1 }
+
+setup:
+  - id: log-in
+    request: { method: POST, path: /login }
+    capture: { session: { cookie: session } }
+
+operations:
+  - id: visit
+    request: { method: GET, path: /me, headers: { Cookie: "session={session}" } }
+
+probes:
+  - id: visit-again
+    request: { method: GET, path: /me, headers: { Cookie: "session={session}" } }
+
+limits: { request_ms: 5000, ready_ms: 60000, migrate_ms: 60000, memory_mb: 128, cpus: 1 }

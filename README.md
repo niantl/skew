@@ -22,10 +22,20 @@ scenario safe.
 
 ## What works today
 
+Skew starts a version of your app on a new, isolated database and removes everything afterwards. **It doesn't compare
+versions or find divergences yet.**
+
 ```bash
-scripts/check-env.sh   # checks this computer; changes nothing
-scripts/verify.sh      # checks the repository; Rust checks are skipped until P1
+cargo build
+target/debug/skew validate fixtures/dev/address/faulty.yaml    # checks a scenario, without Docker
+target/debug/skew up fixtures/apps/stable/scenario.yaml        # starts the app and prints its address; Ctrl+C removes it
+target/debug/skew up fixtures/dev/address/faulty.yaml --version v2
+target/debug/skew clean                                        # lists what a killed run left behind
+target/debug/skew clean --apply                                # removes it
+scripts/verify.sh                                              # all checks; --no-docker skips the slow ones
 ```
+
+`up` and `clean` keep a journal of each run in `.skew/runs/` in the current folder, so run them from the same one.
 
 Needs WSL2 Ubuntu, Docker Desktop with Compose, Rust through `rustup`, and a C linker (`build-essential`). Native Linux is
 planned but not tested.

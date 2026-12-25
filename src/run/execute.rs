@@ -276,14 +276,8 @@ impl Runner {
     }
 
     fn clean_up(&mut self, trace: &mut Trace, state: State) -> Result<(), InvalidReason> {
-        let stops: Vec<_> = state
-            .running
-            .iter()
-            .map(|v| timed(&mut trace.timings, "stop", || self.session.stop_app(*v)))
-            .collect();
-        for result in stops {
-            result.map_err(harness)?;
-        }
+        let remove = || self.session.remove_used(state.running);
+        timed(&mut trace.timings, "remove", remove).map_err(harness)?;
         match state.database {
             Some(db) => {
                 timed(&mut trace.timings, "drop", || self.databases.drop(db)).map_err(harness)

@@ -44,6 +44,8 @@ pub struct Session {
     ports: [u16; 2],
     server: Server,
     commands: u32,
+    /// Containers of commands that have ended.
+    used: Vec<Resource>,
 }
 
 /// A container, network, volume or image, and the `docker` arguments that create it.
@@ -165,6 +167,7 @@ impl Session {
             ports,
             server,
             commands: 0,
+            used: Vec::new(),
         })
     }
 
@@ -227,6 +230,17 @@ impl Session {
         self.run.remove(&self.app_container(v))
     }
 
+    /// Removes these apps and the containers of all commands that have ended.
+    pub fn remove_used(
+        &mut self,
+        apps: impl IntoIterator<Item = Version>,
+    ) -> Result<(), HarnessError> {
+        let mut all = std::mem::take(&mut self.used);
+        all.extend(apps.into_iter().map(|v| self.app_container(v)));
+        let mut journal = self.run.journal.borrow_mut();
+        clean::remove(&self.run.identity.id, &mut journal, &all)
+    }
+
     pub fn app_state(&self, v: Version) -> Result<AppState, HarnessError> {
         let stage = "checking the app";
         let name = self.run.identity.name(&format!("app-{v}"));
@@ -267,14 +281,18 @@ impl Session {
             service,
             Some(cmd),
             db,
-            &["--rm"],
+            &[],
         );
         creation.timeout = Duration::from_millis(self.scenario.limits.migrate_ms);
         let resource = creation.resource.clone();
         self.run.intend(&resource)?;
         let result = creation.run();
-        // After a timeout the container is still running: killing `docker run` doesn't stop it.
-        self.run.remove(&resource)?;
+        match result {
+            // Killing `docker run` after a timeout doesn't stop its container.
+            Err(_) => self.run.remove(&resource)?,
+            // It has ended. Removing containers is slow, so `remove_used` does all of them at once.
+            Ok(_) => self.used.push(resource),
+        }
         let output = result?;
         let resource = format!("{service}: {}", cmd.join(" "));
         match output.code {

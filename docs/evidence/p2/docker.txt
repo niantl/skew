@@ -1,0 +1,222 @@
+commit 4cc115a, 2026-12-25T14:50:05+00:00
+   Compiling skew v0.1.0 (/home/user/skew)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 7.87s
+     Running unittests src/lib.rs (target/debug/build/skew/328471900ad958af/out/skew-328471900ad958af)
+
+running 116 tests
+test compare::diff::tests::each_kind_of_difference_has_its_path ... ok
+test compare::diff::tests::key_order_does_not_matter ... ok
+test compare::diff::tests::list_order_matters ... ok
+test compare::diff::tests::status_and_crash_differ_as_a_whole ... ok
+test compare::diff::tests::text_and_json_are_different_types ... ok
+test compare::judge::tests::a_difference_before_the_first_transition_is_not_a_finding ... ok
+test compare::judge::tests::a_path_is_judged_apart_from_a_version_difference_next_to_it ... ok
+test compare::judge::tests::a_path_that_references_do_not_repeat_is_inconclusive ... ok
+test compare::judge::tests::an_error_status_is_judged_as_a_whole ... ok
+test compare::judge::tests::an_operation_of_one_version_has_one_reference ... ok
+test compare::judge::tests::every_branch_of_the_decision ... ok
+test compare::judge::tests::later_divergences_are_downstream ... ok
+test compare::judge::tests::nothing_is_concluded_from_an_invalid_run_or_reference ... ok
+test compare::path::tests::paths_round_trip_and_find_values ... ok
+test explore::tests::a_failed_migration_is_the_scenarios_fault_only_if_it_always_fails ... ok
+test explore::tests::a_failure_is_never_clean ... ok
+test explore::tests::a_no_transition_run_that_differs_from_r1_blocks_everything ... ok
+test explore::tests::codes_follow_what_happened ... ok
+test plan::tests::a_version_only_runs_what_it_supports ... ok
+test plan::tests::exact_steps_for_the_address_scenario ... ok
+test plan::tests::r1_expanded_leaves_out_what_depends_on_stop_v1 ... ok
+test plan::tests::the_remaining_version_serves_the_probes ... ok
+test replay::tests::a_saved_finding_loads_again_and_is_recognised ... ok
+test run::compose::tests::a_service_needs_an_image_or_a_build ... ok
+test run::compose::tests::a_simple_service_passes ... ok
+test run::compose::tests::an_image_name_cannot_be_read_as_an_option ... ok
+test run::compose::tests::build_must_stay_inside_the_scenario_folder ... ok
+test run::compose::tests::compose_escaping_is_undone ... ok
+test run::compose::tests::containers_are_labelled_limited_and_isolated ... ok
+test run::compose::tests::database_url_is_refused_after_resolving_too ... ok
+test run::compose::tests::entrypoint_words_come_before_the_command ... ok
+test run::compose::tests::everything_that_reaches_outside_is_refused_by_name ... ok
+test run::compose::tests::networks_other_than_an_own_default_are_refused ... ok
+test run::compose::tests::unknown_build_settings_are_refused ... ok
+test run::compose::tests::unused_services_are_not_judged ... ok
+test run::database::docker_tests::clones ... ok
+test run::database::docker_tests::ownership_and_permissions ... ok
+test run::execute::docker_tests::app_that_migrates_on_startup_is_rejected ... ok
+test run::execute::docker_tests::plans_are_repeatable_and_leave_nothing_running ... ok
+test run::http::tests::a_missing_capture_is_named ... ok
+test run::http::tests::a_response_over_the_limit_is_refused ... ok
+test run::http::tests::bodies_are_read_for_what_they_are ... ok
+test run::http::tests::captures_fill_paths_and_bodies ... ok
+test run::http::tests::every_status_is_an_observation ... ok
+test run::http::tests::failures_are_told_apart_and_never_retried ... ok
+test run::journal::tests::a_name_used_again_is_outstanding_again ... ok
+test run::journal::tests::an_existing_run_is_never_reused ... ok
+test run::journal::tests::corrupt_middle_line_is_an_error ... ok
+test run::journal::tests::databases_go_with_their_container ... ok
+test run::journal::tests::files_have_mode_0600 ... ok
+test run::journal::tests::intent_without_created_is_outstanding ... ok
+test run::journal::tests::removed_is_not_outstanding ... ok
+test run::journal::tests::same_name_of_another_kind_is_another_resource ... ok
+test run::journal::tests::second_lock_is_refused ... ok
+test run::journal::tests::truncated_last_line_is_tolerated ... ok
+test run::journal::tests::writing_after_a_truncated_line_keeps_the_journal_readable ... ok
+test run::process::tests::background_child_holding_the_output_open_is_a_timeout ... ok
+test run::process::tests::death_by_signal_has_no_exit_code ... ok
+test run::process::tests::endless_output_is_cut_and_marked ... ok
+test run::process::tests::exit_code_is_returned ... ok
+test run::process::tests::large_output_does_not_deadlock ... ok
+test run::process::tests::missing_program_is_not_found ... ok
+test run::process::tests::parent_environment_is_not_inherited ... ok
+test run::process::tests::shell_characters_are_literal ... ok
+test run::process::tests::timeout_kills_child ... ok
+test run::session::docker_tests::a_network_that_is_not_isolated_is_refused ... ok
+test run::session::docker_tests::app_becomes_ready_and_finish_leaves_no_labelled_resource ... ok
+test run::session::docker_tests::app_cannot_reach_internet ... ok
+test run::session::docker_tests::app_that_stops_is_reported_with_its_log ... ok
+test run::session::docker_tests::app_without_ready_endpoint_times_out ... ok
+test run::session::docker_tests::command_timeout_removes_its_container ... ok
+test run::session::docker_tests::restarted_app_has_fresh_memory ... ok
+test run::session::docker_tests::two_sessions_at_once_do_not_interact ... ok
+test run::session::docker_tests::unrelated_container_survives_and_a_wrong_label_stops_cleanup ... ok
+test run::session::tests::an_address_on_the_bridge_is_refused ... ok
+test scenario::load::tests::abort_needs_a_stop_to_replace ... ok
+test scenario::load::tests::after_names_a_missing_transition ... ok
+test scenario::load::tests::capture_path_syntax ... ok
+test scenario::load::tests::capture_used_before_it_is_made ... ok
+test scenario::load::tests::command_given_as_a_string ... ok
+test scenario::load::tests::compose_path_leaving_the_folder ... ok
+test scenario::load::tests::cycle_in_after ... ok
+test scenario::load::tests::database_url_set_by_the_scenario ... ok
+test scenario::load::tests::duplicate_operation_id ... ok
+test scenario::load::tests::duplicate_transition_id ... ok
+test scenario::load::tests::empty_command ... ok
+test scenario::load::tests::fields_of_another_transition_kind ... ok
+test scenario::load::tests::file_over_one_mebibyte ... ok
+test scenario::load::tests::invariant_from_an_unknown_transition ... ok
+test scenario::load::tests::link_leaving_the_folder ... ok
+test scenario::load::tests::probe_that_changes_data_needs_a_reason ... ok
+test scenario::load::tests::request_path_must_stay_on_the_app ... ok
+test scenario::load::tests::service_missing_from_compose ... ok
+test scenario::load::tests::start_of_a_running_version ... ok
+test scenario::load::tests::stop_that_removes_the_last_version ... ok
+test scenario::load::tests::the_example_loads ... ok
+test scenario::load::tests::the_fixtures_load ... ok
+test scenario::load::tests::unclosed_brace_in_a_path ... ok
+test scenario::load::tests::unknown_capture_in_a_path ... ok
+test scenario::load::tests::unknown_field ... ok
+test scenario::load::tests::unknown_format_version ... ok
+test scenario::load::tests::unknown_method ... ok
+test scenario::load::tests::unknown_rule ... ok
+test scenario::load::tests::unknown_version ... ok
+test scenario::load::tests::unsafe_name ... ok
+test scenario::load::tests::windows_mount_is_a_warning ... ok
+test scenario::load::tests::zero_limit ... ok
+test schedule::text::tests::after_an_abort_only_v1_is_left ... ok
+test schedule::text::tests::each_mistake_has_its_own_error ... ok
+test schedule::text::tests::the_example_round_trips ... ok
+test trace::store::tests::authorization_is_never_written ... ok
+test trace::store::tests::format_version_mismatch_is_refused ... ok
+test trace::store::tests::numbers_survive_as_written ... ok
+test trace::store::tests::secret_capture_is_never_written ... ok
+test trace::store::tests::trace_round_trips ... ok
+test trace::store::tests::trace_size_limit_is_enforced ... ok
+
+test result: ok. 116 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 945.60s
+
+     Running unittests src/main.rs (target/debug/build/skew/9e8fffb31c6d471c/out/skew-9e8fffb31c6d471c)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/cli.rs (target/debug/build/skew/07d63fa14d555acc/out/cli-07d63fa14d555acc)
+
+running 7 tests
+test clean_without_runs_has_nothing_to_do ... ok
+test forbidden_compose_setting_exits_with_3 ... ok
+test help_exits_with_0 ... ok
+test invalid_scenario_exits_with_3 ... ok
+test loading_creates_no_resources ... ok
+test no_source_file_contains_the_forbidden_word ... ok
+test unknown_command_exits_with_3 ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.00s
+
+     Running tests/docker_clean.rs (target/debug/build/skew/51f7b0a17732c44c/out/docker_clean-51f7b0a17732c44c)
+
+running 3 tests
+test a_run_killed_while_docker_is_creating_is_cleaned ... ok
+test a_running_run_is_skipped_and_a_killed_one_is_cleaned ... ok
+test one_interrupt_cleans_up ... stopping and cleaning up; press Ctrl+C again to exit at once
+ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 147.87s
+
+     Running tests/docker_faults.rs (target/debug/build/skew/9dc2c362df5d2b4b/out/docker_faults-9dc2c362df5d2b4b)
+
+running 12 tests
+test app_killed_from_outside_during_a_request ... ok
+test app_over_its_memory_limit ... ok
+test cleanup_fails_after_a_clean_result ... d3bc38c8: removed 11
+ok
+test control_without_a_fault_is_clean ... ok
+test docker_unavailable_at_the_start ... ok
+test forwarder_stopped ... ok
+test migration_hangs ... ok
+test migration_that_always_fails_is_the_scenarios_fault ... ok
+test postgres_stopped_during_a_schedule ... ok
+test readiness_never_reached ... ok
+test request_timeout_is_inconclusive ... ok
+test trace_folder_not_writable ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 939.54s
+
+     Running tests/docker_slice.rs (target/debug/build/skew/1e551af1ef4c58e2/out/docker_slice-1e551af1ef4c58e2)
+
+running 1 test
+test the_address_defect_is_found_and_reproduced ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 267.50s
+
+     Running tests/saved_traces.rs (target/debug/build/skew/d013867c198b717c/out/saved_traces-d013867c198b717c)
+
+running 1 test
+test checkpoint_a_traces_give_the_same_findings ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.22s
+
+   Doc-tests skew
+error[E0433]: cannot find module or crate `rand_chacha` in this scope
+ --> src/schedule/order.rs:7:5
+  |
+7 | use rand_chacha::rand_core::{Rng, SeedableRng};
+  |     ^^^^^^^^^^^ use of unresolved module or unlinked crate `rand_chacha`
+  |
+  = help: if you wanted to use a crate named `rand_chacha`, use `cargo add rand_chacha` to add it to your `Cargo.toml`
+
+error[E0432]: unresolved import `rand_chacha`
+ --> src/schedule/order.rs:6:5
+  |
+6 | use rand_chacha::ChaCha8Rng;
+  |     ^^^^^^^^^^^ use of unresolved module or unlinked crate `rand_chacha`
+  |
+  = help: if you wanted to use a crate named `rand_chacha`, use `cargo add rand_chacha` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `regex` in this scope
+  --> src/compare/rules.rs:26:12
+   |
+26 |     Format(regex::Regex),
+   |            ^^^^^ use of unresolved module or unlinked crate `regex`
+   |
+   = help: if you wanted to use a crate named `regex`, use `cargo add regex` to add it to your `Cargo.toml`
+
+error: aborting due to 3 previous errors
+
+Some errors have detailed explanations: E0432, E0433.
+For more information about an error, try `rustc --explain E0432`.
+error: doctest failed, to rerun pass `--doc`
+
+Caused by:
+  process didn't exit successfully: `/home/user/.rustup/toolchains/1.101.0-x86_64-unknown-linux-gnu/bin/rustdoc --edition=2024 --crate-type lib --color auto --crate-name skew --test src/lib.rs --test-run-directory /home/user/skew --test-args --test-threads=1 --forbid=unsafe_code --extern anyhow=/home/user/skew/target/debug/build/anyhow/a1b157240c5d8e3c/out/libanyhow-a1b157240c5d8e3c.rlib --extern assert_cmd=/home/user/skew/target/debug/build/assert_cmd/48a9092e4fc45de5/out/libassert_cmd-48a9092e4fc45de5.rlib --extern clap=/home/user/skew/target/debug/build/clap/17f1a2988c0b3ad6/out/libclap-17f1a2988c0b3ad6.rlib --extern ctrlc=/home/user/skew/target/debug/build/ctrlc/3fc885624f30163f/out/libctrlc-3fc885624f30163f.rlib --extern postgres=/home/user/skew/target/debug/build/postgres/9144e09ce8ad26f1/out/libpostgres-9144e09ce8ad26f1.rlib --extern serde=/home/user/skew/target/debug/build/serde/931f8a02fe4e9c95/out/libserde-931f8a02fe4e9c95.rlib --extern serde_saphyr=/home/user/skew/target/debug/build/serde-saphyr/2bea3791615b02f6/out/libserde_saphyr-2bea3791615b02f6.rlib --extern serde_json=/home/user/skew/target/debug/build/serde_json/1a8147e672926dd0/out/libserde_json-1a8147e672926dd0.rlib --extern sha2=/home/user/skew/target/debug/build/sha2/3e7d4328824c37ab/out/libsha2-3e7d4328824c37ab.rlib --extern skew=/home/user/skew/target/debug/build/skew/09070c6f9f2933cb/out/libskew-09070c6f9f2933cb.rlib --extern tempfile=/home/user/skew/target/debug/build/tempfile/b317c244cff0a15e/out/libtempfile-b317c244cff0a15e.rlib --extern thiserror=/home/user/skew/target/debug/build/thiserror/580654abaee2aaab/out/libthiserror-580654abaee2aaab.rlib --extern ureq=/home/user/skew/target/debug/build/ureq/2dfce4f71839e599/out/libureq-2dfce4f71839e599.rlib -L dependency=/home/user/skew/target/debug/build/annotate-snippets/4234cab8e1ea408d/out -L dependency=/home/user/skew/target/debug/build/anstream/ffcf1f1098d1bde0/out -L dependency=/home/user/skew/target/debug/build/anstyle-parse/805ce73c014c4561/out -L dependency=/home/user/skew/target/debug/build/anstyle-query/f4187e4862dcf027/out -L dependency=/home/user/skew/target/debug/build/anstyle/25cbe6ab0fdf69d5/out -L dependency=/home/user/skew/target/debug/build/anyhow/a1b157240c5d8e3c/out -L dependency=/home/user/skew/target/debug/build/async-trait/52e69707fa9cc670/out -L dependency=/home/user/skew/target/debug/build/base64/5a05fabf34a18395/out -L dependency=/home/user/skew/target/debug/build/bitflags/c9beb7a330087e19/out -L dependency=/home/user/skew/target/debug/build/block-buffer/4447907d48224594/out -L dependency=/home/user/skew/target/debug/build/bstr/9e118c8a188da442/out -L dependency=/home/user/skew/target/debug/build/byteorder/1df65a6529bca532/out -L dependency=/home/user/skew/target/debug/build/bytes/507546140a6f096e/out -L dependency=/home/user/skew/target/debug/build/cfg-if/0a2011cd8e7ab71c/out -L dependency=/home/user/skew/target/debug/build/chacha20/7b6f7fa4b991c3c7/out -L dependency=/home/user/skew/target/debug/build/clap/17f1a2988c0b3ad6/out -L dependency=/home/user/skew/target/debug/build/clap_builder/a3bba41295516f1c/out -L dependency=/home/user/skew/target/debug/build/clap_derive/ed7fb27475a9255b/out -L dependency=/home/user/skew/target/debug/build/clap_lex/dc8cc4b3e3a6b451/out -L dependency=/home/user/skew/target/debug/build/cmov/d3f2b7e924cddcad/out -L dependency=/home/user/skew/target/debug/build/colorchoice/00e89882f60637d4/out -L dependency=/home/user/skew/target/debug/build/const-oid/41183d234a5ed8ea/out -L dependency=/home/user/skew/target/debug/build/core_detect/a94d62b7be275c35/out -L dependency=/home/user/skew/target/debug/build/cpufeatures/398096aa9d04baa5/out -L dependency=/home/user/skew/target/debug/build/crypto-common/bf71ded4cd5aefda/out -L dependency=/home/user/skew/target/debug/build/ctrlc/3fc885624f30163f/out -L dependency=/home/user/skew/target/debug/build/ctutils/e899a74078464514/out -L dependency=/home/user/skew/target/debug/build/difflib/ab8b18c898928fac/out -L dependency=/home/user/skew/target/debug/build/digest/1dc4c7e7e3200577/out -L dependency=/home/user/skew/target/debug/build/encoding_rs/54dae0ac6d51899f/out -L dependency=/home/user/skew/target/debug/build/encoding_rs_io/068bfc8c5957f134/out -L dependency=/home/user/skew/target/debug/build/fallible-iterator/9955b70679ba0b12/out -L dependency=/home/user/skew/target/debug/build/fastrand/2d5453a4d54660c2/out -L dependency=/home/user/skew/target/debug/build/futures-channel/17b6ede6be319914/out -L dependency=/home/user/skew/target/debug/build/futures-core/d0b446e6ec6a8c46/out -L dependency=/home/user/skew/target/debug/build/futures-sink/aeacf431a0399b1b/out -L dependency=/home/user/skew/target/debug/build/futures-task/ec0f3b7b28023036/out -L dependency=/home/user/skew/target/debug/build/futures-util/ea2553f87f76005e/out -L dependency=/home/user/skew/target/debug/build/getrandom/a2955be28d446a04/out -L dependency=/home/user/skew/target/debug/build/granit-parser/8a5f31b47a90553f/out -L dependency=/home/user/skew/target/debug/build/hmac/d690b17511d230ad/out -L dependency=/home/user/skew/target/debug/build/http/cec2e799e3f3aaa8/out -L dependency=/home/user/skew/target/debug/build/httparse/95b0142e8c048ef2/out -L dependency=/home/user/skew/target/debug/build/hybrid-array/7fec7c43f79f0de1/out -L dependency=/home/user/skew/target/debug/build/is_terminal_polyfill/3ea3faeff0ad7247/out -L dependency=/home/user/skew/target/debug/build/itoa/8e4997640a99bdae/out -L dependency=/home/user/skew/target/debug/build/libc/d0d82bd9f3fca33d/out -L dependency=/home/user/skew/target/debug/build/linux-raw-sys/edb4c50d3871ff12/out -L dependency=/home/user/skew/target/debug/build/lock_api/d60f4687eae888bf/out -L dependency=/home/user/skew/target/debug/build/log/5a5e75307b5910eb/out -L dependency=/home/user/skew/target/debug/build/md-5/40b7e59472c79220/out -L dependency=/home/user/skew/target/debug/build/memchr/23dab6b974e0b9fb/out -L dependency=/home/user/skew/target/debug/build/mio/4c3afd55b161117e/out -L dependency=/home/user/skew/target/debug/build/multiversion_no_op/8df3847f893a3153/out -L dependency=/home/user/skew/target/debug/build/nix/710a5f386e5a0f80/out -L dependency=/home/user/skew/target/debug/build/nohash-hasher/6d09a09d4227c532/out -L dependency=/home/user/skew/target/debug/build/num-traits/dbd2901b04d480c2/out -L dependency=/home/user/skew/target/debug/build/once_cell/62a13c2d3e5d58cd/out -L dependency=/home/user/skew/target/debug/build/parking_lot/090c71ab465c0c60/out -L dependency=/home/user/skew/target/debug/build/parking_lot_core/58de41004e5c0b5b/out -L dependency=/home/user/skew/target/debug/build/percent-encoding/2e5bdf36d5bcdce8/out -L dependency=/home/user/skew/target/debug/build/phf/2ddbb1dd50bc5387/out -L dependency=/home/user/skew/target/debug/build/phf_shared/1787644253eb4e15/out -L dependency=/home/user/skew/target/debug/build/pin-project-lite/b6d2fb284a850343/out -L dependency=/home/user/skew/target/debug/build/postgres-protocol/85daca6e8876be7e/out -L dependency=/home/user/skew/target/debug/build/postgres-types/64d39d916c8ce35e/out -L dependency=/home/user/skew/target/debug/build/postgres/9144e09ce8ad26f1/out -L dependency=/home/user/skew/target/debug/build/predicates-core/e9b2360e56e1b5ee/out -L dependency=/home/user/skew/target/debug/build/predicates-tree/dff13fb94a62c9f6/out -L dependency=/home/user/skew/target/debug/build/predicates/5e7575e6b3b61672/out -L dependency=/home/user/skew/target/debug/build/rand/96293219df9de8fc/out -L dependency=/home/user/skew/target/debug/build/rand_core/fc5a629a201da8d1/out -L dependency=/home/user/skew/target/debug/build/regex-automata/41403b07accbec9f/out -L dependency=/home/user/skew/target/debug/build/rustix/3c03eb7f7d9229da/out -L dependency=/home/user/skew/target/debug/build/scopeguard/4439989b4b8cff3b/out -L dependency=/home/user/skew/target/debug/build/serde-saphyr/2bea3791615b02f6/out -L dependency=/home/user/skew/target/debug/build/serde/931f8a02fe4e9c95/out -L dependency=/home/user/skew/target/debug/build/serde_core/d1317eb5f8cfb24e/out -L dependency=/home/user/skew/target/debug/build/serde_derive/b87dc03ba3453dd0/out -L dependency=/home/user/skew/target/debug/build/serde_json/1a8147e672926dd0/out -L dependency=/home/user/skew/target/debug/build/sha2/3e7d4328824c37ab/out -L dependency=/home/user/skew/target/debug/build/simdutf8/469c070451405ec9/out -L dependency=/home/user/skew/target/debug/build/siphasher/517e7078c67cc98a/out -L dependency=/home/user/skew/target/debug/build/smallvec/598c0b45ca9b3429/out -L dependency=/home/user/skew/target/debug/build/socket2/55dd53299e6d68ed/out -L dependency=/home/user/skew/target/debug/build/stringprep/3ac190910e150449/out -L dependency=/home/user/skew/target/debug/build/strsim/4f101e9a230ae588/out -L dependency=/home/user/skew/target/debug/build/termtree/025db65c2eea239d/out -L dependency=/home/user/skew/target/debug/build/thiserror-impl/24930eced9dd432f/out -L dependency=/home/user/skew/target/debug/build/thiserror/580654abaee2aaab/out -L dependency=/home/user/skew/target/debug/build/tinyvec/c9cc014bd965efc7/out -L dependency=/home/user/skew/target/debug/build/tokio-postgres/fbea21457c83f9e2/out -L dependency=/home/user/skew/target/debug/build/tokio-util/dab5954b75275dd9/out -L dependency=/home/user/skew/target/debug/build/tokio/01af1bbfeddb130c/out -L dependency=/home/user/skew/target/debug/build/typenum/a71ec32307b8d2b8/out -L dependency=/home/user/skew/target/debug/build/unicode-bidi/d39b62d610789fec/out -L dependency=/home/user/skew/target/debug/build/unicode-normalization/c4d259266fafd4da/out -L dependency=/home/user/skew/target/debug/build/unicode-properties/d6ae14ca4c45fda2/out -L dependency=/home/user/skew/target/debug/build/unicode-width/0be1a975409d45fe/out -L dependency=/home/user/skew/target/debug/build/ureq-proto/da42a7879138505c/out -L dependency=/home/user/skew/target/debug/build/ureq/2dfce4f71839e599/out -L dependency=/home/user/skew/target/debug/build/utf8-zero/f1c3d5da494415b4/out -L dependency=/home/user/skew/target/debug/build/utf8parse/4e4cc6a96b486f62/out -L dependency=/home/user/skew/target/debug/build/wait-timeout/c8a3b66b63c3bb7b/out -L dependency=/home/user/skew/target/debug/build/whoami/6cfcddea8667e472/out -L dependency=/home/user/skew/target/debug/build/zmij/15ae6ea06ecc6ee6/out -C embed-bitcode=no --cfg 'feature="docker-tests"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("docker-tests"))' --error-format human` (exit status: 1)
+note: test exited abnormally; to see the full output pass --no-capture to the harness.
+exit code 1

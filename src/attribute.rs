@@ -194,7 +194,13 @@ fn shows(j: &Judged, sig: &Signature) -> Tried {
         Judgement::Inconclusive(why) => return Tried::Unknown(why.clone()),
         Judgement::Judged(findings) => findings,
     };
-    let mut result = Tried::Clean;
+    let ran = j.trace.of(&sig.op).is_some();
+    let mut result = match &j.trace.failed_migration {
+        Some(id) if !ran && id.0 != sig.op.0 => {
+            Tried::Unknown(format!("the migration '{}' failed first", id.0))
+        }
+        _ => Tried::Clean,
+    };
     for f in findings
         .iter()
         .filter(|f| f.signature.op == sig.op && hides(&f.signature.path, &sig.path))

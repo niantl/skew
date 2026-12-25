@@ -24,6 +24,7 @@ pub enum DiffKind {
     Identity,
     Crash,
     Invariant,
+    Migration,
 }
 
 /// `left` is what was expected, `right` what was seen.

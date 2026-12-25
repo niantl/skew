@@ -10,11 +10,11 @@ use serde_json::Value;
 use crate::attribute::{Attribution, attribute};
 use crate::compare::diff::{Use, traces};
 use crate::compare::judge::{Judgement, References, first_mismatch, judge, unstable};
-use crate::compare::{Class, Finding};
+use crate::compare::{Class, DiffKind, Finding, RefPattern};
 use crate::invariant;
 use crate::plan::{self, RunPlan, Step};
 use crate::run::Execute;
-use crate::scenario::{OpId, Scenario};
+use crate::scenario::{OpId, Scenario, TransitionId, Version};
 use crate::signature::Signature;
 use crate::trace::{InvalidReason, RunStatus, Trace};
 
@@ -190,6 +190,11 @@ impl Experiment {
     }
 
     fn judge(&mut self, mut trace: Trace, s: &Scenario) -> Judged {
+        let failed = self.failed_migration(&trace);
+        if let Some(f) = &failed {
+            trace.failed_migration = Some(TransitionId(f.signature.op.0.clone()));
+            trace.status = RunStatus::Valid;
+        }
         let judged = guarded(|| judge(&trace, &self.refs, s, &mut self.uses));
         let mut judgement = judged.unwrap_or_else(|reason| {
             let why = reason.to_string();
@@ -198,8 +203,39 @@ impl Experiment {
         });
         if let Judgement::Judged(findings) = &mut judgement {
             findings.extend(invariant::findings(&trace, s));
+            let downstream = findings.iter().any(|f| is_failure(f.class));
+            findings.extend(failed.map(|f| Finding { downstream, ..f }));
         }
         Judged { trace, judgement }
+    }
+
+    /// ADR 013: the command ended by itself with an error, and the same rollout works without traffic.
+    fn failed_migration(&self, trace: &Trace) -> Option<Finding> {
+        let RunStatus::Invalid(InvalidReason::MigrationFailed {
+            transition,
+            exit_code,
+            stderr,
+        }) = &trace.status
+        else {
+            return None;
+        };
+        let by_itself = *exit_code > 0 && ![125, 137].contains(exit_code);
+        let works_alone = self.r2_migrated.as_ref().is_some_and(Trace::is_valid);
+        (by_itself && works_alone).then(|| Finding {
+            class: Class::BehavioralDivergence,
+            signature: Signature {
+                op: OpId(transition.0.clone()),
+                path: "migration".into(),
+                kind: DiffKind::Migration,
+                pattern: RefPattern::SingleReference,
+                version: Version::V2,
+                origin: None,
+            },
+            downstream: false,
+            expected: Some("the migration succeeds, as it does without traffic".into()),
+            actual: Some(format!("exit code {exit_code}: {stderr}").into()),
+            note: Some("the steps after it did not run".into()),
+        })
     }
 
     /// Runs a schedule again, outside of the coverage.
@@ -575,8 +611,8 @@ mod tests {
     use super::testing::{Fake, is_schedule, ok, options};
     use super::*;
     use crate::plan::{PlanKind, Step};
+    use crate::scenario::Outcome;
     use crate::scenario::testing::example;
-    use crate::scenario::{Outcome, Version};
     use crate::schedule::generate::schedules;
     use crate::schedule::text;
     use serde_json::json;
@@ -655,8 +691,34 @@ mod tests {
             _ => Ok(ok()),
         };
         assert_eq!(check(|p, n, _| fail(p, n)).exit_code(&example()), INVALID);
+        // ADR 013: after traffic only, and every time, it is a divergence.
         let only_mixed = check(|p, n, _| if is_schedule(p) { fail(p, n) } else { Ok(ok()) });
-        assert_eq!(only_mixed.exit_code(&example()), HARNESS_FAILURE);
+        assert_eq!(only_mixed.exit_code(&example()), DIVERGENCE);
+        assert_eq!(only_mixed.groups[0].signature.op.0, "backfill");
+        // Not every time, or not by itself: nothing is concluded, or the harness is at fault.
+        let mut runs = 0;
+        let sometimes = check(|p, n, _| {
+            runs += usize::from(is_schedule(p) && n == 0);
+            if is_schedule(p) && runs != 3 {
+                fail(p, n)
+            } else {
+                Ok(ok())
+            }
+        });
+        assert_eq!(sometimes.exit_code(&example()), ATTENTION);
+        for code in [137, -1] {
+            let killed = check(|p, n, _| match fail(p, n) {
+                Err(InvalidReason::MigrationFailed {
+                    transition, stderr, ..
+                }) if is_schedule(p) => Err(InvalidReason::MigrationFailed {
+                    transition,
+                    exit_code: code,
+                    stderr,
+                }),
+                _ => Ok(ok()),
+            });
+            assert_eq!(killed.exit_code(&example()), HARNESS_FAILURE, "{code}");
+        }
     }
 
     #[test]

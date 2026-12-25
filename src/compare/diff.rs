@@ -225,7 +225,8 @@ impl<'a> Comparison<'a> {
             }
             // The rules below are about values that exist. A change from or to null is not one.
             _ if both_null => self.count(n, 1, false),
-            Kind::Unordered { key } if left.is_array() && right.is_array() => {
+            // Equal lists need no matching, so repeated keys are no problem in them.
+            Kind::Unordered { key } if differ && left.is_array() && right.is_array() => {
                 let before = self.result.differences.len() + self.result.ambiguous.len();
                 self.unordered(path, left, right, key.as_ref());
                 let after = self.result.differences.len() + self.result.ambiguous.len();
@@ -817,6 +818,14 @@ mod tests {
         let list = |v: &str| json!({"items": [{"k": 1, "v": "a"}, {"k": 1, "v": v}]});
         let (d, _) = full(rules, &list("b"), &list("c"));
         assert_eq!(d.ambiguous, [JsonPath::parse("$.items").unwrap()]);
+    }
+
+    #[test]
+    fn equal_lists_are_never_ambiguous() {
+        let rules = json!([{"op": "*", "path": "$.items", "unordered": {"key": "$.k"}}]);
+        let list = json!({"items": [{"k": 1, "v": "a"}, {"k": 1, "v": "b"}]});
+        let (d, _) = full(rules, &list, &list);
+        assert!(d.ambiguous.is_empty() && d.differences.is_empty());
     }
 
     #[test]

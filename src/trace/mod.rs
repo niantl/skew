@@ -93,6 +93,9 @@ pub struct Trace {
     pub timings: Vec<Timing>,
     #[serde(default)]
     pub invariants: Vec<crate::invariant::Checked>,
+    /// A migration that failed by itself, although it works without traffic (ADR 013). The run ended there.
+    #[serde(default)]
+    pub failed_migration: Option<TransitionId>,
     /// Captured values marked `secret`. They exist only in memory.
     #[serde(skip)]
     pub secrets: Vec<String>,
@@ -106,6 +109,7 @@ impl Trace {
             observations: Vec::new(),
             timings: Vec::new(),
             invariants: Vec::new(),
+            failed_migration: None,
             secrets: Vec::new(),
         }
     }

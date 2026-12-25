@@ -1,0 +1,38 @@
+skew: 1
+name: markdown-cache
+compose: compose.yaml
+
+versions:
+  v1: { service: markdown_cache_v1, port: 8080, ready: { path: /health, status: 200 } }
+  v2: { service: markdown_cache_v2, port: 8080, ready: { path: /health, status: 200 } }
+
+schema:
+  v1: { service: markdown_cache_v1, command: ["python", "app.py", "markdown-cache", "migrate", "fresh"] }
+  v2: { service: markdown_cache_v2, command: ["python", "app.py", "markdown-cache", "migrate", "fresh"] }
+
+rollout:
+  outcomes: [complete, abort]
+  transitions:
+    - { id: start_v2, kind: start, version: v2 }
+    - { id: stop_v1, kind: stop, version: v1 }
+
+setup:
+  - id: create-issue
+    request: { method: POST, path: /issues, json: { description: "first text" } }
+    capture: { issue: { path: $.id, identity: issue } }
+
+operations:
+  - id: edit
+    request: { method: PUT, path: "/issues/{issue}", json: { description: "second text" } }
+  - id: view
+    request: { method: GET, path: "/issues/{issue}" }
+
+probes:
+  - id: final-view
+    request: { method: GET, path: "/issues/{issue}" }
+
+compare:
+  rules:
+    - { op: "*", path: "$.description_html", expected: equals_serving_reference, reason: "V2 renders paragraphs with another attribute, which is why the cache version changed" }
+
+limits: { request_ms: 5000, ready_ms: 60000, migrate_ms: 60000, memory_mb: 128, cpus: 1 }

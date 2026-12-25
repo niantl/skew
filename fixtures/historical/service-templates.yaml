@@ -1,0 +1,39 @@
+skew: 1
+name: service-templates
+compose: compose.yaml
+
+versions:
+  v1: { service: service_templates_v1, port: 8080, ready: { path: /health, status: 200 } }
+  v2: { service: service_templates_v2, port: 8080, ready: { path: /health, status: 200 } }
+
+schema:
+  v1: { service: service_templates_v1, command: ["python", "app.py", "service-templates", "migrate", "fresh-v1"] }
+  v2: { service: service_templates_v2, command: ["python", "app.py", "service-templates", "migrate", "fresh-v2"] }
+
+rollout:
+  outcomes: [complete, abort]
+  transitions:
+    - { id: rename, kind: migrate, service: service_templates_v2, command: ["python", "app.py", "service-templates", "migrate", "rename"] }
+    - { id: start_v2, kind: start, version: v2 }
+    - { id: stop_v1, kind: stop, version: v1 }
+    - { id: cleanup, kind: migrate, service: service_templates_v2, command: ["python", "app.py", "service-templates", "migrate", "cleanup"] }
+
+setup:
+  - id: create-template
+    request: { method: POST, path: /admin/templates, json: { type: slack } }
+
+operations:
+  - id: create-first
+    request: { method: POST, path: /projects, json: { name: first } }
+    capture: { first: { path: $.id, identity: project } }
+  - id: create-second
+    request: { method: POST, path: /projects, json: { name: second } }
+    capture: { second: { path: $.id, identity: project } }
+
+probes:
+  - id: services-of-first
+    request: { method: GET, path: "/projects/{first}/services" }
+  - id: services-of-second
+    request: { method: GET, path: "/projects/{second}/services" }
+
+limits: { request_ms: 5000, ready_ms: 60000, migrate_ms: 60000, memory_mb: 128, cpus: 1 }

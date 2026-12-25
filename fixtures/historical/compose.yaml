@@ -1,0 +1,25 @@
+services:
+  service_templates_v1:
+    build: ./app
+    command: ["python", "app.py", "service-templates", "serve", "v1"]
+    read_only: true
+  service_templates_v2:
+    build: ./app
+    command: ["python", "app.py", "service-templates", "serve", "v2"]
+    read_only: true
+  parallel_builds_v1:
+    build: ./app
+    command: ["python", "app.py", "parallel-builds", "serve", "v1"]
+    read_only: true
+  parallel_builds_v2:
+    build: ./app
+    command: ["python", "app.py", "parallel-builds", "serve", "v2"]
+    read_only: true
+  markdown_cache_v1:
+    build: ./app
+    command: ["python", "app.py", "markdown-cache", "serve", "v1"]
+    read_only: true
+  markdown_cache_v2:
+    build: ./app
+    command: ["python", "app.py", "markdown-cache", "serve", "v2"]
+    read_only: true

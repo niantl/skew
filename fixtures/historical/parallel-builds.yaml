@@ -1,0 +1,30 @@
+skew: 1
+name: parallel-builds
+compose: compose.yaml
+
+versions:
+  v1: { service: parallel_builds_v1, port: 8080, ready: { path: /health, status: 200 } }
+  v2: { service: parallel_builds_v2, port: 8080, ready: { path: /health, status: 200 } }
+
+schema:
+  v1: { service: parallel_builds_v1, command: ["python", "app.py", "parallel-builds", "migrate", "fresh"] }
+  v2: { service: parallel_builds_v2, command: ["python", "app.py", "parallel-builds", "migrate", "fresh"] }
+
+rollout:
+  outcomes: [complete, abort]
+  transitions:
+    - { id: start_v2, kind: start, version: v2 }
+    - { id: stop_v1, kind: stop, version: v1 }
+
+operations:
+  - id: push-commit
+    request: { method: POST, path: /builds, json: { name: rspec, parallel: 9 } }
+    capture: { build: { path: $.id, identity: build } }
+  - id: runner-requests-job
+    request: { method: GET, path: "/builds/{build}/variables" }
+
+probes:
+  - id: final-variables
+    request: { method: GET, path: "/builds/{build}/variables" }
+
+limits: { request_ms: 5000, ready_ms: 60000, migrate_ms: 60000, memory_mb: 128, cpus: 1 }

@@ -35,4 +35,7 @@ compare:
   rules:
     - { op: "*", path: "$.description_html", expected: equals_serving_reference, reason: "V2 renders paragraphs with another attribute, which is why the cache version changed" }
 
+invariants:
+  - { id: html-shows-text, sql: "SELECT id FROM issues WHERE strpos(description_html, description) = 0", valid_from: start }
+
 limits: { request_ms: 5000, ready_ms: 60000, migrate_ms: 60000, memory_mb: 128, cpus: 1 }

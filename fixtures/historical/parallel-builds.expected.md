@@ -18,3 +18,5 @@ if V1 stored the job, or if V2 serves the runner.
 database migration in this case, as in the incident.
 
 **Rules:** none.
+
+**General invariants**, from the API description: `name-present`, `has-parallel`. Their author knew the defect, so they are no blind baseline.

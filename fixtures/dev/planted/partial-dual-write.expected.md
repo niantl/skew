@@ -12,4 +12,4 @@ A `rename` served by V1 after V2's change also shows the old address in its answ
 
 **Corrected twin.** V2 writes both columns. No order goes wrong.
 
-**Rules:** none. **General invariants:** the address shown last equals the address saved last.
+**Rules:** none. **General invariants**, from the API description: `name-present`, `email-valid`, `one-customer`. Their author knew the defect, so they are no blind baseline.

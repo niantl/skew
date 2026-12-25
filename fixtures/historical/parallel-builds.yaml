@@ -27,4 +27,8 @@ probes:
   - id: final-variables
     request: { method: GET, path: "/builds/{build}/variables" }
 
+invariants:
+  - { id: name-present, sql: "SELECT id FROM builds WHERE name = ''", valid_from: start }
+  - { id: has-parallel, sql: "SELECT id FROM builds WHERE options->'parallel' IS NULL", valid_from: start }
+
 limits: { request_ms: 5000, ready_ms: 60000, migrate_ms: 60000, memory_mb: 128, cpus: 1 }

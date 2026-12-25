@@ -11,4 +11,4 @@ V1 always shows `pending`, so nothing is wrong after an abort.
 
 **Corrected twin.** The default is `pending`. No order goes wrong.
 
-**Rules:** none. **General invariants:** an order whose status was never set is `pending`.
+**Rules:** none. **General invariants**, from the API description: `item-present`, `status-known`, `state-known`. Their author knew the defect, so they are no blind baseline.

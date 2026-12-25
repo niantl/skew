@@ -11,4 +11,4 @@ if the name was not written again after `expand`. V1 reads the old column and is
 
 **Corrected twin.** `backfill` keeps everything after the first space. No order goes wrong.
 
-**Rules:** none. **General invariants:** the name shown last equals the name saved last.
+**Rules:** none. **General invariants**, from the API description: `name-present`, `city-present`, `one-customer`. Their author knew the defect, so they are no blind baseline.

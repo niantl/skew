@@ -38,5 +38,9 @@ probes:
   - id: final-second
     request: { method: GET, path: "/orders/{order_second}" }
 
+invariants:
+  - { id: item-present, sql: "SELECT id FROM orders WHERE item = ''", valid_from: start }
+  - { id: status-known, sql: "SELECT id FROM orders WHERE status NOT IN ('pending', 'shipped')", valid_from: start }
+  - { id: state-known, sql: "SELECT id FROM orders WHERE state NOT IN ('pending', 'shipped')", valid_from: expand }
 
 limits: { request_ms: 5000, ready_ms: 60000, migrate_ms: 60000, memory_mb: 128, cpus: 1 }

@@ -20,3 +20,5 @@ both are created after `cleanup`.
 cleanup follow the original code. The incident was found while old and new code ran together; here the defect needs only V2 and the trigger.
 
 **Rules:** none.
+
+**General invariants**, from the API description: `one-service-each`, `service-has-project`. Their author knew the defect, so they are no blind baseline.

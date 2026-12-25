@@ -21,3 +21,5 @@ view by V2 comes first and V2 serves `edit`; that order is not in the scenario e
 **Rules**
 
 - `$.description_html`: `expected: equals_serving_reference`. V2 renders paragraphs with another attribute; this is why the cache version changed.
+
+**General invariants**, from the API description: `html-shows-text`. Their author knew the defect, so they are no blind baseline.

@@ -11,4 +11,4 @@ hundredth of it, rounded down to 0. Not wrong while no row is marked, or once on
 
 **Corrected twin.** Cents get a column of their own, V2 writes both, and a trigger converts what V1 writes. No order goes wrong.
 
-**Rules:** none. **General invariants:** the price shown last equals the price saved last.
+**Rules:** none. **General invariants**, from the API description: `item-present`, `price-positive`, `one-order`. Their author knew the defect, so they are no blind baseline.

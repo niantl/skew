@@ -12,4 +12,4 @@ or if V1 serves it. An abort can also follow `backfill`, and then V1 shows the o
 
 **Corrected twin.** `backfill` skips rows that have a `comment`. No order goes wrong.
 
-**Rules:** none. **General invariants:** the note shown last equals the note saved last.
+**Rules:** none. **General invariants**, from the API description: `item-present`, `note-present`, `one-order`. Their author knew the defect, so they are no blind baseline.

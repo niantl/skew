@@ -35,5 +35,9 @@ probes:
   - id: final-read
     request: { method: GET, path: "/customers/{customer}" }
 
+invariants:
+  - { id: name-present, sql: "SELECT id FROM customers WHERE name = ''", valid_from: start }
+  - { id: email-valid, sql: "SELECT id FROM customers WHERE email NOT LIKE '%@%'", valid_from: start }
+  - { id: one-customer, sql: "SELECT count(*) FROM customers HAVING count(*) > 1", valid_from: start }
 
 limits: { request_ms: 5000, ready_ms: 60000, migrate_ms: 60000, memory_mb: 128, cpus: 1 }

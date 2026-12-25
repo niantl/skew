@@ -36,4 +36,8 @@ probes:
   - id: services-of-second
     request: { method: GET, path: "/projects/{second}/services" }
 
+invariants:
+  - { id: one-service-each, sql: "SELECT project_id, type FROM services WHERE project_id IS NOT NULL GROUP BY project_id, type HAVING count(*) > 1", valid_from: start }
+  - { id: service-has-project, sql: "SELECT id FROM services s WHERE project_id IS NOT NULL AND NOT EXISTS (SELECT 1 FROM projects p WHERE p.id = s.project_id)", valid_from: start }
+
 limits: { request_ms: 5000, ready_ms: 60000, migrate_ms: 60000, memory_mb: 128, cpus: 1 }

@@ -148,10 +148,10 @@ def load(folder, skew):
         text = (text if text.exists() else path.with_name("expected.md")).read_text()
         mechanism = re.search(r"\*\*Mechanism:\*\* (.+?)\.", text)
         orders = json.loads(subprocess.run([skew, "plan", "--orders", str(path)], check=True, capture_output=True, text=True).stdout)
-        historical = path.parent.name == "historical"
+        parts = path.relative_to(REPO / "fixtures").parts
         yield {
             "name": file.stem,
-            "set": "historical" if historical else "planted" if path.stem.endswith("faulty") else "control",
+            "set": parts[0] if parts[0] in ("historical", "pilot") else "planted" if path.stem.endswith("faulty") or path.stem == "faulty" else "control",
             "mechanism": mechanism[1] if mechanism else None,
             "exit_code": report["exit_code"],
             "result": report["result"],

@@ -1,0 +1,41 @@
+commit fd42225, 2026-12-25T21:36:20+00:00
+
+service-templates: V2 creates the first project while both columns exist
+   migration: fresh-v1
+   v1 POST /admin/templates         {"type": "slack"}                -> {"type" : "slack"}
+   migration: rename
+   v2 POST /projects                {"name": "first"}                -> {"id" : 1, "name" : "first"}
+   v1 POST /projects                {"name": "second"}               -> {"id" : 2, "name" : "second"}
+   v2 GET  /projects/2/services                                      -> {"services" : ["slack", "slack"]}
+
+service-templates: control: V1 creates both
+   migration: fresh-v1
+   v1 POST /admin/templates         {"type": "slack"}                -> {"type" : "slack"}
+   migration: rename
+   v1 POST /projects                {"name": "first"}                -> {"id" : 1, "name" : "first"}
+   v1 POST /projects                {"name": "second"}               -> {"id" : 2, "name" : "second"}
+   v1 GET  /projects/2/services                                      -> {"services" : ["slack"]}
+
+parallel-builds: V2 stores the job, V1 answers the runner
+   migration: fresh
+   v2 POST /builds                  {"name": "rspec", "parallel": 9} -> {"id" : 1, "name" : "rspec"}
+   v1 GET  /builds/1/variables                                       -> {"CI_NODE_INDEX" : "1", "CI_NODE_TOTAL" : "{\"total\": 9, \"number\": 9}"}
+   v2 GET  /builds/1/variables                                       -> {"CI_NODE_INDEX" : "1", "CI_NODE_TOTAL" : "9"}
+
+parallel-builds: control: V1 stores the job
+   migration: fresh
+   v1 POST /builds                  {"name": "rspec", "parallel": 9} -> {"id" : 1, "name" : "rspec"}
+   v1 GET  /builds/1/variables                                       -> {"CI_NODE_INDEX" : "1", "CI_NODE_TOTAL" : "9"}
+   v2 GET  /builds/1/variables                                       -> {"CI_NODE_INDEX" : "1", "CI_NODE_TOTAL" : "9"}
+
+markdown-cache: V1 renders, V2 saves the edit
+   migration: fresh
+   v1 POST /issues                  {"description": "first text"}    -> {"id" : 1, "description" : "first text", "description_html" : "<p>first text</p>"}
+   v2 PUT  /issues/1                {"description": "second text"}   -> {"id" : 1, "description" : "second text", "description_html" : "<p dir=\"auto\">first text</p>"}
+   v2 GET  /issues/1                                                 -> {"id" : 1, "description" : "second text", "description_html" : "<p dir=\"auto\">first text</p>"}
+
+markdown-cache: control: V1 does both
+   migration: fresh
+   v1 POST /issues                  {"description": "first text"}    -> {"id" : 1, "description" : "first text", "description_html" : "<p>first text</p>"}
+   v1 PUT  /issues/1                {"description": "second text"}   -> {"id" : 1, "description" : "second text", "description_html" : "<p>second text</p>"}
+   v1 GET  /issues/1                                                 -> {"id" : 1, "description" : "second text", "description_html" : "<p>second text</p>"}

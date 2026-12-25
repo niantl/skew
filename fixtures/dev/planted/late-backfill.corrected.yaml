@@ -1,0 +1,39 @@
+skew: 1
+name: late-backfill-corrected
+compose: compose.yaml
+
+versions:
+  v1: { service: late_backfill_v1, port: 8080, ready: { path: /health, status: 200 } }
+  v2: { service: late_backfill_v2, port: 8080, ready: { path: /health, status: 200 } }
+
+schema:
+  v1: { service: late_backfill_v1, command: ["python", "app.py", "late-backfill", "migrate", "fresh-v1"] }
+  v2: { service: late_backfill_v2, command: ["python", "app.py", "late-backfill", "migrate", "fresh-v2"] }
+
+rollout:
+  outcomes: [complete, abort]
+  transitions:
+    - { id: expand, kind: migrate, service: late_backfill_v2, command: ["python", "app.py", "late-backfill", "migrate", "expand"] }
+    - { id: start_v2, kind: start, version: v2 }
+    - { id: backfill, kind: migrate, service: late_backfill_v2, command: ["python", "app.py", "late-backfill", "migrate", "backfill-fixed"] }
+    - { id: stop_v1, kind: stop, version: v1 }
+
+setup:
+  - id: create-order
+    request: { method: POST, path: "/orders", json: { item: "lamp-7", note: "leave at door" } }
+    capture: { order: { path: $.id, identity: order } }
+
+operations:
+  - id: change-note
+    request: { method: PUT, path: "/orders/{order}/note", json: { note: "call before" } }
+  - id: read-order
+    request: { method: GET, path: "/orders/{order}" }
+  - id: change-item
+    request: { method: PUT, path: "/orders/{order}/item", json: { item: "lamp-8" } }
+
+probes:
+  - id: final-read
+    request: { method: GET, path: "/orders/{order}" }
+
+
+limits: { request_ms: 5000, ready_ms: 60000, migrate_ms: 60000, memory_mb: 128, cpus: 1 }

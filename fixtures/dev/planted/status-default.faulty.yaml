@@ -1,0 +1,42 @@
+skew: 1
+name: status-default-faulty
+compose: compose.yaml
+
+versions:
+  v1: { service: status_default_v1, port: 8080, ready: { path: /health, status: 200 } }
+  v2: { service: status_default_v2, port: 8080, ready: { path: /health, status: 200 } }
+
+schema:
+  v1: { service: status_default_v1, command: ["python", "app.py", "status-default", "migrate", "fresh-v1"] }
+  v2: { service: status_default_v2, command: ["python", "app.py", "status-default", "migrate", "fresh-v2"] }
+
+rollout:
+  outcomes: [complete, abort]
+  transitions:
+    - { id: expand, kind: migrate, service: status_default_v2, command: ["python", "app.py", "status-default", "migrate", "expand"] }
+    - { id: start_v2, kind: start, version: v2 }
+    - { id: backfill, kind: migrate, service: status_default_v2, command: ["python", "app.py", "status-default", "migrate", "backfill"] }
+    - { id: stop_v1, kind: stop, version: v1 }
+
+setup:
+  - id: create-first
+    request: { method: POST, path: "/orders", json: { item: "lamp-7" } }
+    capture: { order_first: { path: $.id, identity: order } }
+
+operations:
+  - id: create-second
+    request: { method: POST, path: "/orders", json: { item: "desk-9" } }
+    capture: { order_second: { path: $.id, identity: order } }
+  - id: read-first
+    request: { method: GET, path: "/orders/{order_first}" }
+  - id: ship-first
+    request: { method: PUT, path: "/orders/{order_first}/status", json: { status: "shipped" } }
+
+probes:
+  - id: final-first
+    request: { method: GET, path: "/orders/{order_first}" }
+  - id: final-second
+    request: { method: GET, path: "/orders/{order_second}" }
+
+
+limits: { request_ms: 5000, ready_ms: 60000, migrate_ms: 60000, memory_mb: 128, cpus: 1 }

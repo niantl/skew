@@ -1,0 +1,49 @@
+services:
+  partial_dual_write_v1:
+    build: ./app
+    command: ["python", "app.py", "partial-dual-write", "serve", "v1"]
+    read_only: true
+  partial_dual_write_v2:
+    build: ./app
+    command: ["python", "app.py", "partial-dual-write", "serve", "v2"]
+    read_only: true
+  partial_dual_write_v2_fixed:
+    build: ./app
+    command: ["python", "app.py", "partial-dual-write", "serve", "v2-fixed"]
+    read_only: true
+  name_split_v1:
+    build: ./app
+    command: ["python", "app.py", "name-split", "serve", "v1"]
+    read_only: true
+  name_split_v2:
+    build: ./app
+    command: ["python", "app.py", "name-split", "serve", "v2"]
+    read_only: true
+  status_default_v1:
+    build: ./app
+    command: ["python", "app.py", "status-default", "serve", "v1"]
+    read_only: true
+  status_default_v2:
+    build: ./app
+    command: ["python", "app.py", "status-default", "serve", "v2"]
+    read_only: true
+  late_backfill_v1:
+    build: ./app
+    command: ["python", "app.py", "late-backfill", "serve", "v1"]
+    read_only: true
+  late_backfill_v2:
+    build: ./app
+    command: ["python", "app.py", "late-backfill", "serve", "v2"]
+    read_only: true
+  price_units_v1:
+    build: ./app
+    command: ["python", "app.py", "price-units", "serve", "v1"]
+    read_only: true
+  price_units_v2:
+    build: ./app
+    command: ["python", "app.py", "price-units", "serve", "v2"]
+    read_only: true
+  price_units_v2_fixed:
+    build: ./app
+    command: ["python", "app.py", "price-units", "serve", "v2-fixed"]
+    read_only: true

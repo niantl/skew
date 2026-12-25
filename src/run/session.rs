@@ -667,7 +667,7 @@ mod docker_tests {
         let dir = tempfile::tempdir().unwrap();
         let mut s = stable(dir.path(), |s| {
             s.versions.v1.ready.path = "/nowhere/1".into();
-            s.limits.ready_ms = 3_000;
+            s.limits.ready_ms = 20_000;
         });
         let db = v1_database(&mut s);
         let error = s.start_app(V1, &db).unwrap_err();
@@ -675,6 +675,9 @@ mod docker_tests {
             matches!(&error.failure, Failure::NotReady { last, .. } if last == "status 404"),
             "{error}"
         );
+        // The app itself is up, so only the missing endpoint kept it from being ready.
+        assert_eq!(s.app_state(V1).unwrap(), AppState::Running);
+        assert_eq!(get(&s, V1, "/health").0, 200);
         s.finish().unwrap();
     }
 

@@ -22,7 +22,10 @@ pub struct Pool {
 
 /// How many workers fit into the memory that is free now. Each needs a database, two apps, a migration and the
 /// support services.
-pub fn default_workers(s: &Scenario) -> usize {
+pub fn default_workers(s: &Scenario, schedules: usize) -> usize {
+    if !pays_off(schedules) {
+        return 1;
+    }
     const DATABASE_MB: u64 = 256;
     let free = std::fs::read_to_string("/proc/meminfo")
         .ok()
@@ -34,6 +37,13 @@ pub fn default_workers(s: &Scenario) -> usize {
     let containers = 3 + s.support_services.len() as u64;
     let each = DATABASE_MB + containers * s.limits.memory_mb;
     workers_for(free.unwrap_or(0) / 1024, each, cpus)
+}
+
+/// A second worker takes about 54 s to start and clean up, and then saves 0.7 s per schedule
+/// (docs/evidence/p7/scaling-30).
+/// shortcut: measured on one computer, measure again if others behave differently.
+fn pays_off(schedules: usize) -> bool {
+    schedules >= 80
 }
 
 fn workers_for(free_mb: u64, each_mb: u64, cpus: usize) -> usize {
@@ -174,6 +184,17 @@ mod tests {
             [(); 4].map(|()| is_last(&active)),
             [false, false, true, true]
         );
+    }
+
+    #[test]
+    fn a_short_run_needs_one_worker() {
+        let file = concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/fixtures/apps/stable/scenario.yaml"
+        );
+        let s = crate::scenario::load(Path::new(file)).unwrap();
+        assert_eq!(default_workers(&s, 1), 1);
+        assert_eq!([79, 80].map(pays_off), [false, true]);
     }
 
     #[test]

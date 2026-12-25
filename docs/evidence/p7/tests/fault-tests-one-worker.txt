@@ -1,0 +1,12 @@
+2026-12-25T23:38:25+00:00
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.60s
+     Running tests/docker_faults.rs (target/debug/build/skew/5e77228f10f03e1c/out/docker_faults-5e77228f10f03e1c)
+
+running 2 tests
+test cleanup_fails_after_a_clean_result ... c382fc91: removed 11
+ok
+test postgres_stopped_during_a_schedule ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 10 filtered out; finished in 307.09s
+
+exit code 0

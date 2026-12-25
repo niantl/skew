@@ -1,0 +1,40 @@
+commit c260e60, 2026-12-25T22:42:48+00:00, cargo test --test docker_faults
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.91s
+     Running tests/docker_faults.rs (target/debug/build/skew/5e77228f10f03e1c/out/docker_faults-5e77228f10f03e1c)
+
+running 12 tests
+test app_killed_from_outside_during_a_request ... ok
+test app_over_its_memory_limit ... ok
+test cleanup_fails_after_a_clean_result ... FAILED
+test control_without_a_fault_is_clean ... ok
+test docker_unavailable_at_the_start ... ok
+test forwarder_stopped ... ok
+test migration_hangs ... ok
+test migration_that_always_fails_is_the_scenarios_fault ... ok
+test postgres_stopped_during_a_schedule ... FAILED
+test readiness_never_reached ... ok
+test request_timeout_is_inconclusive ... ok
+test trace_folder_not_writable ... ok
+
+failures:
+
+---- cleanup_fails_after_a_clean_result stdout ----
+
+thread 'cleanup_fails_after_a_clean_result' (85675) panicked at tests/docker_faults.rs:91:9:
+never happened: the references are done
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- postgres_stopped_during_a_schedule stdout ----
+
+thread 'postgres_stopped_during_a_schedule' (2361) panicked at tests/docker_faults.rs:91:9:
+never happened: the references are done
+
+
+failures:
+    cleanup_fails_after_a_clean_result
+    postgres_stopped_during_a_schedule
+
+test result: FAILED. 10 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1799.36s
+
+error: test failed, to rerun pass `--test docker_faults`
+exit code 101

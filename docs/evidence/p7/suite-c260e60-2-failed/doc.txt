@@ -1,0 +1,9 @@
+commit c260e60, 2026-12-25T23:34:36+00:00, cargo test --doc
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.79s
+   Doc-tests skew
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+exit code 0

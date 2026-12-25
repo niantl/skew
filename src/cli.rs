@@ -87,7 +87,7 @@ struct CheckArgs {
     /// Start no new schedule after this many minutes.
     #[arg(long, value_parser = clap::value_parser!(u32).range(1..))]
     max_minutes: Option<u32>,
-    /// Schedules to run at the same time, each on its own database server; by default as many as fit in memory
+    /// Schedules to run at the same time, each on its own database server; by default as many as fit in memory, or 1 for a short run
     #[arg(long, value_parser = clap::value_parser!(u32).range(1..=8))]
     workers: Option<u32>,
     /// Exit with 2 if a limit left schedules out.
@@ -233,9 +233,13 @@ fn check(args: &CheckArgs) -> anyhow::Result<i32> {
             .map(|m| Duration::from_secs(60 * u64::from(m))),
         attribute: !args.no_attribution,
     };
+    let most = options
+        .max_schedules
+        .unwrap_or(plans.len())
+        .min(plans.len());
     let workers = args
         .workers
-        .map_or_else(|| pool::default_workers(&s), |n| n as usize);
+        .map_or_else(|| pool::default_workers(&s, most), |n| n as usize);
     let mut runner = runner(&s, workers)?;
     let setup = started.elapsed();
     let experiment = Experiment::run(&mut runner, &s, plans, &options);

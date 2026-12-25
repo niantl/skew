@@ -1,0 +1,6 @@
+/target/
+/.skew/
+/.claude/settings.local.json
+/.superpowers/
+.env
+.env.*

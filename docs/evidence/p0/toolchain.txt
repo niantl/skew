@@ -1,0 +1,24 @@
+# Toolchain test in a temporary folder outside the repository, 2026-12-25T06:45:07Z
+rustc 1.101.0 (4fe83d837 2026-12-22)
+cc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+1.101.0-x86_64-unknown-linux-gnu (from rust-toolchain.toml)
+Diff in /tmp/scratch/linktest/build.rs:1:
+[31m-fn main() { println!("cargo:rustc-env=BUILT_BY_SCRIPT=yes"); }
+(B[m[32m+fn main() {
+(B[m[32m+    println!("cargo:rustc-env=BUILT_BY_SCRIPT=yes");
+(B[m[32m+}
+(B[m 
+Diff in /tmp/scratch/linktest/src/main.rs:1:
+ fn main() {
+[31m-    println!("linked and ran, build script ran: {}", env!("BUILT_BY_SCRIPT"));
+(B[m[32m+    println!(
+(B[m[32m+        "linked and ran, build script ran: {}",
+(B[m[32m+        env!("BUILT_BY_SCRIPT")
+(B[m[32m+    );
+(B[m }
+ 
+fmt exit=1
+clippy exit=0
+linked and ran, build script ran: yes
+run exit=0
+ELF 64-bit LSB pie executable, x86-64, interpreter /lib64/ld-linux-x86-64.so.2

@@ -1,0 +1,26 @@
+# scripts/check-env.sh, 2026-12-25T05:31:11Z, uncommitted working tree
+PASS  WSL2                    5.15.167.4-microsoft-standard-WSL2
+PASS  Linux filesystem        ext2/ext3
+PASS  CPUs                    4 cores
+WARN  Memory total            3833 MiB; at least 7900 MiB recommended
+WARN  Memory available        1342 MiB; at least 2048 MiB recommended
+PASS  Disk free               947 GiB
+PASS  Disk free (Windows C:)  20 GiB
+PASS  git                     git version 2.43.0
+PASS  docker CLI              Docker version 29.9.3, build 5457199
+PASS  docker compose          Docker Compose version v5.7.0
+PASS  docker context          default
+PASS  docker daemon           29.9.3 (Docker Desktop 4.99.0 (245822))
+PASS  Desktop WSL link        this distribution reaches Docker Desktop
+FAIL  rustup                  not found on PATH
+FAIL  rustc                   not found on PATH
+FAIL  cargo                   not found on PATH
+FAIL  rustfmt                 not found on PATH
+FAIL  clippy                  not found on PATH
+FAIL  C linker (cc)           not found on PATH
+PASS  python3                 Python 3.14.3
+PASS  node                    v24.14.0
+PASS  claude                  2.1.357 (Claude Code)
+
+6 required check(s) failed, 2 warning(s)
+exit=1

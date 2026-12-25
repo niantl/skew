@@ -1,0 +1,99 @@
+mode=masq run=343890cf started=2026-12-25T05:53:38Z engine=29.9.3
+=== A. What the two dual-homed containers can reach
+--- control: ordinary network connects to 1.1.1.1:443 (expect 0)
+    connected\
+    exit=0
+--- app connects to 1.1.1.1:443 (expect non-zero)
+    bash: connect: Network is unreachable
+    bash: line 1: /dev/tcp/1.1.1.1/443: Network is unreachable
+    exit=1
+--- PostgreSQL container connects to 1.1.1.1:443
+    connected\
+    exit=0
+--- PostgreSQL container connects to host.docker.internal:443 by address 192.168.65.254 (refused also means reachable)
+    bash: connect: Connection refused
+    bash: line 1: /dev/tcp/192.168.65.254/443: Connection refused
+    exit=1
+--- forwarder container connects to 1.1.1.1:443
+    exit=0
+--- control: forwarder still serves WSL2 on 127.0.0.1 (expect 0)
+    <title>Welcome to nginx!</title>
+    exit=0
+--- control: PostgreSQL still answers WSL2 on 127.0.0.1 (expect 1)
+    1
+    exit=0
+=== B. Can the app make PostgreSQL connect out?
+--- app role: control: ordinary SQL works
+    app|18.7 (Debian 18.7-1.pgdg12+5)
+    exit=0
+--- app role: extensions it may create itself (trusted)
+    btree_gin btree_gist citext cube dict_int fuzzystrmatch hstore intarray isn lo ltree pg_trgm pgcrypto plpgsql seg tablefunc tcn tsm_system_rows tsm_system_time unaccent uuid-ossp
+    exit=0
+--- app role: extensions already installed
+    plpgsql
+    exit=0
+--- app role: create dblink
+    ERROR:  permission denied to create extension "dblink"
+    HINT:  Must be superuser to create this extension.
+    exit=1
+--- app role: create postgres_fdw
+    ERROR:  permission denied to create extension "postgres_fdw"
+    HINT:  Must be superuser to create this extension.
+    exit=1
+--- app role: create a subscription
+    ERROR:  permission denied to create subscription
+    DETAIL:  Only roles with privileges of the "pg_create_subscription" role may create subscriptions.
+    exit=1
+--- app role: COPY TO PROGRAM
+    ERROR:  permission denied to COPY to or from an external program
+    DETAIL:  Only roles with privileges of the "pg_execute_server_program" role may COPY to or from an external program.
+    HINT:  Anyone can COPY to stdout or from stdin. psql's \copy command also works for anyone.
+    exit=1
+--- app role: C function
+    ERROR:  permission denied for language c
+    exit=1
+--- app role: ALTER SYSTEM
+    ERROR:  permission denied to set parameter "archive_command"
+    exit=1
+--- app role: SET ROLE to the superuser
+    ERROR:  permission denied to set role "postgres"
+    exit=1
+--- app role: memberships
+    0
+    exit=0
+=== C. The same routes when a superuser has opened them (why Skew must not)
+--- superuser: installs dblink
+    CREATE EXTENSION
+    exit=0
+--- superuser: dblink to 1.1.1.1:443 (a protocol error means it connected; a timeout means it did not)
+    ERROR:  could not establish connection
+    DETAIL:  connection to server at "1.1.1.1", port 443 failed: expected authentication request from server, but received H
+    exit=1
+--- app role: dblink to 1.1.1.1:443, now that it is installed
+    ERROR:  could not establish connection
+    DETAIL:  connection to server at "1.1.1.1", port 443 failed: expected authentication request from server, but received H
+    exit=1
+=== D. The forwarder
+--- app uses the forwarder: it only returns the app's own page (expect nginx title)
+    <title>Welcome to nginx!</title>
+    exit=0
+--- listening sockets in the forwarder (expect 8080 only)
+    127.0.0.11:45247
+    0.0.0.0:8080
+    exit=0
+=== E. IPv6
+    internal network EnableIPv6: false
+    edge network EnableIPv6: false
+    app non-loopback IPv6 addresses: 0
+    pg non-loopback IPv6 addresses: 0
+    fwd non-loopback IPv6 addresses: 0
+--- control: ordinary network connects over IPv6 (if this fails, IPv6 blocking has no positive control)
+    bash: connect: Network is unreachable
+    bash: line 1: /dev/tcp/2606:4700:4700::1111/443: Network is unreachable
+    exit=1
+--- app connects over IPv6
+    bash: connect: Network is unreachable
+    bash: line 1: /dev/tcp/2606:4700:4700::1111/443: Network is unreachable
+    exit=1
+leftover containers: 0, networks: 0
+finished=2026-12-25T05:54:42Z

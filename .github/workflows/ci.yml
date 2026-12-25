@@ -1,0 +1,24 @@
+name: CI
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Docker tests are left out here and reported as SKIP. Skipped checks appear as warnings, not passes.
+      - name: Repository checks
+        shell: bash
+        run: |
+          set -o pipefail
+          code=0; scripts/verify.sh --no-docker | tee verify.log || code=$?
+          { echo '```'; grep -v '^::' verify.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          exit "$code"

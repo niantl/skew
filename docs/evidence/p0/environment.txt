@@ -1,0 +1,26 @@
+# scripts/check-env.sh, 2026-12-25T06:50:15Z, uncommitted working tree
+PASS  WSL2                    5.15.167.4-microsoft-standard-WSL2
+PASS  Linux filesystem        ext2/ext3
+PASS  CPUs                    4 cores
+WARN  Memory total            3833 MiB; at least 7900 MiB recommended
+WARN  Memory available        1194 MiB; at least 2048 MiB recommended
+PASS  Disk free               945 GiB
+PASS  Disk free (Windows C:)  24 GiB
+PASS  git                     git version 2.43.0
+PASS  docker CLI              Docker version 29.9.3, build 5457199
+PASS  docker compose          Docker Compose version v5.7.0
+PASS  docker context          default
+PASS  docker daemon           29.9.3 (Docker Desktop 4.99.0 (245822))
+PASS  Desktop WSL link        this distribution reaches Docker Desktop
+PASS  rustup                  rustup 1.29.4 (373310ae7 2026-12-15)
+PASS  rustc                   rustc 1.101.0 (4fe83d837 2026-12-22)
+PASS  cargo                   cargo 1.101.0 (6b5fa4792 2026-12-16)
+PASS  rustfmt                 rustfmt 1.12.0-stable (4fe83d837d 2026-12-22)
+PASS  clippy                  clippy 0.1.101 (4fe83d837d 2026-12-22)
+PASS  C linker (cc)           cc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+PASS  python3                 Python 3.14.3
+PASS  node                    v24.14.0
+PASS  claude                  2.1.357 (Claude Code)
+
+0 required check(s) failed, 2 warning(s)
+exit=0

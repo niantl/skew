@@ -1,0 +1,11 @@
+run=d74ff72b started=2026-12-25T06:46:29Z engine=29.9.3
+PASS  approved               accepted
+PASS  internal-only          refused: internal/ipv6/mode are 'true false '
+PASS  not-internal           docker refused to create it: gateway mode 'isolated' can only be used for an internal network
+PASS  misspelled-option      refused: internal/ipv6/mode are 'true false '
+PASS  invalid-mode           docker refused to create it: isolatedd (unknown gateway mode isolatedd)
+PASS  ipv6-enabled           refused: internal/ipv6/mode are 'true true isolated'
+    missing network: refused: can't inspect
+leftover networks: 0
+unexpected results: 0
+finished=2026-12-25T06:46:40Z

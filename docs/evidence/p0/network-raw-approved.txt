@@ -1,0 +1,125 @@
+mode=approved run=161e1dec started=2026-12-25T06:48:32Z engine=29.9.3 kernel=5.15.167.4-microsoft-standard-WSL2
+=== 1. Outside address
+--- control: normal network connects to 1.1.1.1:443 (expect 0)
+    
+    exit=0
+--- test: internal network connects to 1.1.1.1:443 (expect non-zero)
+    
+    exit=1
+--- route table on the internal network (expect no default route)
+    172.23.0.0/16 dev eth0 scope link  src 172.23.0.2 
+    exit=0
+=== 2. Outside name
+--- control: normal network resolves example.com (expect 0)
+    Name:	example.com
+    Address: 172.66.147.243
+    Name:	example.com
+    Address: 104.20.23.154
+    exit=0
+--- test: internal network resolves example.com
+    Server:		127.0.0.11
+    Address:	127.0.0.11:53
+    
+    ** server can't find example.com: SERVFAIL
+    exit=1
+--- test: internal network fetches http://example.com (expect non-zero)
+    wget: bad address 'example.com'
+    exit=1
+=== 3. Discovery by name
+--- test: client reaches http://app (expect version-1)
+    version-1
+    exit=0
+=== 4. WSL2 through the forwarder
+--- test: WSL2 fetches 127.0.0.1:<port> (expect version-1)
+    version-1
+    exit=0
+--- published binding
+    {"8080/tcp":[{"HostIp":"127.0.0.1","HostPort":""}]} {"8080/tcp":[{"HostIp":"127.0.0.1","HostPort":"54101"}]}
+    exit=0
+=== 5. Forwarder after the app is replaced
+--- control: forwarder with no app (expect non-zero)
+    curl: (52) Empty reply from server
+    exit=52
+    app address changed: yes
+--- test: same forwarder, new app (expect version-2)
+    version-2
+    exit=0
+=== 7. Local network (probes from this computer only; no second device)
+--- control: Windows fetches 127.0.0.1:<port> (expect version-2)
+    version-2
+    exit=0
+--- probe: Windows fetches its own LAN address (expect non-zero)
+    curl: (7) Failed to connect to <windows-lan-ip>:54101 after 2022 ms: Could not connect to server
+    exit=7
+--- probe: WSL2 fetches its own eth0 address (expect non-zero)
+    curl: (7) Failed to connect to <wsl-ip> port 54101 after 1 ms: Couldn't connect to server
+    exit=7
+=== 6. App to PostgreSQL
+--- test: internal-only container runs SQL on db (expect 0)
+    reached 18.7 (Debian 18.7-1.pgdg12+5)
+    exit=0
+--- control: the same container still has no outside access (expect non-zero)
+    bash: connect: Network is unreachable
+    bash: line 1: /dev/tcp/1.1.1.1/443: Network is unreachable
+    exit=1
+--- extra: WSL2 reaches PostgreSQL on 127.0.0.1 (expect 0)
+    1
+    exit=0
+--- PostgreSQL itself has no outside access (expect non-zero)
+    bash: connect: Network is unreachable
+    bash: line 1: /dev/tcp/1.1.1.1/443: Network is unreachable
+    exit=1
+--- fixed targets: app forwarder
+    ["TCP-LISTEN:8080,fork,reuseaddr","TCP:app.skew-161e1dec.internal:80,connect-timeout=3"]
+    exit=0
+--- fixed targets: database forwarder
+    ["TCP-LISTEN:5432,fork,reuseaddr","TCP:db.skew-161e1dec.internal:5432,connect-timeout=3"]
+    exit=0
+--- proxy attempt, HTTP CONNECT through the app forwarder (expect 4xx from the app's own nginx)
+    HTTP/1.1 400 Bad Request
+    Server: nginx/1.27.0
+    exit=0
+--- proxy attempt, HTTP CONNECT through the database forwarder (expect no HTTP answer)
+    
+    exit=1
+--- proxy attempt, SOCKS5 greeting through the app forwarder (expect no SOCKS reply 0500)
+    
+    exit=1
+=== 8. Windows host
+--- control: normal network resolves host.docker.internal
+    
+    Non-authoritative answer:
+    Name:	host.docker.internal
+    Address: 192.168.65.254
+    exit=0
+--- control: normal network reads from the Windows listener (expect windows-host)
+    windows-host
+    exit=0
+--- test: internal network resolves host.docker.internal
+    Server:		127.0.0.11
+    Address:	127.0.0.11:53
+    
+    ** server can't find host.docker.internal: SERVFAIL
+    exit=1
+--- test: internal network, by name (expect non-zero)
+    nc: bad address 'host.docker.internal'
+    exit=1
+--- test: internal network, by address 192.168.65.254 (expect non-zero)
+    
+    exit=1
+--- control repeated: listener still alive (expect windows-host)
+    windows-host
+    exit=0
+=== Extra. The Docker VM itself, through a bridge gateway address
+    VM address on the internal bridge: none
+--- edge network connects to VM address 172.24.0.1:37385 (0 = the VM is reachable)
+    
+    exit=0
+--- internal network connects to VM address 172.24.0.1:37385 (0 = the VM is reachable)
+    
+    exit=1
+--- edge network connects to VM address 172.24.0.1:37385 (0 = the VM is reachable)
+    
+    exit=0
+leftover containers: 0, networks: 0
+finished=2026-12-25T06:49:32Z

@@ -1,0 +1,87 @@
+run=c389f90e started=2026-12-25T04:58:26Z image=postgres:16.4-bookworm postgres@sha256:e62fbf9d3e2b49816a32c400ed2dba83e3b361e6833e624024309c35d334b412
+server: 16.4 (Debian 16.4-1.pgdg120+2)
+=== Template cloning
+PASS  clone from template works
+        CREATE DATABASE
+PASS  clone holds the template rows
+        10000
+PASS  clone keeps object ownership
+        customer|app
+PASS  database owner must be given: without OWNER it is the creator
+        CREATE DATABASE
+        postgres
+PASS  a write to the clone leaves the template alone
+        You are now connected to database "skew_c389f90e_1" as user "postgres".
+        DELETE 5
+        You are now connected to database "skew_c389f90e_0" as user "postgres".
+        10000
+=== Session connected to the template
+PASS  clone fails while a session is connected
+        ERROR:  source database "skew_c389f90e_0" is being accessed by other users
+        DETAIL:  There is 1 other session using the database.
+        refused after 5147 ms
+PASS  clone works again once the session ends
+        CREATE DATABASE
+=== Database comment
+PASS  template carries the token
+        skew-token <token>
+PASS  comment is NOT copied to the clone
+        <none>
+=== Effective CONNECT privilege
+PASS  by default app may connect through PUBLIC
+        app connect=true acl=<default>
+PASS  by default app really opens another database
+        skew_c389f90e_2
+PASS  table permission still blocks the read
+        ERROR:  permission denied for table secret
+PASS  REVOKE FROM app alone changes nothing
+        app connect=true acl={=Tc/other_owner,other_owner=CTc/other_owner}
+PASS  after REVOKE FROM PUBLIC app has no privilege
+        app connect=false acl={=T/other_owner,other_owner=CTc/other_owner}
+PASS  after REVOKE FROM PUBLIC the connection is refused
+        psql: error: connection to server on socket "/var/run/postgresql/.s.PGSQL.5432" failed: FATAL:  permission denied for database "skew_c389f90e_2"
+        DETAIL:  User does not have CONNECT privilege.
+PASS  the owner can still connect
+        hidden
+PASS  a clone does NOT inherit the REVOKE
+        CREATE DATABASE
+        other_owner connect=true
+PASS  app can also reach the postgres maintenance database by default
+        app connect=true
+=== Application role
+PASS  app has no elevated attributes
+        f|f|f|f|f
+PASS  app belongs to no role
+        0
+PASS  app has no server file or program roles
+        f|f|f
+PASS  COPY TO PROGRAM is refused
+        ERROR:  permission denied to COPY to or from an external program
+        DETAIL:  Only roles with privileges of the "pg_execute_server_program" role may COPY to or from an external program.
+        HINT:  Anyone can COPY to stdout or from stdin. psql's \copy command also works for anyone.
+PASS  COPY FROM PROGRAM is refused
+        ERROR:  permission denied to COPY to or from an external program
+        DETAIL:  Only roles with privileges of the "pg_execute_server_program" role may COPY to or from an external program.
+        HINT:  Anyone can COPY to stdout or from stdin. psql's \copy command also works for anyone.
+PASS  COPY FROM a server file is refused
+        ERROR:  permission denied to COPY from a file
+        DETAIL:  Only roles with privileges of the "pg_read_server_files" role may COPY from a file.
+        HINT:  Anyone can COPY to stdout or from stdin. psql's \copy command also works for anyone.
+PASS  a C function is refused
+        ERROR:  permission denied for language c
+PASS  control: the superuser CAN run COPY PROGRAM
+        COPY 1
+=== Safe drop: token checked first
+PASS  database without the token is not dropped
+        refused: token
+PASS  database with the token is dropped
+        DROP DATABASE
+=== Timing: 20 clone and drop cycles, 10,000 rows
+clone: n=20 min=333.9 median=386.5 max=736.9 ms
+drop: n=20 min=441.9 median=511.2 max=1052.3 ms
+template size: 8396 kB; fsync=on; strategy=wal_log (server default)
+host: 4 CPUs, 3833 MiB, load 1.52 3.04 2.64
+leftover containers: 0
+leftover volume: 0
+checks failed: 0
+finished=2026-12-25T04:59:20Z

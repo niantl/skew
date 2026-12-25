@@ -1,0 +1,17 @@
+# Docker unavailable, simulated through DOCKER_HOST; Docker Desktop was not stopped. 2026-12-25T05:31:11Z
+## Docker socket does not exist
+PASS  docker CLI              Docker version 29.9.3, build 5457199
+PASS  docker compose          Docker Compose version v5.7.0
+PASS  docker context          default
+FAIL  docker daemon           unreachable; is Docker Desktop running?
+WARN  Desktop WSL link        not confirmed; the engine did not report Docker Desktop
+7 required check(s) failed, 3 warning(s)
+exit=1 elapsed_ms=1212
+## Docker socket accepts and never answers
+PASS  docker CLI              Docker version 29.9.3, build 5457199
+PASS  docker compose          Docker Compose version v5.7.0
+PASS  docker context          default
+FAIL  docker daemon           no answer within 5s; is Docker Desktop running?
+WARN  Desktop WSL link        not confirmed; the engine did not report Docker Desktop
+7 required check(s) failed, 3 warning(s)
+exit=1 elapsed_ms=5924

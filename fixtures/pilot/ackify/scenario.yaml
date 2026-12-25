@@ -41,4 +41,17 @@ probes:
   - id: final-status
     request: { method: GET, path: "/api/v1/users/me/documents/{doc}/status", headers: { X-Test-User: owner@example.test } }
 
+compare:
+  rules:
+    - { op: create-document, path: $.data.createdAt, timestamp: { not_before: run_start }, reason: "The time of the run" }
+    - { op: sam-signs, path: $.data.createdAt, timestamp: { not_before: run_start }, reason: "The time of the run" }
+    - { op: sam-signs, path: $.data.signedAt, timestamp: { not_before: run_start }, reason: "The time of the run" }
+    - { op: sam-signs, path: $.data.nonce, identity: nonce, reason: "New for every signature" }
+    - { op: sam-signs, path: $.data.payloadHash, identity: payloadHash, reason: "New for every signature" }
+    - { op: sam-signs, path: $.data.signature, identity: signature, reason: "New for every signature" }
+    - { op: "*", path: "$.data.document.createdAt", timestamp: { not_before: run_start }, reason: "The time of the run" }
+    - { op: "*", path: "$.data.document.updatedAt", timestamp: { not_before: run_start }, reason: "The time of the run" }
+    - { op: "*", path: "$.data.expectedSigners[*].addedAt", timestamp: { not_before: run_start }, reason: "The time of the run" }
+    - { op: "*", path: "$.data.expectedSigners[*].signedAt", timestamp: { not_before: run_start }, reason: "The time of the run" }
+
 limits: { request_ms: 10000, ready_ms: 60000, migrate_ms: 60000, memory_mb: 192, cpus: 1 }

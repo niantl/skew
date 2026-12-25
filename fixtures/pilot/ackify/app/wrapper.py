@@ -15,6 +15,8 @@ import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 SECRET = "0123456789abcdef0123456789abcdef"  # only for tests
+# The first test key of RFC 8032: private and public half.
+SIGNING_KEY = "9d61b19deffd5a60ba844af492ec2cc44449c5697b326919703bac031cae7f60d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a"
 
 
 def unsigned(n):
@@ -65,7 +67,7 @@ class Handler(BaseHTTPRequestHandler):
             headers["Cookie"] = cookie(self.headers["X-Test-User"])
         try:
             if self.command != "GET":
-                headers["X-CSRF-Token"] = json.loads(ask("GET", "/api/v1/csrf")[2])["token"]
+                headers["X-CSRF-Token"] = json.loads(ask("GET", "/api/v1/csrf")[2])["data"]["token"]
             status, kind, answer = ask(self.command, self.path, body, headers)
         except OSError:
             self.close_connection = True  # the app doesn't answer, so neither does the wrapper
@@ -86,7 +88,7 @@ def main():
         "ACKIFY_BASE_URL": "http://ackify.test",
         "ACKIFY_ORGANISATION": "Test",
         "ACKIFY_OAUTH_COOKIE_SECRET": SECRET,
-        "ACKIFY_ED25519_PRIVATE_KEY": base64.b64encode(bytes(range(32))).decode(),
+        "ACKIFY_ED25519_PRIVATE_KEY": base64.b64encode(bytes.fromhex(SIGNING_KEY)).decode(),
         "ACKIFY_LISTEN_ADDR": "127.0.0.1:8081",
         "ACKIFY_MAIL_HOST": "127.0.0.1",  # some way to sign in must be on; no mail is sent in the scenario
         "ACKIFY_MAIL_FROM": "noreply@ackify.test",

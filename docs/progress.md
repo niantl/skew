@@ -18,6 +18,9 @@ end of P2 is a technical gate: if a mandatory criterion fails, stop. **P7 is not
 | P1-T6 Session | verified | 282a18d | `evidence/p1/verify-final.txt` | not measured | 774 s with T7 |
 | P1-T7 Databases | verified | 282a18d | `evidence/p1/verify-final.txt` | not measured | see T6 |
 | P1-T8 Cleanup | verified | 846ae70 | `evidence/p1/verify-final.txt` | not measured | not measured |
+| P2-T1 to T6 Run, compare, replay one schedule | verified | fa58cb9 | `evidence/p2/` | not measured | not measured |
+| P2-T7 Fault injection | verified | faf54c8 | `evidence/p2/faults.txt`, `docker.txt` | not measured | 1009 s |
+| P2-T8 Checkpoint A | **passed** | next commit | `evidence/checkpoint-a/report.md` | not measured | 87 min |
 
 P1 acceptance: 20 sessions in a row left the computer's Docker resources unchanged (`evidence/p1/sessions-in-a-row.txt`).
 An earlier attempt stopped after 19, when WSL restarted (`sessions-in-a-row-interrupted.txt`).
@@ -32,4 +35,4 @@ An earlier attempt stopped after 19, when WSL restarted (`sessions-in-a-row-inte
 5. WSL2 has 3.7 GiB of memory. That may limit parallel workers in P7.
 6. A session takes about a minute on this computer, most of it Docker starting containers. This puts the 15-minute target
    at risk.
-7. WSL restarted four times on 2026-12-25 while P1 was being tested. The cause is unknown.
+7. The development computer often shuts down without warning. Long measurements must therefore be able to continue after a restart.

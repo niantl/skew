@@ -1,0 +1,23 @@
+time clone: 9 times, median 165 ms, total 1769 ms
+time drop: 9 times, median 122 ms, total 1126 ms
+time finish: 1 times, median 9237 ms, total 9237 ms
+time migrate: 4 times, median 3926 ms, total 15744 ms
+time ready: 11 times, median 157 ms, total 1779 ms
+time remove: 9 times, median 1895 ms, total 18131 ms
+time request: 36 times, median 13 ms, total 780 ms
+time session: 1 times, median 35475 ms, total 35475 ms
+time start: 11 times, median 3118 ms, total 34493 ms
+time stop: 2 times, median 2014 ms, total 3929 ms
+time template: 2 times, median 4857 ms, total 9047 ms
+BEHAVIORAL_DIVERGENCE
+  read-address@v2 $.address value refs_agree
+  schedule: !expand !start_v2 !backfill update-address@v1 read-address@v2 !stop_v1
+  expected: "22 Updated Road"
+  actual:   "11 Setup Street"
+BEHAVIORAL_DIVERGENCE (downstream of an earlier divergence)
+  final-read@v2 $.address value refs_agree
+  schedule: !expand !start_v2 !backfill update-address@v1 read-address@v2 !stop_v1
+  expected: "22 Updated Road"
+  actual:   "11 Setup Street"
+schedules: 1 run, 1 valid
+run it again with: skew replay .skew/runs/c4bf21fc/finding.json

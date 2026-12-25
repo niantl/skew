@@ -30,8 +30,10 @@ for n in "${!order[@]}"; do
   started=$SECONDS
   code=0
   "$skew" check "$root/fixtures/dev/address/$case.yaml" --schedule "$schedule" >"$here/runs/$id.txt" 2>&1 || code=$?
-  signature=$(grep -A1 -E '^BEHAVIORAL_DIVERGENCE$' "$here/runs/$id.txt" | tail -n 1 | sed 's/^ *//')
+  signature=$(grep -A1 -E '^BEHAVIORAL_DIVERGENCE$' "$here/runs/$id.txt" | tail -n 1 | sed 's/^ *//' || true)
   echo "$id $case exit=$code seconds=$((SECONDS - started)) finding=${signature:-none}" >>"$here/results.txt"
   rm "$here/runs/$id.started"
+  # This computer loses power without warning.
+  sync
 done
 echo "all runs done"

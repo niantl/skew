@@ -1,0 +1,41 @@
+01 faulty exit=1 seconds=128 finding=read-address@v2 $.address value refs_agree
+02 faulty exit=1 seconds=128 finding=read-address@v2 $.address value refs_agree
+03 faulty exit=1 seconds=124 finding=read-address@v2 $.address value refs_agree
+04 faulty exit=1 seconds=133 finding=read-address@v2 $.address value refs_agree
+05 faulty exit=1 seconds=125 finding=read-address@v2 $.address value refs_agree
+06 faulty exit=1 seconds=131 finding=read-address@v2 $.address value refs_agree
+07 faulty exit=1 seconds=138 finding=read-address@v2 $.address value refs_agree
+08 faulty exit=1 seconds=142 finding=read-address@v2 $.address value refs_agree
+09 faulty exit=1 seconds=148 finding=read-address@v2 $.address value refs_agree
+10 faulty exit=1 seconds=129 finding=read-address@v2 $.address value refs_agree
+note: run 11 finished clean, but a bug in this script ended it before it wrote the exit code. It is repeated; see runs/11-not-counted.txt
+11 corrected exit=0 seconds=132 finding=none
+12 corrected exit=0 seconds=131 finding=none
+13 corrected exit=0 seconds=135 finding=none
+14 corrected exit=0 seconds=129 finding=none
+15 corrected exit=0 seconds=134 finding=none
+16 corrected exit=0 seconds=131 finding=none
+17 corrected exit=0 seconds=125 finding=none
+18 corrected exit=0 seconds=128 finding=none
+19 corrected exit=0 seconds=136 finding=none
+20 corrected exit=0 seconds=129 finding=none
+21 corrected exit=0 seconds=137 finding=none
+22 faulty exit=1 seconds=126 finding=read-address@v2 $.address value refs_agree
+23 corrected exit=0 seconds=128 finding=none
+24 faulty exit=1 seconds=139 finding=read-address@v2 $.address value refs_agree
+25 corrected exit=0 seconds=130 finding=none
+26 faulty exit=1 seconds=140 finding=read-address@v2 $.address value refs_agree
+27 corrected exit=0 seconds=134 finding=none
+28 faulty exit=1 seconds=126 finding=read-address@v2 $.address value refs_agree
+29 corrected exit=0 seconds=125 finding=none
+30 faulty exit=1 seconds=125 finding=read-address@v2 $.address value refs_agree
+31 corrected exit=0 seconds=125 finding=none
+32 faulty exit=1 seconds=125 finding=read-address@v2 $.address value refs_agree
+33 corrected exit=0 seconds=125 finding=none
+34 faulty exit=1 seconds=126 finding=read-address@v2 $.address value refs_agree
+35 corrected exit=0 seconds=131 finding=none
+36 faulty exit=1 seconds=142 finding=read-address@v2 $.address value refs_agree
+37 corrected exit=0 seconds=126 finding=none
+38 faulty exit=1 seconds=128 finding=read-address@v2 $.address value refs_agree
+39 corrected exit=0 seconds=131 finding=none
+40 faulty exit=1 seconds=137 finding=read-address@v2 $.address value refs_agree

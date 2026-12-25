@@ -1,0 +1,13 @@
+stage          samples  median    95th     max
+clone              369     166     457     619
+drop               369     131     199     343
+finish              40    9302   12326   14369
+migrate            164    3832    5277    9595
+ready              451     162     795    2690
+remove             369    2066    2893    4752
+request           1476      14      32     916
+session             40   27954   34370   38083
+start              451    3052    4016    5790
+stop                82    1816    2568    3166
+two templates       40   10248   11724   13854
+whole check, seconds: median 129 max 148

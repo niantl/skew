@@ -1,0 +1,13 @@
+time clone: 9 times, median 167 ms, total 1912 ms
+time drop: 9 times, median 132 ms, total 1148 ms
+time finish: 1 times, median 9510 ms, total 9510 ms
+time migrate: 4 times, median 3851 ms, total 15094 ms
+time ready: 11 times, median 147 ms, total 1119 ms
+time remove: 9 times, median 2038 ms, total 18564 ms
+time request: 36 times, median 12 ms, total 576 ms
+time session: 1 times, median 27860 ms, total 27860 ms
+time start: 11 times, median 2971 ms, total 34532 ms
+time stop: 2 times, median 1792 ms, total 3488 ms
+time template: 2 times, median 5272 ms, total 9306 ms
+NO_VIOLATION_FOUND
+schedules: 1 run, 1 valid

@@ -1,0 +1,58 @@
+commit faf54c8, 2026-12-25T13:11:56+00:00
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 16.31s
+     Running tests/docker_slice.rs (target/debug/build/skew/1e551af1ef4c58e2/out/docker_slice-1e551af1ef4c58e2)
+
+running 1 test
+test the_address_defect_is_found_and_reproduced has been running for over 60 seconds
+BEHAVIORAL_DIVERGENCE
+  read-address@v2 $.address value refs_agree
+  schedule: !expand !start_v2 !backfill update-address@v1 read-address@v2 !stop_v1
+  expected: "22 Updated Road"
+  actual:   "11 Setup Street"
+BEHAVIORAL_DIVERGENCE (downstream of an earlier divergence)
+  final-read@v2 $.address value refs_agree
+  schedule: !expand !start_v2 !backfill update-address@v1 read-address@v2 !stop_v1
+  expected: "22 Updated Road"
+  actual:   "11 Setup Street"
+schedules: 1 run, 1 valid
+run it again with: skew replay .skew/runs/409915c6/finding.json
+time clone: 9 times, median 183 ms, total 2073 ms
+time drop: 9 times, median 122 ms, total 1125 ms
+time finish: 1 times, median 10074 ms, total 10074 ms
+time migrate: 4 times, median 4694 ms, total 16763 ms
+time ready: 11 times, median 471 ms, total 5435 ms
+time remove: 9 times, median 2011 ms, total 18859 ms
+time request: 36 times, median 13 ms, total 579 ms
+time session: 1 times, median 56629 ms, total 56629 ms
+time start: 11 times, median 3162 ms, total 33994 ms
+time stop: 2 times, median 1837 ms, total 3523 ms
+time template: 2 times, median 16718 ms, total 21310 ms
+
+BEHAVIORAL_DIVERGENCE
+  read-address@v2 $.address value refs_agree
+  schedule: !expand !start_v2 !backfill update-address@v1 read-address@v2 !stop_v1
+  expected: "22 Updated Road"
+  actual:   "11 Setup Street"
+BEHAVIORAL_DIVERGENCE (downstream of an earlier divergence)
+  final-read@v2 $.address value refs_agree
+  schedule: !expand !start_v2 !backfill update-address@v1 read-address@v2 !stop_v1
+  expected: "22 Updated Road"
+  actual:   "11 Setup Street"
+schedules: 1 run, 1 valid
+reproduced: read-address@v2 $.address value refs_agree
+time clone: 9 times, median 155 ms, total 2001 ms
+time drop: 9 times, median 127 ms, total 1151 ms
+time finish: 1 times, median 10430 ms, total 10430 ms
+time migrate: 4 times, median 3823 ms, total 16578 ms
+time ready: 11 times, median 160 ms, total 2550 ms
+time remove: 9 times, median 2078 ms, total 18434 ms
+time request: 36 times, median 14 ms, total 700 ms
+time session: 1 times, median 29989 ms, total 29989 ms
+time start: 11 times, median 2925 ms, total 35178 ms
+time stop: 2 times, median 1951 ms, total 3703 ms
+time template: 2 times, median 6032 ms, total 11058 ms
+
+test the_address_defect_is_found_and_reproduced ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 308.99s
+

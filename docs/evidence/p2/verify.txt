@@ -1,0 +1,117 @@
+commit faf54c8, 2026-12-25T14:48:58+00:00
+$ scripts/verify.sh --no-docker
+PASS  governance files
+PASS  settings.json is valid JSON
+PASS  shell scripts (shellcheck)
+PASS  cargo fmt
+PASS  cargo clippy
+PASS  cargo test
+SKIP  docker tests: --no-docker
+
+6 passed, 0 failed, 1 skipped
+Skipped checks verified nothing.
+exit code 0
+test compare::diff::tests::key_order_does_not_matter ... ok
+test compare::diff::tests::status_and_crash_differ_as_a_whole ... ok
+test compare::diff::tests::list_order_matters ... ok
+test compare::diff::tests::each_kind_of_difference_has_its_path ... ok
+test compare::diff::tests::text_and_json_are_different_types ... ok
+test compare::judge::tests::a_path_that_references_do_not_repeat_is_inconclusive ... ok
+test compare::judge::tests::an_error_status_is_judged_as_a_whole ... ok
+test compare::judge::tests::a_difference_before_the_first_transition_is_not_a_finding ... ok
+test compare::judge::tests::a_path_is_judged_apart_from_a_version_difference_next_to_it ... ok
+test compare::judge::tests::an_operation_of_one_version_has_one_reference ... ok
+test compare::path::tests::paths_round_trip_and_find_values ... ok
+test compare::judge::tests::later_divergences_are_downstream ... ok
+test explore::tests::a_failed_migration_is_the_scenarios_fault_only_if_it_always_fails ... ok
+test explore::tests::a_no_transition_run_that_differs_from_r1_blocks_everything ... ok
+test compare::judge::tests::nothing_is_concluded_from_an_invalid_run_or_reference ... ok
+test plan::tests::a_version_only_runs_what_it_supports ... ok
+test plan::tests::exact_steps_for_the_address_scenario ... ok
+test explore::tests::a_failure_is_never_clean ... ok
+test plan::tests::r1_expanded_leaves_out_what_depends_on_stop_v1 ... ok
+test explore::tests::codes_follow_what_happened ... ok
+test run::compose::tests::a_service_needs_an_image_or_a_build ... ok
+test run::compose::tests::a_simple_service_passes ... ok
+test plan::tests::the_remaining_version_serves_the_probes ... ok
+test run::compose::tests::an_image_name_cannot_be_read_as_an_option ... ok
+test run::compose::tests::compose_escaping_is_undone ... ok
+test run::compose::tests::containers_are_labelled_limited_and_isolated ... ok
+test run::compose::tests::build_must_stay_inside_the_scenario_folder ... ok
+test run::compose::tests::database_url_is_refused_after_resolving_too ... ok
+test run::compose::tests::entrypoint_words_come_before_the_command ... ok
+test run::compose::tests::networks_other_than_an_own_default_are_refused ... ok
+test run::compose::tests::unknown_build_settings_are_refused ... ok
+test run::compose::tests::unused_services_are_not_judged ... ok
+test run::http::tests::a_missing_capture_is_named ... ok
+test compare::judge::tests::every_branch_of_the_decision ... ok
+test run::compose::tests::everything_that_reaches_outside_is_refused_by_name ... ok
+test run::http::tests::a_response_over_the_limit_is_refused ... ok
+test run::http::tests::captures_fill_paths_and_bodies ... ok
+test run::http::tests::bodies_are_read_for_what_they_are ... ok
+test run::http::tests::every_status_is_an_observation ... ok
+test replay::tests::a_saved_finding_loads_again_and_is_recognised ... ok
+test run::journal::tests::an_existing_run_is_never_reused ... ok
+test run::journal::tests::corrupt_middle_line_is_an_error ... ok
+test run::journal::tests::a_name_used_again_is_outstanding_again ... ok
+test run::journal::tests::files_have_mode_0600 ... ok
+test run::journal::tests::databases_go_with_their_container ... ok
+test run::journal::tests::intent_without_created_is_outstanding ... ok
+test run::journal::tests::second_lock_is_refused ... ok
+test run::journal::tests::truncated_last_line_is_tolerated ... ok
+test run::journal::tests::same_name_of_another_kind_is_another_resource ... ok
+test run::http::tests::failures_are_told_apart_and_never_retried ... ok
+test run::process::tests::death_by_signal_has_no_exit_code ... ok
+test run::journal::tests::removed_is_not_outstanding ... ok
+test run::process::tests::exit_code_is_returned ... ok
+test run::process::tests::endless_output_is_cut_and_marked ... ok
+test run::process::tests::missing_program_is_not_found ... ok
+test run::process::tests::parent_environment_is_not_inherited ... ok
+test run::process::tests::large_output_does_not_deadlock ... ok
+test run::process::tests::shell_characters_are_literal ... ok
+test run::session::tests::an_address_on_the_bridge_is_refused ... ok
+test scenario::load::tests::abort_needs_a_stop_to_replace ... ok
+test scenario::load::tests::after_names_a_missing_transition ... ok
+test scenario::load::tests::capture_path_syntax ... ok
+test scenario::load::tests::capture_used_before_it_is_made ... ok
+test scenario::load::tests::command_given_as_a_string ... ok
+test scenario::load::tests::compose_path_leaving_the_folder ... ok
+test scenario::load::tests::cycle_in_after ... ok
+test scenario::load::tests::database_url_set_by_the_scenario ... ok
+test scenario::load::tests::duplicate_operation_id ... ok
+test scenario::load::tests::duplicate_transition_id ... ok
+test scenario::load::tests::empty_command ... ok
+test scenario::load::tests::fields_of_another_transition_kind ... ok
+test scenario::load::tests::file_over_one_mebibyte ... ok
+test scenario::load::tests::invariant_from_an_unknown_transition ... ok
+test scenario::load::tests::link_leaving_the_folder ... ok
+test run::journal::tests::writing_after_a_truncated_line_keeps_the_journal_readable ... ok
+test scenario::load::tests::probe_that_changes_data_needs_a_reason ... ok
+test scenario::load::tests::request_path_must_stay_on_the_app ... ok
+test scenario::load::tests::service_missing_from_compose ... ok
+test scenario::load::tests::start_of_a_running_version ... ok
+test scenario::load::tests::stop_that_removes_the_last_version ... ok
+test scenario::load::tests::the_example_loads ... ok
+test scenario::load::tests::unclosed_brace_in_a_path ... ok
+test scenario::load::tests::the_fixtures_load ... ok
+test scenario::load::tests::unknown_capture_in_a_path ... ok
+test scenario::load::tests::unknown_field ... ok
+test scenario::load::tests::unknown_format_version ... ok
+test scenario::load::tests::unknown_method ... ok
+test scenario::load::tests::unknown_rule ... ok
+test scenario::load::tests::unknown_version ... ok
+test scenario::load::tests::windows_mount_is_a_warning ... ok
+test scenario::load::tests::unsafe_name ... ok
+test scenario::load::tests::zero_limit ... ok
+test schedule::text::tests::after_an_abort_only_v1_is_left ... ok
+test schedule::text::tests::the_example_round_trips ... ok
+test schedule::text::tests::each_mistake_has_its_own_error ... ok
+test run::process::tests::background_child_holding_the_output_open_is_a_timeout ... ok
+test trace::store::tests::authorization_is_never_written ... ok
+test trace::store::tests::numbers_survive_as_written ... ok
+test trace::store::tests::format_version_mismatch_is_refused ... ok
+test run::process::tests::timeout_kills_child ... ok
+test trace::store::tests::secret_capture_is_never_written ... ok
+test trace::store::tests::trace_size_limit_is_enforced ... ok
+test trace::store::tests::trace_round_trips ... ok
+test result: ok. 103 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.99s

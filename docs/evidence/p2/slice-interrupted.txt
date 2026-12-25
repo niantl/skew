@@ -1,0 +1,31 @@
+commit faf54c8, 2026-12-25T12:49:53+00:00
+   Compiling skew v0.1.0 (/home/user/skew)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.47s
+     Running tests/docker_slice.rs (target/debug/build/skew/1e551af1ef4c58e2/out/docker_slice-1e551af1ef4c58e2)
+
+running 1 test
+test the_address_defect_is_found_and_reproduced has been running for over 60 seconds
+BEHAVIORAL_DIVERGENCE
+  read-address@v2 $.address value refs_agree
+  schedule: !expand !start_v2 !backfill update-address@v1 read-address@v2 !stop_v1
+  expected: "22 Updated Road"
+  actual:   "11 Setup Street"
+BEHAVIORAL_DIVERGENCE (downstream of an earlier divergence)
+  final-read@v2 $.address value refs_agree
+  schedule: !expand !start_v2 !backfill update-address@v1 read-address@v2 !stop_v1
+  expected: "22 Updated Road"
+  actual:   "11 Setup Street"
+schedules: 1 run, 1 valid
+run it again with: skew replay .skew/runs/5edf5cb8/finding.json
+time clone: 9 times, median 186 ms, total 2193 ms
+time drop: 9 times, median 150 ms, total 1498 ms
+time finish: 1 times, median 9862 ms, total 9862 ms
+time migrate: 4 times, median 6848 ms, total 28796 ms
+time ready: 11 times, median 640 ms, total 15899 ms
+time remove: 9 times, median 2225 ms, total 19815 ms
+time request: 36 times, median 22 ms, total 1017 ms
+time session: 1 times, median 32236 ms, total 32236 ms
+time start: 11 times, median 3427 ms, total 39699 ms
+time stop: 2 times, median 2251 ms, total 4193 ms
+time template: 2 times, median 9552 ms, total 14240 ms
+

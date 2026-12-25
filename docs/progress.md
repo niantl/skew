@@ -20,10 +20,22 @@ end of P2 is a technical gate: if a mandatory criterion fails, stop. **P7 is not
 | P1-T8 Cleanup | verified | 846ae70 | `evidence/p1/verify-final.txt` | not measured | not measured |
 | P2-T1 to T6 Run, compare, replay one schedule | verified | fa58cb9 | `evidence/p2/` | not measured | not measured |
 | P2-T7 Fault injection | verified | faf54c8 | `evidence/p2/faults.txt`, `docker.txt` | not measured | 1009 s |
-| P2-T8 Checkpoint A | **passed** | next commit | `evidence/checkpoint-a/report.md` | not measured | 87 min |
+| P2-T8 Checkpoint A | **passed** | 4cc115a | `evidence/checkpoint-a/report.md` | not measured | 87 min |
+| P3-T1, T2 Protocol and fixture-name check | verified | cf9ebf7, f24b8a6 | `evidence/p3/fixture-names.txt` | not measured | not measured |
+| P3 Private `skew-sealed` repository | not done, the owner creates it | - | - | - | - |
+| P4-T1 to T4 Schedules, orders, `skew plan` | verified | f24b8a6 | `evidence/p4/`, `evidence/p6/docker-rerun.txt` | not measured | not measured |
+| P5-T1 to T6 Rules, identities, judgement | verified | f24b8a6 | `evidence/p5/mutations.txt` (12 of 12 caught; first run 11) | not measured | not measured |
+| P6-T1 to T6 Explore, attribute, invariants, reports | verified | f24b8a6 to 258f77e | `evidence/p6/` | not measured | 48 min for both exhaustive checks |
 
 P1 acceptance: 20 sessions in a row left the computer's Docker resources unchanged (`evidence/p1/sessions-in-a-row.txt`).
 An earlier attempt stopped after 19, when WSL restarted (`sessions-in-a-row-interrupted.txt`).
+
+P6 acceptance: all 60 schedules of both `address` rollouts ran. The faulty one shows 2 divergences in 3 schedules each, as
+`expected.md` predicts, and the corrected one shows none.
+
+Docker tests of P6: the complete run on 1a80677 had 2 failures (`docker-all-two-failures.txt`): a leftover flag in a test, and one
+`docker create` that took over 60 s, whose cause is unproven. After the fix, all library tests and the end-to-end test passed on
+258f77e (`docker-rerun.txt`). The cleanup, executor and fault tests were not repeated on that commit.
 
 ## Open problems
 
@@ -36,3 +48,5 @@ An earlier attempt stopped after 19, when WSL restarted (`sessions-in-a-row-inte
 6. A session takes about a minute on this computer, most of it Docker starting containers. This puts the 15-minute target
    at risk.
 7. The development computer often shuts down without warning. Long measurements must therefore be able to continue after a restart.
+8. P4 to P6 are one commit instead of one per task, because they were written together and share types.
+9. Nobody but their author has reviewed P2 to P6.

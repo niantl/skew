@@ -1,0 +1,50 @@
+skew: 1
+name: pilot-keeper
+compose: compose.yaml
+
+versions:
+  v1: { service: api_v1, port: 8080, ready: { path: /api/health, status: 200 } }
+  v2: { service: api_v2, port: 8080, ready: { path: /api/health, status: 200 } }
+
+schema:
+  v1: { service: api_v1, command: ["bun", "/app/packages/database/scripts/migrate.ts"] }
+  v2: { service: api_v2, command: ["bun", "/app/packages/database/scripts/migrate.ts"] }
+
+support_services:
+  cache: { ready: ["redis-cli", "ping"] }
+  feed: { ready: ["python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8080/work.ics')"] }
+
+rollout:
+  outcomes: [complete]
+  transitions:
+    - { id: migrate, kind: migrate, service: api_v2, command: ["bun", "/app/packages/database/scripts/migrate.ts"] }
+    - { id: start_v2, kind: start, version: v2 }
+    - { id: stop_v1, kind: stop, version: v1 }
+
+setup:
+  - id: sign-up
+    request: { method: POST, path: /api/auth/username-only/sign-up, headers: { Origin: "http://keeper.test" }, json: { username: ada, password: only-for-tests-1 } }
+    capture: { session: { cookie: better-auth.session_token } }
+  - id: add-work
+    request:
+      { method: POST, path: /api/ics, headers: { Cookie: "better-auth.session_token={session}" }, json: { name: Work, url: "http://feed:8080/work.ics" } }
+    capture: { work: { path: $.id, identity: calendar } }
+
+operations:
+  - id: add-team
+    request:
+      { method: POST, path: /api/ics, headers: { Cookie: "better-auth.session_token={session}" }, json: { name: Team, url: "http://feed:8080/team.ics" } }
+    capture: { team: { path: $.id, identity: calendar } }
+  - id: share-details
+    request:
+      { method: PATCH, path: "/api/sources/{team}", headers: { Cookie: "better-auth.session_token={session}" }, json: { excludeEventDescription: false } }
+  - id: read-work
+    request: { method: GET, path: "/api/sources/{work}", headers: { Cookie: "better-auth.session_token={session}" } }
+
+probes:
+  - id: final-work
+    request: { method: GET, path: "/api/sources/{work}", headers: { Cookie: "better-auth.session_token={session}" } }
+  - id: final-team
+    request: { method: GET, path: "/api/sources/{team}", headers: { Cookie: "better-auth.session_token={session}" } }
+
+limits: { request_ms: 15000, ready_ms: 60000, migrate_ms: 120000, memory_mb: 384, cpus: 1 }

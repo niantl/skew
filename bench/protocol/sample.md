@@ -11,7 +11,7 @@ Drawn by `selection.md` from `frame.csv` on 2026-12-25 by Claude Code, before an
 | 8 | veriteknik/pluggedin-app | `drizzle/0105_waitlist.sql` | no: new table |
 | 9 | shopnex-ai/shopnex | `modules/db/migrations/0064_address_suggestions.sql` | no: new table |
 | 10 | pr-pm/prpm | `packages/registry/migrations/068_add_snippet_subtype.sql` | no: widens a check |
-| 17 | ridafkih/keeper.sh | `packages/database/drizzle/0122_meeting_links_default_on.sql` | yes. Makes a setting nullable and resets it for every row; the old version writes the same column |
+| 17 | ridafkih/keeper.sh | `packages/database/drizzle/0122_meeting_links_default_on.sql` | yes. Backfills a setting for every calendar; the old version still creates calendars, without the setting (corrected on 2026-12-25 after reading the code: the column itself is new in the same release) |
 | 20 | tracecathq/tracecat | `alembic/versions/d7e2b9a4f1c8_add_workspace_slack_udf_channel_bot_id.py` | no: new nullable column |
 | 21 | alfredfrancis/ai-chatbot-framework | `backend/acf/migrations/versions/0016_home.py` | no: new tables |
 | 22 | gesta-run/subpool | `migrations/027_default_model.sql` | no: new columns |

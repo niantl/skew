@@ -1,0 +1,18 @@
+x-app: &app
+  entrypoint: ["env", "RUN_MIGRATIONS=false", "REDIS_URL=redis://cache:6379", "API_PORT=8080", "BETTER_AUTH_URL=http://keeper.test", "BETTER_AUTH_SECRET=only-for-tests-0123456789abcdef0123", "ENCRYPTION_KEY=MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY="]
+  command: ["./services/api/entrypoint.sh"]
+  tmpfs: ["/tmp"]
+services:
+  api_v1:
+    <<: *app
+    image: ghcr.io/ridafkih/keeper-api:2.34.13@sha256:8f97855d9e419dc72c67ed1cffdf70eeddcc44cdb6f8686386da4f527cd2dda2
+  api_v2:
+    <<: *app
+    image: ghcr.io/ridafkih/keeper-api:2.34.14@sha256:9d4e5f327da0463a9ec2036c56b05f15ffd93c0c513ecfda62ebc70d25f3b965
+  cache:
+    image: redis:7-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
+    command: ["redis-server", "--save", ""]
+  feed:
+    build: ./feed
+    command: ["python", "-m", "http.server", "8080", "--directory", "/feed"]
+    read_only: true

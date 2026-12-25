@@ -1,18 +1,22 @@
 //! The command line. Exit codes are fixed in section 16.2 of the plan.
 
 use std::path::{Path, PathBuf};
+use std::sync::Arc;
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::mpsc;
 
 use clap::{Parser, Subcommand};
 
+use crate::explore::{self, Experiment, HARNESS_FAILURE, INVALID, OK};
+use crate::plan;
+use crate::replay::{self, ReplayError, Verdict};
+use crate::report::terminal;
 use crate::run::clean::{self, RunState};
 use crate::run::compose::{self, ComposeError};
+use crate::run::execute::Runner;
 use crate::run::session::Session;
-use crate::scenario::{self, ScenarioError, Version};
-
-const OK: i32 = 0;
-const INVALID: i32 = 3;
-const HARNESS_FAILURE: i32 = 4;
+use crate::scenario::{self, Outcome, Scenario, ScenarioError, Version};
+use crate::schedule::text::{self, ScheduleTextError};
 
 /// One folder for each run, below the current folder.
 const RUNS: &str = ".skew/runs";
@@ -29,6 +33,18 @@ struct Cli {
 enum Command {
     /// Check a scenario file. Starts nothing and needs no Docker.
     Validate { scenario: PathBuf },
+    /// Run a rollout schedule and compare it with each version alone.
+    Check {
+        scenario: PathBuf,
+        /// For example "!expand !start_v2 update-address@v1 !stop_v1".
+        #[arg(long)]
+        schedule: String,
+        /// complete, or abort to stop v2 where the rollout would stop v1
+        #[arg(long, default_value = "complete", value_parser = parse_outcome)]
+        outcome: Outcome,
+    },
+    /// Run a saved finding again.
+    Replay { file: PathBuf },
     /// Start one version on a new, isolated database, and remove everything at Ctrl+C.
     Up {
         scenario: PathBuf,
@@ -53,13 +69,17 @@ pub fn main() -> i32 {
         }
     };
     match run(cli.command) {
-        Ok(()) => OK,
+        Ok(code) => code,
         Err(e) => {
             eprintln!("error: {e:#}");
             let forbidden = e
                 .downcast_ref::<ComposeError>()
                 .is_some_and(|e| !matches!(e, ComposeError::Harness(_)));
-            if e.is::<ScenarioError>() || forbidden {
+            if e.is::<ScenarioError>()
+                || e.is::<ScheduleTextError>()
+                || e.is::<ReplayError>()
+                || forbidden
+            {
                 INVALID
             } else {
                 HARNESS_FAILURE
@@ -68,7 +88,7 @@ pub fn main() -> i32 {
     }
 }
 
-fn run(command: Command) -> anyhow::Result<()> {
+fn run(command: Command) -> anyhow::Result<i32> {
     match command {
         Command::Validate { scenario } => {
             let s = scenario::load(&scenario)?;
@@ -80,10 +100,16 @@ fn run(command: Command) -> anyhow::Result<()> {
                 s.probes.len(),
                 s.rollout.transitions.len()
             );
-            Ok(())
+            Ok(OK)
         }
-        Command::Up { scenario, version } => up(&scenario, version),
-        Command::Clean { apply } => clean(apply),
+        Command::Check {
+            scenario,
+            schedule,
+            outcome,
+        } => check(&scenario, &schedule, outcome),
+        Command::Replay { file } => replay(&file),
+        Command::Up { scenario, version } => up(&scenario, version).map(|()| OK),
+        Command::Clean { apply } => clean(apply).map(|()| OK),
     }
 }
 
@@ -93,6 +119,73 @@ fn parse_version(text: &str) -> Result<Version, String> {
         "v2" => Ok(Version::V2),
         _ => Err("use v1 or v2".into()),
     }
+}
+
+fn parse_outcome(text: &str) -> Result<Outcome, String> {
+    match text {
+        "complete" => Ok(Outcome::Complete),
+        "abort" => Ok(Outcome::Abort),
+        _ => Err("use complete or abort".into()),
+    }
+}
+
+/// Starts a runner that ends after the current step at the first Ctrl+C, and at once at the second.
+fn runner(s: &Scenario) -> anyhow::Result<Runner> {
+    let services = compose::resolve(s)?;
+    let stop = Arc::new(AtomicBool::new(false));
+    let flag = stop.clone();
+    ctrlc::set_handler(move || {
+        if flag.swap(true, Ordering::Relaxed) {
+            std::process::exit(HARNESS_FAILURE);
+        }
+        eprintln!("stopping and cleaning up; press Ctrl+C again to exit at once");
+    })?;
+    Ok(Runner::start(s, services, Path::new(RUNS), stop)?)
+}
+
+fn check(path: &Path, schedule: &str, outcome: Outcome) -> anyhow::Result<i32> {
+    let s = scenario::load(path)?;
+    let plan = plan::schedule(&s, outcome, text::parse(schedule, &s, outcome)?);
+    let mut runner = runner(&s)?;
+    let experiment = Experiment::run(&mut runner, &s, [plan]);
+    let mut saved = None;
+    if let Some((trace, finding)) = experiment.findings().next() {
+        let file = runner.folder().join("finding.json");
+        replay::save(
+            &file,
+            path,
+            runner.session.image_layers()?,
+            trace,
+            &finding.signature,
+        )?;
+        saved = Some(file);
+    }
+    timings(&experiment, runner.finish()?);
+    print!("{}", terminal::report(&experiment, &s));
+    if let Some(file) = saved {
+        println!("run it again with: skew replay {}", file.display());
+    }
+    Ok(experiment.exit_code())
+}
+
+fn replay(path: &Path) -> anyhow::Result<i32> {
+    let file = replay::load(path)?;
+    let s = scenario::load(&file.scenario)?;
+    let mut runner = runner(&s)?;
+    let same_images = runner.session.image_layers()? == file.images;
+    let experiment = Experiment::run(&mut runner, &s, [file.plan.clone()]);
+    timings(&experiment, runner.finish()?);
+    print!("{}", terminal::report(&experiment, &s));
+    if !same_images {
+        println!("note: the images are not the ones the finding was saved with");
+    }
+    let (word, code) = match replay::verdict(&experiment, &file.finding, same_images) {
+        Verdict::Reproduced => ("reproduced", explore::DIVERGENCE),
+        Verdict::NotReproduced => ("not_reproduced", OK),
+        Verdict::Inconclusive => ("inconclusive", explore::ATTENTION),
+    };
+    println!("{word}: {}", file.finding);
+    Ok(code.max(experiment.exit_code()))
 }
 
 fn up(scenario: &Path, version: Version) -> anyhow::Result<()> {
@@ -156,4 +249,22 @@ fn clean(apply: bool) -> anyhow::Result<()> {
     }
     anyhow::ensure!(failed == 0, "{failed} runs could not be cleaned");
     Ok(())
+}
+
+/// Prints where the time went, as the median and total of each stage.
+fn timings(e: &Experiment, session: Vec<crate::trace::Timing>) {
+    let mut stages: std::collections::BTreeMap<String, Vec<u64>> = Default::default();
+    let runs = e.traces().flat_map(|t| t.timings.iter().cloned());
+    for t in session.into_iter().chain(runs) {
+        stages.entry(t.stage).or_default().push(t.ms);
+    }
+    for (stage, mut ms) in stages {
+        ms.sort();
+        let total: u64 = ms.iter().sum();
+        eprintln!(
+            "time {stage}: {} times, median {} ms, total {total} ms",
+            ms.len(),
+            ms[ms.len() / 2]
+        );
+    }
 }

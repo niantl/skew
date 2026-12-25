@@ -228,6 +228,33 @@ impl Databases {
         ))
     }
 
+    /// Changes when a table, column, index, constraint, trigger or function does.
+    pub fn schema_fingerprint(&mut self, db: &DatabaseHandle) -> Result<Fingerprint, HarnessError> {
+        let stage = "fingerprinting the schema";
+        let fail = |e| sql_error(stage, &db.name, e);
+        let sql = "
+            WITH mine AS (SELECT oid FROM pg_namespace WHERE nspname !~ '^pg_' AND nspname <> 'information_schema')
+            SELECT md5(coalesce(string_agg(line, chr(10) ORDER BY line COLLATE \"C\"), '')) FROM (
+                SELECT format('%s %s %s %s %s %s', c.oid::regclass, c.relkind, a.attname, format_type(a.atttypid, a.atttypmod),
+                              a.attnotnull, pg_get_expr(d.adbin, d.adrelid)) AS line
+                  FROM pg_class c LEFT JOIN pg_attribute a ON a.attrelid = c.oid AND a.attnum > 0 AND NOT a.attisdropped
+                  LEFT JOIN pg_attrdef d ON d.adrelid = c.oid AND d.adnum = a.attnum
+                 WHERE c.relnamespace IN (SELECT oid FROM mine)
+                UNION ALL SELECT pg_get_indexdef(indexrelid) FROM pg_index i JOIN pg_class c ON c.oid = i.indexrelid
+                 WHERE c.relnamespace IN (SELECT oid FROM mine)
+                UNION ALL SELECT format('%s %s %s', conrelid::regclass, conname, pg_get_constraintdef(oid)) FROM pg_constraint
+                 WHERE connamespace IN (SELECT oid FROM mine)
+                UNION ALL SELECT pg_get_triggerdef(t.oid) FROM pg_trigger t JOIN pg_class c ON c.oid = t.tgrelid
+                 WHERE NOT tgisinternal AND c.relnamespace IN (SELECT oid FROM mine)
+                UNION ALL SELECT format('%s %s', oid::regprocedure, prosrc) FROM pg_proc
+                 WHERE pronamespace IN (SELECT oid FROM mine)
+            ) all_lines";
+        let mut client = self.server.open(stage, &db.name)?;
+        let hash = client.query_one(sql, &[]).map_err(fail)?.get(0);
+        client.close().map_err(fail)?;
+        Ok(Fingerprint(hash))
+    }
+
     /// Drops a database of this run. The name and the token must both match.
     pub fn drop(&mut self, db: DatabaseHandle) -> Result<(), HarnessError> {
         let stage = "dropping a database";
@@ -246,7 +273,11 @@ impl Databases {
         if comment.as_deref() != Some(&self.identity.token) {
             return Err(not_owned("a missing or different token".into()));
         }
-        self.execute(stage, &db.name, &format!("DROP DATABASE {}", db.name))?;
+        self.execute(
+            stage,
+            &db.name,
+            &format!("DROP DATABASE {} WITH (FORCE)", db.name),
+        )?;
         let resource = self.resource(&db.name);
         self.record(|j| j.removed(&resource))
     }

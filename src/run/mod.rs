@@ -4,6 +4,8 @@ pub mod clean;
 pub mod compose;
 pub mod database;
 pub mod docker;
+pub mod execute;
+pub mod http;
 pub mod journal;
 pub mod process;
 pub mod session;
@@ -13,7 +15,16 @@ mod testing;
 use std::io::Read;
 use std::time::Duration;
 
+use crate::plan::RunPlan;
+use crate::scenario::Scenario;
+use crate::trace::Trace;
 use journal::JournalError;
+
+/// Runs plans. Attribution and minimization are tested with another one that needs no Docker.
+pub trait Execute {
+    /// Returns a trace even when something fails, so that a failure can't be lost.
+    fn execute(&mut self, s: &Scenario, plan: &RunPlan) -> Trace;
+}
 
 pub const OWNER_LABEL: &str = "dev.skew.owner";
 pub const OWNER: &str = "skew";

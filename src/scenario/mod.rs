@@ -9,18 +9,18 @@ use std::collections::BTreeMap;
 use std::fmt;
 use std::path::PathBuf;
 
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
-#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
 #[serde(transparent)]
 pub struct OpId(pub String);
 
-#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
 #[serde(transparent)]
 pub struct TransitionId(pub String);
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum Version {
     V1,
@@ -36,7 +36,7 @@ impl fmt::Display for Version {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum Outcome {
     Complete,
@@ -210,4 +210,47 @@ pub struct Scenario {
     pub compare: Compare,
     pub invariants: Vec<Invariant>,
     pub limits: Limits,
+}
+
+impl Operation {
+    pub fn supports(&self, version: Version) -> bool {
+        self.only
+            .as_ref()
+            .is_none_or(|only| only.contains(&version))
+    }
+
+    pub fn request_for(&self, version: Version) -> &Request {
+        self.variants.get(&version).unwrap_or(&self.request)
+    }
+}
+
+impl Scenario {
+    /// Setup, explored operations and probes, in the order they run.
+    pub fn all_operations(&self) -> impl Iterator<Item = &Operation> {
+        self.setup
+            .iter()
+            .chain(&self.operations)
+            .chain(&self.probes)
+    }
+
+    pub fn operation(&self, id: &OpId) -> Option<&Operation> {
+        self.all_operations().find(|o| o.id == *id)
+    }
+
+    pub fn transition(&self, id: &TransitionId) -> Option<&Transition> {
+        self.rollout.transitions.iter().find(|t| t.id == *id)
+    }
+}
+
+#[cfg(test)]
+pub mod testing {
+    use super::*;
+
+    pub fn address() -> Scenario {
+        let file = concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/fixtures/dev/address/faulty.yaml"
+        );
+        load(std::path::Path::new(file)).unwrap()
+    }
 }

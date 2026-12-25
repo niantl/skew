@@ -180,13 +180,32 @@ impl Session {
         Databases::connect(&self.server, &self.run.identity, self.run.journal.clone())
     }
 
+    /// The layers of each service's image. The image ID won't do: it changes with the run's labels.
+    pub fn image_layers(&self) -> Result<BTreeMap<String, String>, HarnessError> {
+        let stage = "reading image layers";
+        let layers = |image: &String| {
+            let args = [
+                "image",
+                "inspect",
+                "--format",
+                "{{json .RootFS.Layers}}",
+                image,
+            ];
+            docker::ok(stage, image, &args, docker::QUICK)
+        };
+        self.images
+            .iter()
+            .map(|(service, image)| Ok((service.clone(), layers(image)?.trim().to_string())))
+            .collect()
+    }
+
     /// The address of an app, as seen from this computer.
     pub fn base_url(&self, v: Version) -> String {
         format!("http://127.0.0.1:{}", self.ports[v as usize])
     }
 
-    /// Creates the app's container and waits until it is ready.
-    pub fn start_app(&mut self, v: Version, db: &DatabaseHandle) -> Result<(), HarnessError> {
+    /// Creates the app's container and waits until it is ready. Returns how long the waiting took.
+    pub fn start_app(&mut self, v: Version, db: &DatabaseHandle) -> Result<Duration, HarnessError> {
         let part = format!("app-{v}");
         let service = self.scenario.versions.get(v).service.clone();
         let alias = self.run.identity.host(&part);
@@ -198,7 +217,9 @@ impl Session {
             &["--detach", "--network-alias", &alias],
         );
         self.run.create(vec![creation])?;
-        self.wait_until_ready(v)
+        let start = Instant::now();
+        self.wait_until_ready(v)?;
+        Ok(start.elapsed())
     }
 
     /// Removes the app's container. Starting it again gives a new process with empty memory.

@@ -54,6 +54,13 @@ pub struct Journal {
     path: PathBuf,
 }
 
+impl Drop for Journal {
+    /// A child process that is just being started holds a copy of the file, and with it the lock.
+    fn drop(&mut self) {
+        let _ = self.file.unlock();
+    }
+}
+
 impl Journal {
     /// Creates the run's folder and an empty journal in it.
     pub fn create(dir: &Path) -> Result<Journal, JournalError> {

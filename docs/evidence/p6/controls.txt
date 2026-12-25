@@ -1,0 +1,79 @@
+commit 1a80677, 2026-12-25T17:26:16+00:00
+== undeclared
+INVALID RUN R1: update-note@v1 read-note@v1
+  probe 'final-read' changed the database; declare 'mutates: acknowledged' with a reason
+schedules: 0 of 32 legal ones run (0%), 0 valid, 0 inconclusive; 0 extra runs to confirm and explain
+time: 50 s in total, 27 s of it setup
+full report: .skew/runs/f0435fa5/report.json
+exit code 3
+== acknowledged
+note: the probe 'final-read' may change data (reading a note counts the view); later probes depend on it
+NO_VIOLATION_FOUND in 1 of 32 schedules
+schedules: 1 of 32 legal ones run (3%), 1 valid, 0 inconclusive; 0 extra runs to confirm and explain
+stopped early: the limit of 1 schedules was reached
+time: 120 s in total, 27 s of it setup
+full report: .skew/runs/9328ccf8/report.json
+exit code 0
+== invariants
+INVARIANT_VIOLATION
+  never-viewed@v1 invariant invariant no_reference
+  expected: nothing
+  actual:   [{"id":1,"views":2}]
+  note: after step 7 of 7
+  schedule: Schedule(Abort): !add-index !start_v2 !stop_v1 update-note@v1 read-note@v1
+  evidence: the same failure in 3 of 3 reruns, and in 1 of 1 schedules
+INCONCLUSIVE
+  writes@v1 invariant invariant no_reference
+  note: after step 7 of 7, the query failed: cannot execute nextval() in a read-only transaction
+  in 1 of 1 schedules
+INCONCLUSIVE
+  slow@v1 invariant invariant no_reference
+  note: after step 7 of 7, the query failed: canceling statement due to statement timeout
+  in 1 of 1 schedules
+INCONCLUSIVE
+  broken@v1 invariant invariant no_reference
+  note: after step 7 of 7, the query failed: relation "nowhere" does not exist
+  in 1 of 1 schedules
+INVARIANT_VIOLATION
+  never-viewed@v1 invariant invariant no_reference
+  expected: nothing
+  actual:   [{"id":1,"views":2}]
+  note: after step 4 of 4
+  in R1, so it needs no rollout
+INCONCLUSIVE
+  writes@v1 invariant invariant no_reference
+  note: after step 4 of 4, the query failed: cannot execute nextval() in a read-only transaction
+  in R1, so it needs no rollout
+INCONCLUSIVE
+  slow@v1 invariant invariant no_reference
+  note: after step 4 of 4, the query failed: canceling statement due to statement timeout
+  in R1, so it needs no rollout
+INCONCLUSIVE
+  broken@v1 invariant invariant no_reference
+  note: after step 4 of 4, the query failed: relation "nowhere" does not exist
+  in R1, so it needs no rollout
+INVARIANT_VIOLATION
+  never-viewed@v2 invariant invariant no_reference
+  expected: nothing
+  actual:   [{"id":1,"views":2}]
+  note: after step 4 of 4
+  in R2, so it needs no rollout
+INCONCLUSIVE
+  writes@v2 invariant invariant no_reference
+  note: after step 4 of 4, the query failed: cannot execute nextval() in a read-only transaction
+  in R2, so it needs no rollout
+INCONCLUSIVE
+  slow@v2 invariant invariant no_reference
+  note: after step 4 of 4, the query failed: canceling statement due to statement timeout
+  in R2, so it needs no rollout
+INCONCLUSIVE
+  broken@v2 invariant invariant no_reference
+  note: after step 4 of 4, the query failed: relation "nowhere" does not exist
+  in R2, so it needs no rollout
+note: the probe 'final-read' may change data (reading a note counts the view); later probes depend on it
+schedules: 1 of 32 legal ones run (3%), 1 valid, 1 inconclusive; 3 extra runs to confirm and explain
+stopped early: the limit of 1 schedules was reached
+time: 232 s in total, 29 s of it setup, first finding after 223 s
+full report: .skew/runs/ba3b4531/report.json
+run it again with: skew replay .skew/runs/ba3b4531/finding-1.json
+exit code 1

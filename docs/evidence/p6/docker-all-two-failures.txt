@@ -1,0 +1,323 @@
+commit 1a80677, 2026-12-25T16:44:00+00:00
+   Compiling skew v0.1.0 (/home/user/skew)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 41.06s
+     Running unittests src/lib.rs (target/debug/build/skew/e942e2fde8ce3686/out/skew-e942e2fde8ce3686)
+
+running 168 tests
+test attribute::tests::a_change_that_only_gives_another_identity_is_no_factor ... ok
+test attribute::tests::an_abort_that_alone_causes_it_is_a_rollback ... ok
+test attribute::tests::an_invalid_run_leaves_the_question_open ... ok
+test attribute::tests::both_the_writer_and_the_backfill_are_factors ... ok
+test compare::diff::tests::a_captured_id_is_matched_without_a_rule_and_then_known ... ok
+test compare::diff::tests::a_repeated_key_is_ambiguous ... ok
+test compare::diff::tests::a_view_maps_names_and_the_rest_is_still_compared ... ok
+test compare::diff::tests::each_kind_of_difference_has_its_path ... ok
+test compare::diff::tests::format ... ok
+test compare::diff::tests::identity ... ok
+test compare::diff::tests::ignore_and_the_count_of_hidden_differences ... ok
+test compare::diff::tests::key_order_does_not_matter ... ok
+test compare::diff::tests::law_1_everything_equals_itself ... ok
+test compare::diff::tests::law_2_differences_are_symmetric ... ok
+test compare::diff::tests::law_3_and_4_renaming_is_accepted_and_merging_is_not ... ok
+test compare::diff::tests::law_5_a_rule_adds_no_difference_elsewhere ... ok
+test compare::diff::tests::list_order_matters ... ok
+test compare::diff::tests::same_number ... ok
+test compare::diff::tests::status_and_crash_differ_as_a_whole ... ok
+test compare::diff::tests::timestamp ... ok
+test compare::diff::tests::unordered ... ok
+test compare::diff::tests::unordered_with_generated_keys_never_guesses ... ok
+test compare::identity::tests::matches_are_one_to_one_in_each_namespace ... ok
+test compare::judge::tests::a_difference_before_the_first_transition_is_not_a_finding ... ok
+test compare::judge::tests::a_path_is_judged_apart_from_a_version_difference_next_to_it ... ok
+test compare::judge::tests::a_path_that_references_do_not_repeat_is_inconclusive ... ok
+test compare::judge::tests::a_varying_status_makes_the_operation_inconclusive ... ok
+test compare::judge::tests::an_error_status_is_judged_as_a_whole ... ok
+test compare::judge::tests::an_operation_of_one_version_has_one_reference ... ok
+test compare::judge::tests::an_unstable_r2_matters_only_where_r2_is_needed ... ok
+test compare::judge::tests::every_branch_of_the_decision ... ok
+test compare::judge::tests::identity_of_a_finding_ignores_values_and_positions ... ok
+test compare::judge::tests::later_divergences_are_downstream ... ok
+test compare::judge::tests::nothing_is_concluded_from_an_invalid_run_or_reference ... ok
+test compare::judge::tests::the_whole_decision_table ... ok
+test compare::path::tests::paths_round_trip_and_find_values ... ok
+test compare::rules::tests::mistakes_are_named ... ok
+test compare::rules::tests::numbers_compare_by_value ... ok
+test compare::rules::tests::one_path_has_one_rule ... ok
+test compare::rules::tests::timestamps_need_a_zone_and_an_order ... ok
+test compare::rules::tests::views_move_values ... ok
+test explore::tests::a_budget_stops_with_its_coverage ... ok
+test explore::tests::a_comparison_that_breaks_is_a_harness_failure ... ok
+test explore::tests::a_failed_check_is_diagnosed ... ok
+test explore::tests::a_failed_migration_is_the_scenarios_fault_only_if_it_always_fails ... ok
+test explore::tests::a_failure_is_never_clean ... ok
+test explore::tests::a_failure_must_repeat_every_time ... ok
+test explore::tests::a_no_transition_run_that_differs_from_r1_blocks_everything ... ok
+test explore::tests::an_interruption_keeps_what_is_there ... ok
+test explore::tests::codes_follow_what_happened ... ok
+test explore::tests::every_schedule_runs_once_and_one_failure_is_one_group ... ok
+test explore::tests::rows_are_compared_as_a_set ... ok
+test explore::tests::single_failures_are_counted_and_three_in_a_row_stop ... ok
+test invariant::tests::only_a_violation_is_a_violation_and_a_failure_is_no_pass ... ok
+test invariant::tests::valid_from_is_respected ... ok
+test plan::tests::a_version_only_runs_what_it_supports ... ok
+test plan::tests::exact_steps_for_the_example ... ok
+test plan::tests::r1_expanded_leaves_out_what_depends_on_stop_v1 ... ok
+test plan::tests::the_remaining_version_serves_the_probes ... ok
+test replay::tests::a_saved_finding_loads_again_and_is_recognised ... ok
+test report::json::tests::a_partial_clean_run_says_how_much_it_covered ... ok
+test report::json::tests::reports_have_every_item_and_no_secret ... ok
+test run::compose::tests::a_service_needs_an_image_or_a_build ... ok
+test run::compose::tests::a_simple_service_passes ... ok
+test run::compose::tests::an_image_name_cannot_be_read_as_an_option ... ok
+test run::compose::tests::build_must_stay_inside_the_scenario_folder ... ok
+test run::compose::tests::compose_escaping_is_undone ... ok
+test run::compose::tests::containers_are_labelled_limited_and_isolated ... ok
+test run::compose::tests::database_url_is_refused_after_resolving_too ... ok
+test run::compose::tests::entrypoint_words_come_before_the_command ... ok
+test run::compose::tests::everything_that_reaches_outside_is_refused_by_name ... ok
+test run::compose::tests::networks_other_than_an_own_default_are_refused ... ok
+test run::compose::tests::unknown_build_settings_are_refused ... ok
+test run::compose::tests::unused_services_are_not_judged ... ok
+test run::database::docker_tests::clones ... FAILED
+test run::database::docker_tests::ownership_and_permissions ... ok
+test run::http::tests::a_missing_capture_is_named ... ok
+test run::http::tests::a_response_over_the_limit_is_refused ... ok
+test run::http::tests::bodies_are_read_for_what_they_are ... ok
+test run::http::tests::captures_fill_paths_and_bodies ... ok
+test run::http::tests::every_status_is_an_observation ... ok
+test run::http::tests::failures_are_told_apart_and_never_retried ... ok
+test run::journal::tests::a_name_used_again_is_outstanding_again ... ok
+test run::journal::tests::an_existing_run_is_never_reused ... ok
+test run::journal::tests::corrupt_middle_line_is_an_error ... ok
+test run::journal::tests::databases_go_with_their_container ... ok
+test run::journal::tests::files_have_mode_0600 ... ok
+test run::journal::tests::intent_without_created_is_outstanding ... ok
+test run::journal::tests::removed_is_not_outstanding ... ok
+test run::journal::tests::same_name_of_another_kind_is_another_resource ... ok
+test run::journal::tests::second_lock_is_refused ... ok
+test run::journal::tests::truncated_last_line_is_tolerated ... ok
+test run::journal::tests::writing_after_a_truncated_line_keeps_the_journal_readable ... ok
+test run::process::tests::background_child_holding_the_output_open_is_a_timeout ... ok
+test run::process::tests::death_by_signal_has_no_exit_code ... ok
+test run::process::tests::endless_output_is_cut_and_marked ... ok
+test run::process::tests::exit_code_is_returned ... ok
+test run::process::tests::large_output_does_not_deadlock ... ok
+test run::process::tests::missing_program_is_not_found ... ok
+test run::process::tests::parent_environment_is_not_inherited ... ok
+test run::process::tests::shell_characters_are_literal ... ok
+test run::process::tests::timeout_kills_child ... ok
+test run::session::docker_tests::a_network_that_is_not_isolated_is_refused ... ok
+test run::session::docker_tests::app_becomes_ready_and_finish_leaves_no_labelled_resource ... ok
+test run::session::docker_tests::app_cannot_reach_internet ... ok
+test run::session::docker_tests::app_that_stops_is_reported_with_its_log ... ok
+test run::session::docker_tests::app_without_ready_endpoint_times_out ... ok
+test run::session::docker_tests::command_timeout_removes_its_container ... ok
+test run::session::docker_tests::restarted_app_has_fresh_memory ... ok
+test run::session::docker_tests::two_sessions_at_once_do_not_interact ... ok
+test run::session::docker_tests::unrelated_container_survives_and_a_wrong_label_stops_cleanup ... ok
+test run::session::tests::an_address_on_the_bridge_is_refused ... ok
+test scenario::load::tests::abort_needs_a_stop_to_replace ... ok
+test scenario::load::tests::after_names_a_missing_transition ... ok
+test scenario::load::tests::capture_path_syntax ... ok
+test scenario::load::tests::capture_used_before_it_is_made ... ok
+test scenario::load::tests::command_given_as_a_string ... ok
+test scenario::load::tests::compose_path_leaving_the_folder ... ok
+test scenario::load::tests::cycle_in_after ... ok
+test scenario::load::tests::database_url_set_by_the_scenario ... ok
+test scenario::load::tests::duplicate_operation_id ... ok
+test scenario::load::tests::duplicate_transition_id ... ok
+test scenario::load::tests::empty_command ... ok
+test scenario::load::tests::fields_of_another_transition_kind ... ok
+test scenario::load::tests::file_over_one_mebibyte ... ok
+test scenario::load::tests::invariant_from_an_unknown_transition ... ok
+test scenario::load::tests::link_leaving_the_folder ... ok
+test scenario::load::tests::probe_that_changes_data_needs_a_reason ... ok
+test scenario::load::tests::request_path_must_stay_on_the_app ... ok
+test scenario::load::tests::service_missing_from_compose ... ok
+test scenario::load::tests::start_of_a_running_version ... ok
+test scenario::load::tests::stop_that_removes_the_last_version ... ok
+test scenario::load::tests::the_example_loads ... ok
+test scenario::load::tests::the_fixtures_load ... ok
+test scenario::load::tests::unclosed_brace_in_a_path ... ok
+test scenario::load::tests::unknown_capture_in_a_path ... ok
+test scenario::load::tests::unknown_field ... ok
+test scenario::load::tests::unknown_format_version ... ok
+test scenario::load::tests::unknown_method ... ok
+test scenario::load::tests::unknown_rule ... ok
+test scenario::load::tests::unknown_version ... ok
+test scenario::load::tests::unsafe_name ... ok
+test scenario::load::tests::windows_mount_is_a_warning ... ok
+test scenario::load::tests::zero_limit ... ok
+test schedule::fixed::tests::illegal_ones_are_left_out ... ok
+test schedule::fixed::tests::the_seven_for_four_operations ... ok
+test schedule::generate::tests::a_batched_backfill_adds_a_phase ... ok
+test schedule::generate::tests::an_impossible_scenario_says_why ... ok
+test schedule::generate::tests::an_operation_of_v2_waits_for_v2 ... ok
+test schedule::generate::tests::every_schedule_is_legal_and_setup_and_probes_never_move ... ok
+test schedule::generate::tests::independent_transitions_run_in_both_orders ... ok
+test schedule::generate::tests::no_operations_give_one_schedule ... ok
+test schedule::generate::tests::one_operation_gives_these_seven ... ok
+test schedule::order::tests::a_large_set_is_sampled_and_says_so ... ok
+test schedule::order::tests::every_order_is_a_permutation_and_repeats ... ok
+test schedule::order::tests::seed_1_always_starts_like_this ... ok
+test schedule::order::tests::systematic_never_covers_less_than_generation_order ... ok
+test schedule::order::tests::the_shortcut_picks_what_a_full_count_would ... ok
+test schedule::text::tests::after_an_abort_only_v1_is_left ... ok
+test schedule::text::tests::each_mistake_has_its_own_error ... ok
+test schedule::text::tests::the_example_round_trips ... ok
+test signature::tests::a_literal_leads_to_the_operation_that_sent_it ... ok
+test trace::store::tests::authorization_is_never_written ... ok
+test trace::store::tests::format_version_mismatch_is_refused ... ok
+test trace::store::tests::numbers_survive_as_written ... ok
+test trace::store::tests::secret_capture_is_never_written ... ok
+test trace::store::tests::trace_round_trips ... ok
+test trace::store::tests::trace_size_limit_is_enforced ... ok
+
+failures:
+
+---- run::database::docker_tests::clones stdout ----
+
+thread 'run::database::docker_tests::clones' (127348) panicked at src/run/testing.rs:28:46:
+called `Result::unwrap()` on an `Err` value: HarnessError { stage: "creating", resource: "skew-18627d17-probe", failure: TimedOut(60s) }
+
+
+failures:
+    run::database::docker_tests::clones
+
+test result: FAILED. 167 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 745.14s
+
+error: test failed, to rerun pass `--lib`
+     Running unittests src/main.rs (target/debug/build/skew/d038e55b1dd2aeb9/out/skew-d038e55b1dd2aeb9)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/cli.rs (target/debug/build/skew/b77693ab98c586a3/out/cli-b77693ab98c586a3)
+
+running 7 tests
+test clean_without_runs_has_nothing_to_do ... ok
+test forbidden_compose_setting_exits_with_3 ... ok
+test help_exits_with_0 ... ok
+test invalid_scenario_exits_with_3 ... ok
+test loading_creates_no_resources ... ok
+test no_source_file_contains_the_forbidden_word ... ok
+test unknown_command_exits_with_3 ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.35s
+
+     Running tests/docker_clean.rs (target/debug/build/skew/f0d7cb4b94f98f5a/out/docker_clean-f0d7cb4b94f98f5a)
+
+running 3 tests
+test a_run_killed_while_docker_is_creating_is_cleaned ... ok
+test a_running_run_is_skipped_and_a_killed_one_is_cleaned ... ok
+test one_interrupt_cleans_up ... stopping and cleaning up; press Ctrl+C again to exit at once
+ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 115.49s
+
+     Running tests/docker_execute.rs (target/debug/build/skew/4ffaa82ec58a9191/out/docker_execute-4ffaa82ec58a9191)
+
+running 4 tests
+test a_probe_that_changes_data_must_be_declared ... ok
+test app_that_migrates_on_startup_is_rejected ... ok
+test invariants_never_pass_by_accident ... ok
+test plans_are_repeatable_and_leave_nothing_running ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 391.66s
+
+     Running tests/docker_faults.rs (target/debug/build/skew/5e77228f10f03e1c/out/docker_faults-5e77228f10f03e1c)
+
+running 12 tests
+test app_killed_from_outside_during_a_request ... ok
+test app_over_its_memory_limit ... ok
+test cleanup_fails_after_a_clean_result ... e56255db: removed 11
+ok
+test control_without_a_fault_is_clean ... ok
+test docker_unavailable_at_the_start ... ok
+test forwarder_stopped ... ok
+test migration_hangs ... ok
+test migration_that_always_fails_is_the_scenarios_fault ... ok
+test postgres_stopped_during_a_schedule ... ok
+test readiness_never_reached ... ok
+test request_timeout_is_inconclusive ... ok
+test trace_folder_not_writable ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 992.79s
+
+     Running tests/docker_slice.rs (target/debug/build/skew/b28bf9ea12408a23/out/docker_slice-b28bf9ea12408a23)
+
+running 1 test
+test the_address_defect_is_found_and_reproduced ... FAILED
+
+failures:
+
+---- the_address_defect_is_found_and_reproduced stdout ----
+BEHAVIORAL_DIVERGENCE
+  read-address@v2 $.address value refs_agree
+  expected: "22 Updated Road"
+  actual:   "11 Setup Street"
+  this value was sent by: create-customer
+  schedule: Schedule(Complete): !expand !start_v2 !backfill update-address@v1 read-address@v2 !stop_v1
+  evidence: the same failure in 3 of 3 reruns, and in 1 of 1 schedules
+BEHAVIORAL_DIVERGENCE (downstream of an earlier divergence)
+  final-read@v2 $.address value refs_agree
+  expected: "22 Updated Road"
+  actual:   "11 Setup Street"
+  this value was sent by: create-customer
+  schedule: Schedule(Complete): !expand !start_v2 !backfill update-address@v1 read-address@v2 !stop_v1
+  evidence: the same failure in 3 of 3 reruns, and in 1 of 1 schedules
+schedules: 1 of 1 legal ones run (100%), 1 valid, 0 inconclusive; 3 extra runs to confirm and explain
+time: 187 s in total, 26 s of it setup, first finding after 177 s
+full report: .skew/runs/246f01ee/report.json
+run it again with: skew replay .skew/runs/246f01ee/finding-1.json
+run it again with: skew replay .skew/runs/246f01ee/finding-2.json
+time clone: 12 times, median 190 ms, total 2636 ms
+time drop: 12 times, median 129 ms, total 1574 ms
+time finish: 1 times, median 9331 ms, total 9331 ms
+time migrate: 10 times, median 3658 ms, total 39224 ms
+time ready: 17 times, median 156 ms, total 3436 ms
+time remove: 12 times, median 2259 ms, total 27431 ms
+time request: 48 times, median 13 ms, total 858 ms
+time session: 1 times, median 26347 ms, total 26347 ms
+time start: 17 times, median 3071 ms, total 52013 ms
+time stop: 5 times, median 1769 ms, total 8793 ms
+time template: 2 times, median 5936 ms, total 11757 ms
+
+
+thread 'the_address_defect_is_found_and_reproduced' (154125) panicked at tests/docker_slice.rs:46:9:
+changing the version of 'update-address' to v2 removed the divergence in 3 of 3 runs.
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    the_address_defect_is_found_and_reproduced
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 186.99s
+
+error: test failed, to rerun pass `--test docker_slice`
+     Running tests/saved_traces.rs (target/debug/build/skew/4effe47aae8fe5b0/out/saved_traces-4effe47aae8fe5b0)
+
+running 1 test
+test checkpoint_a_traces_give_the_same_findings ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+
+     Running tests/schedule_oracle.rs (target/debug/build/skew/dc574587f64d8ef0/out/schedule_oracle-dc574587f64d8ef0)
+
+running 2 tests
+test counts_match_the_plan ... ok
+test the_generator_finds_exactly_the_legal_schedules ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.42s
+
+   Doc-tests skew
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: 2 targets failed:
+    `--lib`
+    `--test docker_slice`
+exit code 101

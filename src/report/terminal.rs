@@ -8,7 +8,7 @@ use super::{
     Times, acknowledged_probes, describe, example, factors, others, secrets, summary, visible,
 };
 use crate::compare::{Class, Finding};
-use crate::explore::{Experiment, Group, REPEATS};
+use crate::explore::{Experiment, Group, REPEATS, is_failure};
 use crate::plan::RunPlan;
 use crate::scenario::Scenario;
 use crate::schedule::text;
@@ -52,7 +52,12 @@ pub fn report(e: &Experiment, s: &Scenario, times: Times) -> String {
     }
     for (trace, f) in e.broken_alone(s) {
         finding(&mut out, &f, &secrets);
-        let _ = writeln!(out, "  in {:?}, so it needs no rollout", trace.plan.kind);
+        let alone = if is_failure(f.class) {
+            ", so it needs no rollout"
+        } else {
+            ""
+        };
+        let _ = writeln!(out, "  in {:?}{alone}", trace.plan.kind);
     }
     for (rule, count) in s.rules.iter().zip(&e.uses) {
         let op = rule.op.as_ref().map_or("*", |o| &o.0);

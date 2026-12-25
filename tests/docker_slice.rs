@@ -23,16 +23,7 @@ fn the_address_defect_is_found_and_reproduced() {
         "/fixtures/dev/address/faulty.yaml"
     );
     let schedule = "!expand !start_v2 !backfill update-address@v1 read-address@v2 !stop_v1";
-    let (code, text) = skew(
-        dir.path(),
-        &[
-            "check",
-            scenario,
-            "--schedule",
-            schedule,
-            "--no-attribution",
-        ],
-    );
+    let (code, text) = skew(dir.path(), &["check", scenario, "--schedule", schedule]);
     assert_eq!(code, Some(1));
     // One divergence that is not downstream of another.
     let first = "BEHAVIORAL_DIVERGENCE\n  read-address@v2 $.address value refs_agree\n";

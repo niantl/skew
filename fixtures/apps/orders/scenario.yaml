@@ -1,0 +1,47 @@
+skew: 1
+name: orders-reference
+compose: compose.yaml
+
+versions:
+  v1: { service: app_v1, port: 8080, ready: { path: /health, status: 200 } }
+  v2: { service: app_v2, port: 8080, ready: { path: /health, status: 200 } }
+
+schema:
+  v1: { service: app_v1, command: ["node", "app.js", "migrate", "fresh-v1"] }
+  v2: { service: app_v2, command: ["node", "app.js", "migrate", "fresh-v2"] }
+
+rollout:
+  outcomes: [complete]
+  transitions:
+    - { id: expand, kind: migrate, service: app_v2, command: ["node", "app.js", "migrate", "expand"] }
+    - { id: start_v2, kind: start, version: v2 }
+    - { id: backfill, kind: migrate, service: app_v2, command: ["node", "app.js", "migrate", "backfill"] }
+    - { id: stop_v1, kind: stop, version: v1 }
+
+setup:
+  - id: load
+    request: { method: POST, path: /orders/bulk, json: { count: 1000 } }
+  - id: create-order
+    request: { method: POST, path: /orders, json: { item: "lamp-7", quantity: 2, note: "leave at door" } }
+    capture: { order: { path: $.id, identity: order } }
+  - id: create-other
+    request: { method: POST, path: /orders, json: { item: "desk-9", quantity: 1, note: "ring twice" } }
+    capture: { other: { path: $.id, identity: order } }
+
+operations:
+  - id: change-note
+    request: { method: PUT, path: "/orders/{order}/note", json: { note: "call before" } }
+  - id: pay
+    request: { method: POST, path: "/orders/{order}/payment" }
+  - id: read-order
+    request: { method: GET, path: "/orders/{order}" }
+  - id: find-by-item
+    request: { method: GET, path: "/items/lamp-7" }
+
+probes:
+  - id: final-read
+    request: { method: GET, path: "/orders/{order}" }
+  - id: final-other
+    request: { method: GET, path: "/orders/{other}" }
+
+limits: { request_ms: 5000, ready_ms: 60000, migrate_ms: 60000, memory_mb: 128, cpus: 1 }

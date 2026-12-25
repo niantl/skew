@@ -1,0 +1,9 @@
+services:
+  app_v1:
+    build: ./app
+    command: ["python", "app.py", "serve", "v1"]
+    read_only: true
+  app_v2:
+    build: ./app
+    command: ["python", "app.py", "serve", "v2"]
+    read_only: true

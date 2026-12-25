@@ -5,3 +5,9 @@ Work was done by Claude Code. Times are clock times and include waiting for othe
 | App | From | To | What |
 |---|---|---|---|
 | ackify | 21:02 | 21:07 | Read the change, wrote images, login and scenario |
+| keeper.sh | 21:07 | 21:08 | Read the change, wrote services, calendar files, login and scenario |
+| giga_agent | 21:08 | 21:08 | **Not integrated.** Read only, never started |
+
+**giga_agent, blocker:** the backend needs a second PostgreSQL database, Redis, Qdrant and the Docker socket. Its Compose file limits one instance to 4 GB. Two instances must run at
+the same time, and this computer gives Docker 3.8 GB. Skew also refuses the Docker socket. On a computer with 16 GB it might work without the sandbox feature; nobody
+has tried, so there is no estimate in hours that could be relied on.

@@ -22,7 +22,7 @@ sequential steps, and a public description of cause and effect. Written by Claud
 | GitLab production 2442, `CI_NODE_TOTAL` is an object | **accepted** | New code stores another shape, old code sends it on |
 | GitLab 208255, stale Markdown cache | **accepted** | Mixed cache versions; the fix shows the exact line |
 | GitLab 118840, links with `-` | rejected | Broken links (404), no wrong data |
-| GitLab production 1772, sidebar did not load | rejected | A type mismatch in JavaScript in the browser, not wrong data in an answer |
+| GitLab production 1772, sidebar did not load | rejected | The sidebar shows an error; a type mismatch in the browser, not wrong data in an answer |
 | GitLab production 1944, artifact uploads | rejected | Requests fail with an error; no wrong data |
 | GitLab-FOSS 64151, releases | rejected | Requests fail with an error (NOT NULL); no wrong data |
 | pyn 2505, startup backfill | rejected | An audit found it; no wrong result was observed or described |

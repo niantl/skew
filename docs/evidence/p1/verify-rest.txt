@@ -1,0 +1,35 @@
+commit 846ae70, 2026-12-25T11:54:57+00:00
+Follows verify.txt, where one test failed and cargo then didn't run docker_clean.
+$ cargo test --features docker-tests --test docker_clean -- --test-threads=1
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.05s
+     Running tests/docker_clean.rs (target/debug/build/skew/51f7b0a17732c44c/out/docker_clean-51f7b0a17732c44c)
+
+running 3 tests
+test a_run_killed_while_docker_is_creating_is_cleaned ... ok
+test a_running_run_is_skipped_and_a_killed_one_is_cleaned ... ok
+test one_interrupt_cleans_up ... stopping and cleaning up; press Ctrl+C again to exit at once
+ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 124.93s
+
+exit code 0
+$ cargo test --features docker-tests --lib app_without_ready_endpoint (unchanged, repeat 1)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.22s
+     Running unittests src/lib.rs (target/debug/build/skew/328471900ad958af/out/skew-328471900ad958af)
+
+running 1 test
+test run::session::docker_tests::app_without_ready_endpoint_times_out ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 75 filtered out; finished in 64.10s
+
+exit code 0
+$ cargo test --features docker-tests --lib app_without_ready_endpoint (unchanged, repeat 2)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.23s
+     Running unittests src/lib.rs (target/debug/build/skew/328471900ad958af/out/skew-328471900ad958af)
+
+running 1 test
+test run::session::docker_tests::app_without_ready_endpoint_times_out ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 75 filtered out; finished in 58.44s
+
+exit code 0

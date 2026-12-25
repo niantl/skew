@@ -13,3 +13,5 @@ the same time, and this computer gives Docker 3.8 GB. Skew also refuses the Dock
 has tried, so there is no estimate in hours that could be relied on.
 | ackify | 21:38 | | First run |
 | ackify | | 21:46 | Signing key, CSRF answer, 10 rules for times and random values |
+| keeper.sh | 21:52 | | First run |
+| keeper.sh | | 22:12 | Includes a 1 GB download per image; 18 rules. One false positive: a background job fills in fields, and a rollout step gives it time |

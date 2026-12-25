@@ -1,0 +1,76 @@
+exit 1
+BEHAVIORAL_DIVERGENCE
+  share-details@v2 $.ingestWindowEnd type refs_agree
+  expected: null
+  actual:   "2028-12-25T00:00:00.000Z"
+  schedule: Schedule(Complete): !migrate !start_v2 add-team@v1 !stop_v1 share-details@v2 read-work@v2
+  evidence: the same failure in 3 of 3 reruns, and in 1 of 2 schedules
+BEHAVIORAL_DIVERGENCE
+  share-details@v2 $.ingestWindowRecordedAt type refs_agree
+  expected: null
+  actual:   "2026-12-25T22:08:32.071Z"
+  schedule: Schedule(Complete): !migrate !start_v2 add-team@v1 !stop_v1 share-details@v2 read-work@v2
+  evidence: the same failure in 3 of 3 reruns, and in 1 of 2 schedules
+BEHAVIORAL_DIVERGENCE
+  share-details@v2 $.ingestWindowStart type refs_agree
+  expected: null
+  actual:   "2026-11-25T00:00:00.000Z"
+  schedule: Schedule(Complete): !migrate !start_v2 add-team@v1 !stop_v1 share-details@v2 read-work@v2
+  evidence: the same failure in 3 of 3 reruns, and in 1 of 2 schedules
+INCONCLUSIVE
+  sign-up@v1 $.session.createdAt value refs_agree
+  note: identical reference runs disagree here; if the API allows that, declare the rule: timestamp: {not_before: run_start}
+  in 2 of 2 schedules
+INCONCLUSIVE
+  sign-up@v1 $.session.expiresAt value refs_agree
+  note: identical reference runs disagree here; if the API allows that, declare the rule: timestamp: {not_before: run_start}
+  in 2 of 2 schedules
+INCONCLUSIVE
+  sign-up@v1 $.session.id value refs_agree
+  note: identical reference runs disagree here; if the API allows that, declare the rule: identity: <namespace>
+  in 2 of 2 schedules
+INCONCLUSIVE
+  sign-up@v1 $.session.token value refs_agree
+  note: identical reference runs disagree here; if the API allows that, declare the rule: identity: <namespace>
+  in 2 of 2 schedules
+INCONCLUSIVE
+  sign-up@v1 $.session.updatedAt value refs_agree
+  note: identical reference runs disagree here; if the API allows that, declare the rule: timestamp: {not_before: run_start}
+  in 2 of 2 schedules
+INCONCLUSIVE
+  sign-up@v1 $.session.userId value refs_agree
+  note: identical reference runs disagree here; if the API allows that, declare the rule: identity: <namespace>
+  in 2 of 2 schedules
+INCONCLUSIVE
+  sign-up@v1 $.user.createdAt value refs_agree
+  note: identical reference runs disagree here; if the API allows that, declare the rule: timestamp: {not_before: run_start}
+  in 2 of 2 schedules
+INCONCLUSIVE
+  sign-up@v1 $.user.id value refs_agree
+  note: identical reference runs disagree here; if the API allows that, declare the rule: identity: <namespace>
+  in 2 of 2 schedules
+INCONCLUSIVE
+  sign-up@v1 $.user.updatedAt value refs_agree
+  note: identical reference runs disagree here; if the API allows that, declare the rule: timestamp: {not_before: run_start}
+  in 2 of 2 schedules
+INCONCLUSIVE
+  add-work@v1 $.accountId value refs_agree
+  note: identical reference runs disagree here; if the API allows that, declare the rule: identity: <namespace>
+  in 2 of 2 schedules
+INCONCLUSIVE
+  add-work@v1 $.createdAt value refs_agree
+time clone: 13 times, median 222 ms, total 3429 ms
+time drop: 13 times, median 120 ms, total 1613 ms
+time finish: 1 times, median 10936 ms, total 10936 ms
+time migrate: 6 times, median 5098 ms, total 32889 ms
+time ready: 19 times, median 2794 ms, total 54262 ms
+time remove: 13 times, median 4157 ms, total 53941 ms
+time request: 91 times, median 40 ms, total 9110 ms
+time session: 1 times, median 44162 ms, total 44162 ms
+time start: 19 times, median 3308 ms, total 64828 ms
+time stop: 6 times, median 2117 ms, total 13687 ms
+time support: 13 times, median 7137 ms, total 97530 ms
+time template: 2 times, median 6038 ms, total 16498 ms
+time: 452 s in total, 47 s of it setup, first finding after 345 s
+
+[exited with code 0]

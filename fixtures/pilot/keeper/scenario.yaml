@@ -47,4 +47,25 @@ probes:
   - id: final-team
     request: { method: GET, path: "/api/sources/{team}", headers: { Cookie: "better-auth.session_token={session}" } }
 
+compare:
+  rules:
+    - { op: sign-up, path: "$.session.createdAt", timestamp: { not_before: run_start }, reason: "The time of the run" }
+    - { op: sign-up, path: "$.session.expiresAt", ignore: true, reason: "Seven days after the start of the run" }
+    - { op: sign-up, path: "$.session.id", identity: session, reason: "Random" }
+    - { op: sign-up, path: "$.session.token", identity: token, reason: "Random" }
+    - { op: sign-up, path: "$.session.updatedAt", timestamp: { not_before: run_start }, reason: "The time of the run" }
+    - { op: sign-up, path: "$.session.userId", identity: user, reason: "Random" }
+    - { op: sign-up, path: "$.user.createdAt", timestamp: { not_before: run_start }, reason: "The time of the run" }
+    - { op: sign-up, path: "$.user.id", identity: user, reason: "Random" }
+    - { op: sign-up, path: "$.user.updatedAt", timestamp: { not_before: run_start }, reason: "The time of the run" }
+    - { op: "*", path: "$.accountId", identity: account, reason: "Random" }
+    - { op: "*", path: "$.createdAt", timestamp: { not_before: run_start }, reason: "The time of the run" }
+    - { op: "*", path: "$.updatedAt", timestamp: { not_before: run_start }, reason: "The time of the run" }
+    - { op: "*", path: "$.userId", identity: user, reason: "Random" }
+    - { op: "*", path: "$.id", identity: calendar, reason: "Random" }
+    - { op: "*", path: "$.ingestWindowStart", ignore: true, reason: "A background job fills it in after the calendar is created" }
+    - { op: "*", path: "$.ingestWindowEnd", ignore: true, reason: "A background job fills it in after the calendar is created" }
+    - { op: "*", path: "$.ingestWindowRecordedAt", ignore: true, reason: "A background job fills it in after the calendar is created" }
+    - { op: "*", path: "$.excludeEventMeetingLink", expected: equals_serving_reference, reason: "The release adds this field; clients of the old version ignore it" }
+
 limits: { request_ms: 15000, ready_ms: 60000, migrate_ms: 120000, memory_mb: 384, cpus: 1 }

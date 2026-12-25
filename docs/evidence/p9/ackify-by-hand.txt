@@ -1,0 +1,21 @@
+commit db0f4e1, 2026-12-25T22:10:54+00:00
+CE migrations applied successfully
+1.3.11 alone: the same person twice, with other capitals
+   v1 GET  /documents/find-or-create?doc=alone  -> 200 {"docId": "alone", "title": "alone", "checksumAlgorithm": "SHA-256", "readMode": "integrated", "allowDownload": true, "requireFullRead": false, "verifyChecksum": true, "createdAt": "2026-12-25T22:11:4
+   v1 POST /users/me/documents/alone/signers {"email": "Dana.Reed@example.test", "name": "Dana"} -> 201 {"email": "Dana.Reed@example.test", "message": "Expected signer added successfully"}
+   v1 POST /users/me/documents/alone/signers {"email": "dana.reed@example.test", "name": "Dana"} -> 201 {"email": "dana.reed@example.test", "message": "Expected signer added successfully"}
+before the migration, for the rollout
+   v1 GET  /documents/find-or-create?doc=mixed  -> 200 {"docId": "mixed", "title": "mixed", "checksumAlgorithm": "SHA-256", "readMode": "integrated", "allowDownload": true, "requireFullRead": false, "verifyChecksum": true, "createdAt": "2026-12-25T22:11:5
+   v1 POST /users/me/documents/mixed/signers {"email": "Dana.Reed@example.test", "name": "Dana"} -> 201 {"email": "Dana.Reed@example.test", "message": "Expected signer added successfully"}
+   table: Dana.Reed@example.test, dana.reed@example.test, Dana.Reed@example.test
+migration of 1.3.12; 1.3.11 still runs
+CE migrations applied successfully
+   table: dana.reed@example.test, dana.reed@example.test
+effect 1: 1.3.11 adds somebody new with capitals
+   v1 POST /users/me/documents/mixed/signers {"email": "Sam.Hill@example.test", "name": "Sam"} -> 201 {"email": "Sam.Hill@example.test", "message": "Expected signer added successfully"}
+   v2 GET  /users/me/documents/mixed/status  -> 200 ["dana.reed@example.test", "Sam.Hill@example.test"]
+effect 2: 1.3.11 adds somebody who is already on the list, typed as before
+   v1 POST /users/me/documents/mixed/signers {"email": "Dana.Reed@example.test", "name": "Dana"} -> 500 {"error": {"code": "INTERNAL_ERROR", "message": "Failed to add expected signer"}}
+the same request to 1.3.12
+   v2 POST /users/me/documents/mixed/signers {"email": "Dana.Reed@example.test", "name": "Dana"} -> 201 {"email": "Dana.Reed@example.test", "message": "Expected signer added successfully"}
+   table: dana.reed@example.test, dana.reed@example.test, Sam.Hill@example.test

@@ -1,0 +1,18 @@
+Owner's laptop, 2026-12-25, Docker 29.9.3 (overlayfs), 4 CPUs, 3.8 GiB in WSL2. Milliseconds. "!" would mark a failure; none.
+
+docker-costs-1.sh, five tries each:
+docker version (CLI+API): 302 82 79 88 268
+exec true: 683 362 220 361 391
+exec python -c pass: 785 174 303 137 499
+docker diff: 11819 1303 1160 769 937
+run --rm, network: 7923 7707 13813 5892 4670
+run, kept, network: 3869 3580 3624 3902 3698
+run, kept, shared network namespace: 4097 2987 3754 3822 2885
+run, kept, no network: 3562 2993 3560 2961 4228
+start of a created container: 1314 1179 1165 1313 1248
+kill, each: 1305
+
+docker-costs-2.sh:
+run, kept: 1 at once 4693, 4 at once 12470, 8 at once 24977  (about 3.1 s each, however many)
+exec python: 1 at once 907 (first), 2 at once 165, 4 at once 304, 8 at once 601
+kill every process and list what is left: 209 92 104 89

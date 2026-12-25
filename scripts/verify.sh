@@ -29,15 +29,15 @@ governance() {
     .github/workflows/ci.yml docs/{SKEW_IMPLEMENTATION_PLAN,plan-corrections,progress,test-integrity,benchmark-method,limitations,defects}.md; do
     [ -s "$f" ] || { echo "missing or empty: $f"; missing=1; }
   done
-  for f in 001 002 003 004 005 006 007 008 009 010; do
+  for f in 001 002 003 004 005 006 007 008 009 010 011 012 013; do
     compgen -G "docs/adr/$f-*.md" >/dev/null || { echo "missing: ADR $f"; missing=1; }
   done
   return "$missing"
 }
 
 fixture_names() { # rule 6 of CLAUDE.md: Skew must not know what it is tested with
-  local dirs=(fixtures/dev/*/ fixtures/controls/*/ fixtures/historical/*/) dir name found=0
-  if grep -rnE 'fixtures/(dev|controls|historical)' src; then found=1; fi
+  local dirs=(fixtures/{dev,controls,apps,pilot}/*/ fixtures/historical/) dir name found=0
+  if grep -rnE 'fixtures/(dev|controls|historical|apps|pilot)' src; then found=1; fi
   for dir in "${dirs[@]}"; do
     [ -d "$dir" ] || continue
     for name in "\"$(basename "$dir")\"" $(sed -n 's/^name: *//p' "$dir"*.yaml); do

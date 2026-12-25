@@ -19,7 +19,12 @@ import sys
 import tempfile
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
-SETS = ["fixtures/dev/address/*.yaml", "fixtures/dev/planted/*.yaml", "fixtures/controls/changes/*.yaml"]
+SETS = [
+    "fixtures/dev/address/*.yaml",
+    "fixtures/dev/planted/*.yaml",
+    "fixtures/controls/changes/*.yaml",
+    "fixtures/controls/login/*.yaml",
+]
 
 
 class Refused(Exception):
@@ -76,7 +81,8 @@ def main():
     args = parser.parse_args()
     if git("status", "--porcelain", "--", "src", "Cargo.toml", "Cargo.lock"):
         sys.exit("src/ has changes that are not committed, so a result couldn't name its version")
-    commit = git("rev-parse", "--short", "HEAD")
+    # The last change of the engine, so that a commit of documents doesn't start everything again.
+    commit = git("log", "-1", "--format=%h", "--", "src", "Cargo.toml", "Cargo.lock")
     results = REPO / args.root
     done = [p for p in results.glob(f"*-{commit}") if p.is_dir()]
     folder = done[0] if done else results / f"{datetime.date.today()}-{commit}"

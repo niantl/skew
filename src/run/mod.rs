@@ -1,9 +1,14 @@
 //! Everything that touches Docker, processes and databases.
 
+pub mod clean;
 pub mod compose;
+pub mod database;
 pub mod docker;
 pub mod journal;
 pub mod process;
+pub mod session;
+#[cfg(all(test, feature = "docker-tests"))]
+mod testing;
 
 use std::io::Read;
 use std::time::Duration;

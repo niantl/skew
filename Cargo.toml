@@ -9,9 +9,15 @@ publish = false
 docker-tests = []
 
 [dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+serde = { version = "1", features = ["derive"] }
+serde-saphyr = "3"
+serde_json = { version = "1", features = ["arbitrary_precision"] }
 thiserror = "2"
 
 [dev-dependencies]
+assert_cmd = "2"
 tempfile = "3"
 
 [lints.rust]

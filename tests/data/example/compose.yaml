@@ -1,0 +1,5 @@
+services:
+  app_v1:
+    image: example/app:1
+  app_v2:
+    image: example/app:2

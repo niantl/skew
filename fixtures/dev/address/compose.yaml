@@ -1,0 +1,7 @@
+services:
+  app_v1:
+    build: ./app
+    command: ["python", "v1.py"]
+  app_v2:
+    build: ./app
+    command: ["python", "v2.py"]

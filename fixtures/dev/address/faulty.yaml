@@ -1,0 +1,36 @@
+skew: 1
+name: address-faulty
+compose: compose.yaml
+
+versions:
+  v1: { service: app_v1, port: 8080, ready: { path: /health, status: 200 } }
+  v2: { service: app_v2, port: 8080, ready: { path: /health, status: 200 } }
+
+schema:
+  v1: { service: app_v1, command: ["python", "migrate.py", "fresh-v1"] }
+  v2: { service: app_v2, command: ["python", "migrate.py", "fresh-v2"] }
+
+rollout:
+  outcomes: [complete, abort]
+  transitions:
+    - { id: expand, kind: migrate, service: app_v2, command: ["python", "migrate.py", "expand"] }
+    - { id: start_v2, kind: start, version: v2 }
+    - { id: backfill, kind: migrate, service: app_v2, command: ["python", "migrate.py", "backfill"] }
+    - { id: stop_v1, kind: stop, version: v1 }
+
+setup:
+  - id: create-customer
+    request: { method: POST, path: /customers, json: { name: "Ada Q7", address: "11 Setup Street" } }
+    capture: { customer: { path: $.id, identity: customer } }
+
+operations:
+  - id: update-address
+    request: { method: PUT, path: "/customers/{customer}/address", json: { address: "22 Updated Road" } }
+  - id: read-address
+    request: { method: GET, path: "/customers/{customer}" }
+
+probes:
+  - id: final-read
+    request: { method: GET, path: "/customers/{customer}" }
+
+limits: { request_ms: 5000, ready_ms: 60000, migrate_ms: 60000, memory_mb: 128, cpus: 1 }

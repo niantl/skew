@@ -35,7 +35,20 @@ governance() {
   return "$missing"
 }
 
+fixture_names() { # rule 6 of CLAUDE.md: Skew must not know what it is tested with
+  local dirs=(fixtures/dev/*/ fixtures/controls/*/ fixtures/historical/*/) dir name found=0
+  if grep -rnE 'fixtures/(dev|controls|historical)' src; then found=1; fi
+  for dir in "${dirs[@]}"; do
+    [ -d "$dir" ] || continue
+    for name in "\"$(basename "$dir")\"" $(sed -n 's/^name: *//p' "$dir"*.yaml); do
+      if grep -rnFw -- "$name" src; then echo "src/ names the fixture $name"; found=1; fi
+    done
+  done
+  return "$found"
+}
+
 check "governance files" governance
+check "no fixture name in src/" fixture_names
 check "settings.json is valid JSON" python3 -m json.tool .claude/settings.json
 check "shell scripts (shellcheck)" shellcheck -S warning scripts/*.sh docs/evidence/*/*.sh
 

@@ -1,0 +1,6 @@
+The check of scripts/verify.sh for rule 6, in a copy without Cargo.toml. 2026-12-25T15:34:23+00:00
+== unchanged
+PASS  no fixture name in src/
+== with a fixture name added to src/explore.rs
+FAIL  no fixture name in src/
+      src/explore.rs:858:// view-counter needs special care

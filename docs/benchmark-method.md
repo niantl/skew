@@ -1,9 +1,8 @@
 # Benchmark method
 
-**Status: not frozen.** The protocol is written and frozen in P3-T1. Until then the draft is section 22 of
-the plan, and no benchmark result exists.
+**Status: frozen as `protocol-v1`** (Git tag). No benchmark result exists yet.
 
-- Frozen protocol: none yet
+- Frozen protocol: `bench/protocol/protocol.md`, with `selection.md` and `fixture-template.md`
 - Deviations: none yet
 
 The clone and drop timings in `evidence/p0/database.md` are preliminary figures, not benchmark results.

@@ -1,0 +1,20 @@
+fd4a1a8 Fix two defects found in the review of P2 to P6 (D1, D2)
+2026-12-25T20:59:26+00:00
+time clone: 38 times, median 177 ms, total 7516 ms
+time drop: 38 times, median 132 ms, total 5078 ms
+time finish: 1 times, median 9913 ms, total 9913 ms
+time migrate: 62 times, median 3874 ms, total 259547 ms
+time ready: 69 times, median 151 ms, total 19601 ms
+time remove: 38 times, median 2513 ms, total 98983 ms
+time request: 342 times, median 13 ms, total 6405 ms
+time session: 1 times, median 40018 ms, total 40018 ms
+time start: 69 times, median 3047 ms, total 225182 ms
+time stop: 31 times, median 1883 ms, total 59751 ms
+time template: 2 times, median 8698 ms, total 13009 ms
+NO_VIOLATION_FOUND in 30 of 303 schedules
+schedules: 30 of 303 legal ones run (10%), 30 valid, 0 inconclusive; 0 extra runs to confirm and explain
+stopped early: the limit of 30 schedules was reached
+time: 751 s in total, 40 s of it setup
+full report: .skew/runs/896d8bdd/report.json
+exit code 0
+wall seconds 751

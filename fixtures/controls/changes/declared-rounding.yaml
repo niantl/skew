@@ -1,0 +1,43 @@
+skew: 1
+name: declared-rounding
+compose: compose.yaml
+
+versions:
+  v1: { service: declared_rounding_v1, port: 8080, ready: { path: /health, status: 200 } }
+  v2: { service: declared_rounding_v2, port: 8080, ready: { path: /health, status: 200 } }
+
+schema:
+  v1: { service: declared_rounding_v1, command: ["python", "app.py", "declared-rounding", "migrate", "fresh-v1"] }
+  v2: { service: declared_rounding_v2, command: ["python", "app.py", "declared-rounding", "migrate", "fresh-v2"] }
+
+rollout:
+  outcomes: [complete, abort]
+  transitions:
+    - { id: expand, kind: migrate, service: declared_rounding_v2, command: ["python", "app.py", "declared-rounding", "migrate", "expand"] }
+    - { id: start_v2, kind: start, version: v2 }
+    - { id: backfill, kind: migrate, service: declared_rounding_v2, command: ["python", "app.py", "declared-rounding", "migrate", "backfill"] }
+    - { id: stop_v1, kind: stop, version: v1 }
+
+setup:
+  - id: create-customer
+    request: { method: POST, path: "/customers", json: { name: "Ada Q7", email: "ada.old@example.test" } }
+    capture: { customer: { path: $.id, identity: customer } }
+
+operations:
+  - id: change-email
+    request: { method: PUT, path: "/customers/{customer}/email", json: { email: "ada.new@example.test" } }
+  - id: read-customer
+    request: { method: GET, path: "/customers/{customer}" }
+  - id: create-late
+    request: { method: POST, path: "/customers", json: { name: "Cy S9", email: "cy@example.test" } }
+
+probes:
+  - id: final-read
+    request: { method: GET, path: "/customers/{customer}" }
+
+
+compare:
+  rules:
+    - { op: "*", path: "$.monthly", expected: equals_serving_reference, reason: "V2 rounds to the nearest cent and V1 cuts off; this is announced to clients" }
+
+limits: { request_ms: 5000, ready_ms: 60000, migrate_ms: 60000, memory_mb: 128, cpus: 1 }

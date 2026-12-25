@@ -1,0 +1,97 @@
+services:
+  random_uuid_v1:
+    build: ./app
+    command: ["python", "app.py", "random-uuid", "serve", "v1"]
+    read_only: true
+  random_uuid_v2:
+    build: ./app
+    command: ["python", "app.py", "random-uuid", "serve", "v2"]
+    read_only: true
+  timestamps_v1:
+    build: ./app
+    command: ["python", "app.py", "timestamps", "serve", "v1"]
+    read_only: true
+  timestamps_v2:
+    build: ./app
+    command: ["python", "app.py", "timestamps", "serve", "v2"]
+    read_only: true
+  unordered_list_v1:
+    build: ./app
+    command: ["python", "app.py", "unordered-list", "serve", "v1"]
+    read_only: true
+  unordered_list_v2:
+    build: ./app
+    command: ["python", "app.py", "unordered-list", "serve", "v2"]
+    read_only: true
+  new_field_v1:
+    build: ./app
+    command: ["python", "app.py", "new-field", "serve", "v1"]
+    read_only: true
+  new_field_v2:
+    build: ./app
+    command: ["python", "app.py", "new-field", "serve", "v2"]
+    read_only: true
+  renamed_field_v1:
+    build: ./app
+    command: ["python", "app.py", "renamed-field", "serve", "v1"]
+    read_only: true
+  renamed_field_v2:
+    build: ./app
+    command: ["python", "app.py", "renamed-field", "serve", "v2"]
+    read_only: true
+  decimal_notation_v1:
+    build: ./app
+    command: ["python", "app.py", "decimal-notation", "serve", "v1"]
+    read_only: true
+  decimal_notation_v2:
+    build: ./app
+    command: ["python", "app.py", "decimal-notation", "serve", "v2"]
+    read_only: true
+  text_id_v1:
+    build: ./app
+    command: ["python", "app.py", "text-id", "serve", "v1"]
+    read_only: true
+  text_id_v2:
+    build: ./app
+    command: ["python", "app.py", "text-id", "serve", "v2"]
+    read_only: true
+  declared_rounding_v1:
+    build: ./app
+    command: ["python", "app.py", "declared-rounding", "serve", "v1"]
+    read_only: true
+  declared_rounding_v2:
+    build: ./app
+    command: ["python", "app.py", "declared-rounding", "serve", "v2"]
+    read_only: true
+  random_token_v1:
+    build: ./app
+    command: ["python", "app.py", "random-token", "serve", "v1"]
+    read_only: true
+  random_token_v2:
+    build: ./app
+    command: ["python", "app.py", "random-token", "serve", "v2"]
+    read_only: true
+  batched_backfill_v1:
+    build: ./app
+    command: ["python", "app.py", "batched-backfill", "serve", "v1"]
+    read_only: true
+  batched_backfill_v2:
+    build: ./app
+    command: ["python", "app.py", "batched-backfill", "serve", "v2"]
+    read_only: true
+  nullable_column_v1:
+    build: ./app
+    command: ["python", "app.py", "nullable-column", "serve", "v1"]
+    read_only: true
+  nullable_column_v2:
+    build: ./app
+    command: ["python", "app.py", "nullable-column", "serve", "v2"]
+    read_only: true
+  undefined_order_v1:
+    build: ./app
+    command: ["python", "app.py", "undefined-order", "serve", "v1"]
+    read_only: true
+  undefined_order_v2:
+    build: ./app
+    command: ["python", "app.py", "undefined-order", "serve", "v2"]
+    read_only: true

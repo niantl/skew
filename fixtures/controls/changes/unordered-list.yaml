@@ -1,0 +1,46 @@
+skew: 1
+name: unordered-list
+compose: compose.yaml
+
+versions:
+  v1: { service: unordered_list_v1, port: 8080, ready: { path: /health, status: 200 } }
+  v2: { service: unordered_list_v2, port: 8080, ready: { path: /health, status: 200 } }
+
+schema:
+  v1: { service: unordered_list_v1, command: ["python", "app.py", "unordered-list", "migrate", "fresh-v1"] }
+  v2: { service: unordered_list_v2, command: ["python", "app.py", "unordered-list", "migrate", "fresh-v2"] }
+
+rollout:
+  outcomes: [complete, abort]
+  transitions:
+    - { id: expand, kind: migrate, service: unordered_list_v2, command: ["python", "app.py", "unordered-list", "migrate", "expand"] }
+    - { id: start_v2, kind: start, version: v2 }
+    - { id: backfill, kind: migrate, service: unordered_list_v2, command: ["python", "app.py", "unordered-list", "migrate", "backfill"] }
+    - { id: stop_v1, kind: stop, version: v1 }
+
+setup:
+  - id: create-customer
+    request: { method: POST, path: "/customers", json: { name: "Ada Q7", email: "ada.old@example.test" } }
+    capture: { customer: { path: $.id, identity: customer } }
+  - id: create-other
+    request: { method: POST, path: "/customers", json: { name: "Bo R8", email: "bo@example.test" } }
+    capture: { other: { path: $.id, identity: other } }
+
+operations:
+  - id: change-email
+    request: { method: PUT, path: "/customers/{customer}/email", json: { email: "ada.new@example.test" } }
+  - id: list
+    request: { method: GET, path: "/customers" }
+  - id: read-customer
+    request: { method: GET, path: "/customers/{customer}" }
+
+probes:
+  - id: final-read
+    request: { method: GET, path: "/customers/{customer}" }
+
+
+compare:
+  rules:
+    - { op: "list", path: "$.items", unordered: { key: $.id }, reason: "The API promises no order for this list" }
+
+limits: { request_ms: 5000, ready_ms: 60000, migrate_ms: 60000, memory_mb: 128, cpus: 1 }

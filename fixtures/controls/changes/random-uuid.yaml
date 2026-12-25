@@ -1,0 +1,43 @@
+skew: 1
+name: random-uuid
+compose: compose.yaml
+
+versions:
+  v1: { service: random_uuid_v1, port: 8080, ready: { path: /health, status: 200 } }
+  v2: { service: random_uuid_v2, port: 8080, ready: { path: /health, status: 200 } }
+
+schema:
+  v1: { service: random_uuid_v1, command: ["python", "app.py", "random-uuid", "migrate", "fresh-v1"] }
+  v2: { service: random_uuid_v2, command: ["python", "app.py", "random-uuid", "migrate", "fresh-v2"] }
+
+rollout:
+  outcomes: [complete, abort]
+  transitions:
+    - { id: expand, kind: migrate, service: random_uuid_v2, command: ["python", "app.py", "random-uuid", "migrate", "expand"] }
+    - { id: start_v2, kind: start, version: v2 }
+    - { id: backfill, kind: migrate, service: random_uuid_v2, command: ["python", "app.py", "random-uuid", "migrate", "backfill"] }
+    - { id: stop_v1, kind: stop, version: v1 }
+
+setup:
+  - id: create-customer
+    request: { method: POST, path: "/customers", json: { name: "Ada Q7", email: "ada.old@example.test" } }
+    capture: { customer: { path: $.id, identity: customer } }
+
+operations:
+  - id: change-email
+    request: { method: PUT, path: "/customers/{customer}/email", json: { email: "ada.new@example.test" } }
+  - id: read-customer
+    request: { method: GET, path: "/customers/{customer}" }
+  - id: create-late
+    request: { method: POST, path: "/customers", json: { name: "Cy S9", email: "cy@example.test" } }
+
+probes:
+  - id: final-read
+    request: { method: GET, path: "/customers/{customer}" }
+
+
+compare:
+  rules:
+    - { op: "*", path: "$.id", identity: customer, reason: "The database chooses a random UUID" }
+
+limits: { request_ms: 5000, ready_ms: 60000, migrate_ms: 60000, memory_mb: 128, cpus: 1 }

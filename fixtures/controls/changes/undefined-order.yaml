@@ -1,0 +1,38 @@
+skew: 1
+name: undefined-order
+compose: compose.yaml
+
+versions:
+  v1: { service: undefined_order_v1, port: 8080, ready: { path: /health, status: 200 } }
+  v2: { service: undefined_order_v2, port: 8080, ready: { path: /health, status: 200 } }
+
+schema:
+  v1: { service: undefined_order_v1, command: ["python", "app.py", "undefined-order", "migrate", "fresh-v1"] }
+  v2: { service: undefined_order_v2, command: ["python", "app.py", "undefined-order", "migrate", "fresh-v2"] }
+
+rollout:
+  outcomes: [complete, abort]
+  transitions:
+    - { id: expand, kind: migrate, service: undefined_order_v2, command: ["python", "app.py", "undefined-order", "migrate", "expand"] }
+    - { id: start_v2, kind: start, version: v2 }
+    - { id: backfill, kind: migrate, service: undefined_order_v2, command: ["python", "app.py", "undefined-order", "migrate", "backfill"] }
+    - { id: stop_v1, kind: stop, version: v1 }
+
+setup:
+  - id: load
+    request: { method: POST, path: "/customers/bulk", json: { count: 250 } }
+
+operations:
+  - id: list
+    request: { method: GET, path: "/customers" }
+  - id: create-late
+    request: { method: POST, path: "/customers", json: { name: "Cy S9", email: "cy@example.test" } }
+  - id: list-again
+    request: { method: GET, path: "/customers" }
+
+probes:
+  - id: final-list
+    request: { method: GET, path: "/customers" }
+
+
+limits: { request_ms: 5000, ready_ms: 60000, migrate_ms: 60000, memory_mb: 128, cpus: 1 }

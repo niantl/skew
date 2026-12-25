@@ -1,0 +1,108 @@
+{
+  "name": "cfg",
+  "networks": {
+    "default": {
+      "name": "other",
+      "ipam": {},
+      "external": true
+    }
+  },
+  "services": {
+    "bad": {
+      "container_name": "fixed",
+      "cap_add": [
+        "NET_ADMIN"
+      ],
+      "command": null,
+      "devices": [
+        {
+          "source": "/dev/null",
+          "target": "/dev/null",
+          "permissions": "rwm"
+        }
+      ],
+      "entrypoint": null,
+      "environment": {
+        "SECRET_X": null
+      },
+      "env_file": [
+        {
+          "path": "/scenario/e.env"
+        }
+      ],
+      "image": "a:1",
+      "network_mode": "host",
+      "pid": "host",
+      "privileged": true,
+      "volumes": [
+        {
+          "type": "bind",
+          "source": "/scenario/app",
+          "target": "/x",
+          "bind": {}
+        },
+        {
+          "type": "bind",
+          "source": "/var/run/docker.sock",
+          "target": "/var/run/docker.sock",
+          "bind": {}
+        },
+        {
+          "type": "volume",
+          "source": "data",
+          "target": "/data",
+          "volume": {}
+        }
+      ],
+      "depends_on": {
+        "web": {
+          "condition": "service_started",
+          "required": true
+        }
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "target": 80,
+          "published": "8080",
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "web": {
+      "command": [
+        "python",
+        "v1.py"
+      ],
+      "entrypoint": null,
+      "environment": {
+        "FROM_HOST": "",
+        "N": "5",
+        "PLAIN": "a$$b"
+      },
+      "networks": {
+        "default": null
+      },
+      "read_only": true,
+      "tmpfs": [
+        "/tmp"
+      ],
+      "user": "1000",
+      "working_dir": "/app",
+      "build": {
+        "context": "/scenario/app",
+        "dockerfile": "Dockerfile",
+        "args": {
+          "A": "1"
+        },
+        "target": "x"
+      }
+    }
+  },
+  "volumes": {
+    "data": {
+      "name": "data",
+      "external": true
+    }
+  }
+}

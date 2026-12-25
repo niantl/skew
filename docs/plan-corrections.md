@@ -76,3 +76,15 @@ Replaces the cloud figures in section 23.6 for planning. The version stays 18, p
 - Rust is pinned to 1.101.0, the stable release when P0 installed it. The plan had seen 1.100.1.
 - A C linker (`build-essential`) is a mandatory prerequisite that the plan omits.
 - `check-env.sh` retries once after a 5 s timeout and says so, because a first start from a cold disk cache was slower.
+
+## I. Compose reads the file, `docker run` starts the containers
+
+Uses the fallback the plan gives for P1. On the owner's computer, three tries each: `docker compose up` for one container took
+4.4 to 19.2 s and `rm` 6.4 to 11.5 s; `docker run` took 4.3 to 6.6 s and `docker rm` 2.7 to 3.0 s.
+
+- `compose::generate` is replaced by `Service::run_args`, which gives the same guarantees and has the same tests.
+- `Session::start` takes the resolved services, so that a forbidden setting is an invalid scenario (exit code 3) and not a
+  harness failure (4).
+- `Resource` also has `Image`, because built images must be cleaned up too.
+- `skew validate` and `skew up` are new commands. The plan's tests need a real process that loads a scenario, and one that
+  holds a session.

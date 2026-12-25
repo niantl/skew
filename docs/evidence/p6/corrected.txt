@@ -1,0 +1,17 @@
+commit f24b8a6, 2026-12-25T16:20:22+00:00
+time clone: 68 times, median 174 ms, total 13306 ms
+time drop: 68 times, median 131 ms, total 9148 ms
+time finish: 1 times, median 9309 ms, total 9309 ms
+time migrate: 122 times, median 3700 ms, total 469646 ms
+time ready: 129 times, median 175 ms, total 43135 ms
+time remove: 68 times, median 2432 ms, total 168910 ms
+time request: 272 times, median 16 ms, total 5800 ms
+time session: 1 times, median 29381 ms, total 29381 ms
+time start: 129 times, median 2856 ms, total 376686 ms
+time stop: 61 times, median 1786 ms, total 112088 ms
+time template: 2 times, median 6023 ms, total 10819 ms
+NO_VIOLATION_FOUND
+schedules: 60 of 60 legal ones run (100%), 60 valid, 0 inconclusive; 0 extra runs to confirm and explain
+time: 1266 s in total, 30 s of it setup
+full report: .skew/runs/7dae1829/report.json
+exit code 0

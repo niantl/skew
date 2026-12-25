@@ -56,7 +56,7 @@ pub struct Group {
     /// How many schedules showed it.
     pub count: usize,
     pub attribution: Option<Attribution>,
-    /// Rows that differ from a rollout without traffic, or why they are unknown.
+    /// Rows that differ from a run whose rollout ended before the first explored request, or why they are unknown.
     pub database: Option<Result<Vec<RowDifference>, String>>,
 }
 

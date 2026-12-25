@@ -1,7 +1,6 @@
 # Limitations
 
-**Skew can start and remove apps and databases, but it doesn't compare anything yet, so it can't detect divergences.** Limits of the planned approach are in section 33
-of the plan.
+Limits of the approach itself are in section 33 of the plan.
 
 Known after P0:
 
@@ -24,3 +23,17 @@ Known after P1:
 - After a kill, `skew clean --apply` waits up to 60 s for `docker` commands that are still running, and then asks to be run
   again. An image build can take longer than that.
 - Only services named in the scenario are started. Apps can't use other services, such as Redis.
+
+Known after P6:
+
+- Schedules run one at a time. Running several at once belongs to P7.
+- The factors of a divergence hold for one schedule of one scenario. Only one change at a time is tried, so two changes that
+  each remove it alone are both reported, but a cause that needs two changes at once is not found.
+- Only the first 5 failures of a check get their factors, and at most 3 new positions of each transition are run. The report
+  says what was not tested.
+- The probe check compares the tables right after the answer. A change that an app makes later is missed.
+- Database rows are shown, not judged, and at most 1,000 rows of each table are read.
+- A schedule in which a migration fails is reported as a harness failure (exit code 4) if the migration works without traffic.
+  It could also be a real fault of the rollout.
+- Rules are checked against small examples and generated data, not yet against real apps.
+- `skew plan` estimates its time from measurements on one laptop.

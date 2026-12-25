@@ -1,0 +1,191 @@
+{
+  "blocked": null,
+  "confirmed": [
+    {
+      "attribution": {
+        "labels": [
+          "migration_or_backfill"
+        ],
+        "necessary_in_this_context": [
+          "In this scenario and schedule, changing the version of 'update-address' to v2 removed the divergence in 3 of 3 runs.",
+          "In this scenario and schedule, changing the position of 'backfill' removed the divergence in 3 of 3 runs."
+        ],
+        "not_necessary": [
+          "the position of 'stop_v1'"
+        ],
+        "not_tested": [
+          {
+            "change": "the version of 'read-address' to v1",
+            "why": "v1 isn't running at this point"
+          },
+          {
+            "change": "the position of 'expand'",
+            "why": "the rollout allows no other position"
+          },
+          {
+            "change": "the position of 'start_v2'",
+            "why": "the rollout allows no other position"
+          }
+        ],
+        "schedules_without_it": [
+          "!expand !start_v2 !backfill update-address@v2 !stop_v1 read-address@v2",
+          "!expand !start_v2 update-address@v1 !backfill !stop_v1 read-address@v2"
+        ]
+      },
+      "database": [
+        {
+          "in_failing_run": true,
+          "row": {
+            "address": "22 Updated Road",
+            "address_json": {
+              "line": "11 Setup Street"
+            },
+            "id": 1,
+            "name": "Ada Q7"
+          },
+          "table": "public.customers"
+        },
+        {
+          "in_failing_run": false,
+          "row": {
+            "address": "22 Updated Road",
+            "address_json": {
+              "line": "22 Updated Road"
+            },
+            "id": 1,
+            "name": "Ada Q7"
+          },
+          "table": "public.customers"
+        }
+      ],
+      "finding": {
+        "actual": "11 Setup Street",
+        "class": "BEHAVIORAL_DIVERGENCE",
+        "downstream": false,
+        "expected": "22 Updated Road",
+        "identity": {
+          "kind": "value",
+          "op": "read-address",
+          "origin": "create-customer",
+          "path": "$.address",
+          "pattern": "refs_agree",
+          "version": "v2"
+        },
+        "note": null
+      },
+      "first_schedule": "!expand !start_v2 !backfill update-address@v1 !stop_v1 read-address@v2",
+      "outcome": "complete",
+      "reruns": {
+        "of": 3,
+        "same": 3
+      },
+      "schedules": 3
+    },
+    {
+      "attribution": {
+        "labels": [
+          "migration_or_backfill"
+        ],
+        "necessary_in_this_context": [
+          "In this scenario and schedule, changing the version of 'update-address' to v2 removed the divergence in 3 of 3 runs.",
+          "In this scenario and schedule, changing the position of 'backfill' removed the divergence in 3 of 3 runs."
+        ],
+        "not_necessary": [
+          "the position of 'stop_v1'"
+        ],
+        "not_tested": [
+          {
+            "change": "the version of 'read-address' to v1",
+            "why": "v1 isn't running at this point"
+          },
+          {
+            "change": "the position of 'expand'",
+            "why": "the rollout allows no other position"
+          },
+          {
+            "change": "the position of 'start_v2'",
+            "why": "the rollout allows no other position"
+          }
+        ],
+        "schedules_without_it": [
+          "!expand !start_v2 !backfill update-address@v2 !stop_v1 read-address@v2",
+          "!expand !start_v2 update-address@v1 !backfill !stop_v1 read-address@v2"
+        ]
+      },
+      "database": [
+        {
+          "in_failing_run": true,
+          "row": {
+            "address": "22 Updated Road",
+            "address_json": {
+              "line": "11 Setup Street"
+            },
+            "id": 1,
+            "name": "Ada Q7"
+          },
+          "table": "public.customers"
+        },
+        {
+          "in_failing_run": false,
+          "row": {
+            "address": "22 Updated Road",
+            "address_json": {
+              "line": "22 Updated Road"
+            },
+            "id": 1,
+            "name": "Ada Q7"
+          },
+          "table": "public.customers"
+        }
+      ],
+      "finding": {
+        "actual": "11 Setup Street",
+        "class": "BEHAVIORAL_DIVERGENCE",
+        "downstream": true,
+        "expected": "22 Updated Road",
+        "identity": {
+          "kind": "value",
+          "op": "final-read",
+          "origin": "create-customer",
+          "path": "$.address",
+          "pattern": "refs_agree",
+          "version": "v2"
+        },
+        "note": null
+      },
+      "first_schedule": "!expand !start_v2 !backfill update-address@v1 !stop_v1 read-address@v2",
+      "outcome": "complete",
+      "reruns": {
+        "of": 3,
+        "same": 3
+      },
+      "schedules": 3
+    }
+  ],
+  "exit_code": 1,
+  "format": 1,
+  "invalid_runs": [],
+  "not_judged": [],
+  "other": [],
+  "probes_that_change_data": [],
+  "result": null,
+  "rules": [],
+  "scenario": "address-faulty",
+  "schedules": {
+    "complete": true,
+    "coverage": 1.0,
+    "executed": 60,
+    "inconclusive": 0,
+    "legal": 60,
+    "seed": null,
+    "stopped": null,
+    "valid": 60
+  },
+  "seconds": {
+    "first_finding": 211.03366429,
+    "setup": 40.532943607,
+    "total": 1593.411080129
+  },
+  "tool": "0.1.0",
+  "without_rollout": []
+}

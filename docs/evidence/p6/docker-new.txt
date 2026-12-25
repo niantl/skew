@@ -1,0 +1,21 @@
+commit f24b8a6, 2026-12-25T15:37:56+00:00
+   Compiling skew v0.1.0 (/home/user/skew)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 13.37s
+     Running tests/docker_execute.rs (target/debug/build/skew/4ffaa82ec58a9191/out/docker_execute-4ffaa82ec58a9191)
+
+running 4 tests
+test a_probe_that_changes_data_must_be_declared ... ok
+test app_that_migrates_on_startup_is_rejected ... ok
+test invariants_never_pass_by_accident ... ok
+test plans_are_repeatable_and_leave_nothing_running ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 448.90s
+
+     Running tests/docker_slice.rs (target/debug/build/skew/b28bf9ea12408a23/out/docker_slice-b28bf9ea12408a23)
+
+running 1 test
+test the_address_defect_is_found_and_reproduced ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 431.78s
+
+exit code 0

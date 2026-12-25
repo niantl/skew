@@ -1,0 +1,52 @@
+commit f24b8a6, 2026-12-25T15:53:32+00:00
+time clone: 80 times, median 175 ms, total 16326 ms
+time drop: 80 times, median 131 ms, total 10996 ms
+time finish: 1 times, median 9698 ms, total 9698 ms
+time migrate: 146 times, median 3729 ms, total 572088 ms
+time ready: 150 times, median 159 ms, total 38193 ms
+time remove: 80 times, median 2435 ms, total 203443 ms
+time request: 320 times, median 15 ms, total 6684 ms
+time session: 1 times, median 40232 ms, total 40232 ms
+time start: 150 times, median 2963 ms, total 459957 ms
+time stop: 70 times, median 1866 ms, total 136652 ms
+time template: 2 times, median 11882 ms, total 16085 ms
+BEHAVIORAL_DIVERGENCE
+  read-address@v2 $.address value refs_agree
+  expected: "22 Updated Road"
+  actual:   "11 Setup Street"
+  this value was sent by: create-customer
+  schedule: Schedule(Complete): !expand !start_v2 !backfill update-address@v1 !stop_v1 read-address@v2
+  evidence: the same failure in 3 of 3 reruns, and in 3 of 60 schedules
+  In this scenario and schedule, changing the version of 'update-address' to v2 removed the divergence in 3 of 3 runs.
+  In this scenario and schedule, changing the position of 'backfill' removed the divergence in 3 of 3 runs.
+  still there after changing: the position of 'stop_v1'
+  not tested: the version of 'read-address' to v1, because v1 isn't running at this point
+  not tested: the position of 'expand', because the rollout allows no other position
+  not tested: the position of 'start_v2', because the rollout allows no other position
+  kind: migration or backfill
+  database: 2 rows differ from a rollout before any traffic (shown, not judged)
+    here only  public.customers: {"address":"22 Updated Road","address_json":{"line":"11 Setup Street"},"id":1,"name":"Ada Q7"}
+    there only public.customers: {"address":"22 Updated Road","address_json":{"line":"22 Updated Road"},"id":1,"name":"Ada Q7"}
+BEHAVIORAL_DIVERGENCE (downstream of an earlier divergence)
+  final-read@v2 $.address value refs_agree
+  expected: "22 Updated Road"
+  actual:   "11 Setup Street"
+  this value was sent by: create-customer
+  schedule: Schedule(Complete): !expand !start_v2 !backfill update-address@v1 !stop_v1 read-address@v2
+  evidence: the same failure in 3 of 3 reruns, and in 3 of 60 schedules
+  In this scenario and schedule, changing the version of 'update-address' to v2 removed the divergence in 3 of 3 runs.
+  In this scenario and schedule, changing the position of 'backfill' removed the divergence in 3 of 3 runs.
+  still there after changing: the position of 'stop_v1'
+  not tested: the version of 'read-address' to v1, because v1 isn't running at this point
+  not tested: the position of 'expand', because the rollout allows no other position
+  not tested: the position of 'start_v2', because the rollout allows no other position
+  kind: migration or backfill
+  database: 2 rows differ from a rollout before any traffic (shown, not judged)
+    here only  public.customers: {"address":"22 Updated Road","address_json":{"line":"11 Setup Street"},"id":1,"name":"Ada Q7"}
+    there only public.customers: {"address":"22 Updated Road","address_json":{"line":"22 Updated Road"},"id":1,"name":"Ada Q7"}
+schedules: 60 of 60 legal ones run (100%), 60 valid, 0 inconclusive; 9 extra runs to confirm and explain
+time: 1593 s in total, 41 s of it setup, first finding after 211 s
+full report: .skew/runs/67669113/report.json
+run it again with: skew replay .skew/runs/67669113/finding-1.json
+run it again with: skew replay .skew/runs/67669113/finding-2.json
+exit code 1

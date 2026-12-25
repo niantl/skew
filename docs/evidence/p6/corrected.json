@@ -1,0 +1,30 @@
+{
+  "blocked": null,
+  "confirmed": [],
+  "exit_code": 0,
+  "format": 1,
+  "invalid_runs": [],
+  "not_judged": [],
+  "other": [],
+  "probes_that_change_data": [],
+  "result": "NO_VIOLATION_FOUND",
+  "rules": [],
+  "scenario": "address-corrected",
+  "schedules": {
+    "complete": true,
+    "coverage": 1.0,
+    "executed": 60,
+    "inconclusive": 0,
+    "legal": 60,
+    "seed": null,
+    "stopped": null,
+    "valid": 60
+  },
+  "seconds": {
+    "first_finding": null,
+    "setup": 29.697387775,
+    "total": 1266.386391396
+  },
+  "tool": "0.1.0",
+  "without_rollout": []
+}

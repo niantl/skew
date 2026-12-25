@@ -191,7 +191,7 @@ fn group(out: &mut String, g: &Group, e: &Experiment, s: &Scenario, secrets: &[S
         Some(Ok(rows)) => {
             let _ = writeln!(
                 out,
-                "  database: {} rows differ from a rollout before any traffic (shown, not judged)",
+                "  database: {} rows differ from a run whose rollout ended before the first explored request (shown, not judged)",
                 rows.len()
             );
             for r in rows.iter().take(MOST_SHOWN) {

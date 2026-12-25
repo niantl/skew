@@ -268,8 +268,8 @@ fn check(args: &CheckArgs) -> anyhow::Result<i32> {
 }
 
 fn show_plan(path: &Path, all: bool) -> anyhow::Result<i32> {
-    /// The median of one schedule on the owner's laptop, see docs/evidence/checkpoint-a/report.md.
-    const SECONDS_EACH: usize = 15;
+    /// Measured on the owner's laptop: 60 schedules in 1,266 s, see docs/evidence/p6/corrected.txt.
+    const SECONDS_EACH: usize = 21;
     const FIRST: usize = 5;
     let s = scenario::load(path)?;
     let mut total = 0;

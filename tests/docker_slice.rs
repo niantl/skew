@@ -38,6 +38,13 @@ fn the_address_defect_is_found_and_reproduced() {
     let first = "BEHAVIORAL_DIVERGENCE\n  read-address@v2 $.address value refs_agree\n";
     assert_eq!(text.matches("BEHAVIORAL_DIVERGENCE\n").count(), 1);
     assert!(text.contains(first));
+    for change in [
+        "the version of 'update-address' to v2",
+        "the position of 'backfill'",
+    ] {
+        let sentence = format!("changing {change} removed the divergence in 3 of 3 runs.");
+        assert!(text.contains(&sentence), "{sentence}");
+    }
 
     let file = text
         .split("skew replay ")

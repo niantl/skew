@@ -12,7 +12,7 @@ Abort: 30 schedules
   !expand !start_v2 !backfill update-address@v1 read-address@v2 !stop_v1
   !expand !start_v2 !backfill update-address@v2 !stop_v1 read-address@v1
   ... --all shows the other 25
-60 schedules in total, roughly 15 minutes at 15 s each
+60 schedules in total, roughly 21 minutes at 21 s each
 by hand one might test:
   FS1 Complete: update-address@v1 read-address@v1 !expand !start_v2 !backfill !stop_v1
   FS2 Complete: !expand !start_v2 !backfill !stop_v1 update-address@v2 read-address@v2

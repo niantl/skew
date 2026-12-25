@@ -1,0 +1,44 @@
+skew: 1
+name: pilot-ackify
+compose: compose.yaml
+
+versions:
+  v1: { service: app_v1, port: 8080, ready: { path: /api/v1/health, status: 200 } }
+  v2: { service: app_v2, port: 8080, ready: { path: /api/v1/health, status: 200 } }
+
+schema:
+  v1: { service: app_v1, command: ["python", "/wrapper.py", "migrate"] }
+  v2: { service: app_v2, command: ["python", "/wrapper.py", "migrate"] }
+
+rollout:
+  outcomes: [complete]
+  transitions:
+    - { id: migrate, kind: migrate, service: app_v2, command: ["python", "/wrapper.py", "migrate"] }
+    - { id: start_v2, kind: start, version: v2 }
+    - { id: stop_v1, kind: stop, version: v1 }
+
+setup:
+  - id: create-document
+    request: { method: GET, path: "/api/v1/documents/find-or-create?doc=policy-2026", headers: { X-Test-User: owner@example.test } }
+    capture: { doc: { path: $.data.docId, identity: document } }
+  - id: expect-dana
+    request:
+      { method: POST, path: "/api/v1/users/me/documents/{doc}/signers", headers: { X-Test-User: owner@example.test }, json: { email: Dana.Reed@example.test, name: Dana Reed } }
+
+operations:
+  - id: expect-sam
+    request:
+      { method: POST, path: "/api/v1/users/me/documents/{doc}/signers", headers: { X-Test-User: owner@example.test }, json: { email: Sam.Hill@example.test, name: Sam Hill } }
+  - id: expect-dana-again
+    request:
+      { method: POST, path: "/api/v1/users/me/documents/{doc}/signers", headers: { X-Test-User: owner@example.test }, json: { email: dana.reed@example.test, name: Dana Reed } }
+  - id: sam-signs
+    request: { method: POST, path: /api/v1/signatures, headers: { X-Test-User: sam.hill@example.test }, json: { docId: "{doc}" } }
+  - id: read-status
+    request: { method: GET, path: "/api/v1/users/me/documents/{doc}/status", headers: { X-Test-User: owner@example.test } }
+
+probes:
+  - id: final-status
+    request: { method: GET, path: "/api/v1/users/me/documents/{doc}/status", headers: { X-Test-User: owner@example.test } }
+
+limits: { request_ms: 10000, ready_ms: 60000, migrate_ms: 60000, memory_mb: 192, cpus: 1 }

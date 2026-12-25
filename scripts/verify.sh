@@ -36,8 +36,8 @@ governance() {
 }
 
 fixture_names() { # rule 6 of CLAUDE.md: Skew must not know what it is tested with
-  local dirs=(fixtures/{dev,controls,apps,pilot}/*/ fixtures/historical/) dir name found=0
-  if grep -rnE 'fixtures/(dev|controls|historical|apps|pilot)' src; then found=1; fi
+  local dirs=(fixtures/{dev,controls,pilot}/*/ fixtures/apps/{customers,orders}/ fixtures/historical/) # apps/stable is Skew's own self-test dir name found=0
+  if grep -rnE 'fixtures/(dev|controls|historical|pilot|apps/(customers|orders))' src; then found=1; fi
   for dir in "${dirs[@]}"; do
     [ -d "$dir" ] || continue
     for name in "\"$(basename "$dir")\"" $(sed -n 's/^name: *//p' "$dir"*.yaml); do

@@ -26,6 +26,16 @@ end of P10 is a technical gate, and its decision is signed by the owner. **P11 i
 | P4-T1 to T4 Schedules, orders, `skew plan` | verified | f24b8a6 | `evidence/p4/`, `evidence/p6/docker-rerun.txt` | not measured | not measured |
 | P5-T1 to T6 Rules, identities, judgement | verified | f24b8a6 | `evidence/p5/mutations.txt` (12 of 12 caught; first run 11) | not measured | not measured |
 | P6-T1 to T6 Explore, attribute, invariants, reports | verified | f24b8a6 to 258f77e | `evidence/p6/` | not measured | 48 min for both exhaustive checks |
+| P7-T1 Reference workload | partially verified: `customers` ran once in full, `orders` for 3 schedules | - | `evidence/p7/reference/` | not measured | 11 min |
+| P7-T2, T4 Workers, reuse, support services, login | implemented; the complete suite is being run | be57c62, 1cd3fc6 | `evidence/p7/tests/`, `suite-c260e60-2-failed/` | not measured | not measured |
+| P7-T3 Measure and freeze | partially verified: 30 schedules before and after; five full runs not executed yet | - | `evidence/p7/scaling-30/` | not measured | not measured |
+| P8-T1 to T3 Runner, planted defects, controls | implemented, exhaustive runs not executed yet | - | - | not measured | - |
+| P8-T4 Sealed defects | not done, needs `skew-sealed` from the owner | - | - | - | - |
+| P9-T1, T2 Historical cases | reproduced by hand, first Skew run not executed yet | - | `evidence/p9/historical-by-hand.txt` | not measured | - |
+| P9-T3 Sample of real migrations | executed: 5 of 30 relevant | - | `../bench/protocol/sample.md` | not measured | - |
+| P9-T4 Baselines | implemented, not executed yet | - | - | not measured | - |
+| P9-T5 Pilot apps | ackify executed in full, keeper.sh for 2 schedules, giga_agent blocked by memory | - | `evidence/p9/`, `../bench/protocol/pilot-log.md` | see pilot log | - |
+| P10 Checkpoint B | not done | - | - | - | - |
 
 P1 acceptance: 20 sessions in a row left the computer's Docker resources unchanged (`evidence/p1/sessions-in-a-row.txt`).
 An earlier attempt stopped after 19, when WSL restarted (`sessions-in-a-row-interrupted.txt`).

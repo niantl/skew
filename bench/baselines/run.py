@@ -63,15 +63,21 @@ def docker(*args, **options):
     return subprocess.run(["docker", *args], capture_output=True, text=True, **options)
 
 
-def outcome(code):
-    return {0: "not_detected", 1: "detected"}.get(code, "tool_error")
+def outcome(folder, code):
+    """A crash of the tool also exits with 1, so the verdict in its report must agree with the code."""
+    try:
+        verdict = json.loads((folder / "report/report.json").read_text())["verdict"]
+    except (OSError, ValueError, KeyError):
+        return "tool_error"
+    return {(0, "SAFE"): "not_detected", (1, "UNSAFE"): "detected"}.get((code, verdict), "tool_error")
 
 
 def check(fixture, fixed, out):
     name = f"skew-baseline-{secrets.token_hex(4)}"
     kind = "corrected" if fixed else "faulty"
     folder = out / f"{fixture}.{kind}"
-    folder.mkdir(parents=True)
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / "report/report.json").unlink(missing_ok=True)  # of an interrupted attempt; there is no result.json yet
     (folder / "config.yml").write_text(json.dumps(config(fixture, fixed), indent=1))
     start = time.monotonic()
     try:
@@ -96,7 +102,7 @@ def check(fixture, fixed, out):
         docker("container", "rm", "--force", "--volumes", f"{name}-tool", f"{name}-db")
         docker("network", "rm", name)
     (folder / "output.txt").write_text(text)
-    result = {"fixture": fixture, "twin": kind, "outcome": outcome(code), "exit_code": code, "seconds": round(time.monotonic() - start)}
+    result = {"fixture": fixture, "twin": kind, "outcome": outcome(folder, code), "exit_code": code, "seconds": round(time.monotonic() - start)}
     (folder / "result.json").write_text(json.dumps(result, indent=1))
     print(json.dumps(result), flush=True)
 

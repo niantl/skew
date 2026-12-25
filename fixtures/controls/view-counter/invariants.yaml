@@ -1,0 +1,45 @@
+skew: 1
+name: view-counter
+compose: compose.yaml
+
+versions:
+  v1: { service: app, port: 8080, ready: { path: /health, status: 200 } }
+  v2: { service: app, port: 8080, ready: { path: /health, status: 200 } }
+
+schema:
+  v1: { service: app, command: ["python", "migrate.py", "fresh"] }
+  v2: { service: app, command: ["python", "migrate.py", "fresh"] }
+
+rollout:
+  outcomes: [complete, abort]
+  transitions:
+    - { id: add-index, kind: migrate, service: app, command: ["python", "migrate.py", "add-index"] }
+    - { id: start_v2, kind: start, version: v2 }
+    - { id: stop_v1, kind: stop, version: v1 }
+
+setup:
+  - id: create-note
+    request: { method: POST, path: /notes, json: { text: "first" } }
+    capture: { note: { path: $.id, identity: note } }
+
+operations:
+  - id: update-note
+    request: { method: PUT, path: "/notes/{note}", json: { text: "second" } }
+  - id: read-note
+    request: { method: GET, path: "/notes/{note}" }
+
+probes:
+  - id: final-read
+    mutates: acknowledged
+    reason: reading a note counts the view
+    request: { method: GET, path: "/notes/{note}" }
+
+invariants:
+  - { id: never-viewed, sql: "SELECT id, views FROM notes WHERE views > 0", valid_from: start }
+  - { id: text-present, sql: "SELECT id FROM notes WHERE text = ''", valid_from: start, every_step: true }
+  - { id: writes, sql: "SELECT nextval('notes_id_seq')", valid_from: start }
+  - { id: slow, sql: "SELECT 1 FROM pg_sleep(60)", valid_from: start }
+  - { id: broken, sql: "SELECT nothing FROM nowhere", valid_from: start }
+  - { id: after-index, sql: "SELECT id FROM notes WHERE id < 0", valid_from: add-index }
+
+limits: { request_ms: 5000, ready_ms: 60000, migrate_ms: 60000, memory_mb: 128, cpus: 1 }

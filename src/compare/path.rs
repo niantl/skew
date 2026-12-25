@@ -39,29 +39,48 @@ impl JsonPath {
         JsonPath::Body(segments)
     }
 
-    /// Loading a scenario has already checked the syntax of the paths in it.
-    pub fn parse(text: &str) -> Option<JsonPath> {
-        let mut rest = text.strip_prefix('$')?;
+    /// An error is the position, counted from 1, where the path stops making sense.
+    pub fn parse(text: &str) -> Result<JsonPath, usize> {
+        let mut rest = text.strip_prefix('$').ok_or(1usize)?;
         let mut segments = Vec::new();
         while !rest.is_empty() {
+            let here = text.len() - rest.len() + 1;
             if let Some(after) = rest.strip_prefix('[') {
-                let (index, after) = after.split_once(']')?;
+                let (index, after) = after.split_once(']').ok_or(here)?;
+                let digits = !index.is_empty() && index.bytes().all(|b| b.is_ascii_digit());
                 segments.push(match index {
                     "*" => Segment::Any,
-                    number => Segment::Index(number.parse().ok()?),
+                    number if digits => Segment::Index(number.parse().map_err(|_| here + 1)?),
+                    _ => return Err(here + 1),
                 });
                 rest = after;
             } else {
-                let after = rest.strip_prefix('.')?;
+                let after = rest.strip_prefix('.').ok_or(here)?;
                 let end = after.find(['.', '[']).unwrap_or(after.len());
                 if end == 0 {
-                    return None;
+                    return Err(here + 1);
                 }
                 segments.push(Segment::Field(after[..end].into()));
                 rest = &after[end..];
             }
         }
-        Some(JsonPath::Body(segments))
+        Ok(JsonPath::Body(segments))
+    }
+
+    /// Whether this path of a rule means that place. `[*]` stands for any position.
+    pub fn matches(&self, place: &JsonPath) -> bool {
+        self.segments().len() == place.segments().len() && self.contains(place)
+    }
+
+    /// Whether the place is at or below this path of a rule.
+    pub fn contains(&self, place: &JsonPath) -> bool {
+        let (JsonPath::Body(rule), JsonPath::Body(place)) = (self, place) else {
+            return self == place;
+        };
+        let same = |(r, p): (&Segment, &Segment)| {
+            r == p || (*r == Segment::Any && matches!(p, Segment::Index(_)))
+        };
+        rule.len() <= place.len() && rule.iter().zip(place).all(same)
     }
 
     /// The value at this path, if it has no `[*]`.
@@ -133,8 +152,15 @@ mod tests {
             assert_eq!(JsonPath::parse(text).unwrap().to_string(), text);
         }
         for text in ["", "a", "$a", "$.", "$..a", "$[x]", "$[0"] {
-            assert!(JsonPath::parse(text).is_none(), "{text}");
+            assert!(JsonPath::parse(text).is_err(), "{text}");
         }
+        assert_eq!(JsonPath::parse("$.a[x]"), Err(5));
+        assert_eq!(JsonPath::parse("$.a..b"), Err(5));
+        let rule = JsonPath::parse("$.a[*]").unwrap();
+        assert!(rule.matches(&JsonPath::parse("$.a[3]").unwrap()));
+        assert!(!rule.matches(&JsonPath::parse("$.a[3].b").unwrap()));
+        assert!(rule.contains(&JsonPath::parse("$.a[3].b").unwrap()));
+        assert!(!rule.contains(&JsonPath::parse("$.a").unwrap()));
         let body = json!({"a": [{"b": 7}]});
         assert_eq!(
             JsonPath::parse("$.a[0].b").unwrap().get(&body),

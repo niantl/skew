@@ -12,7 +12,8 @@ use crate::plan::RunPlan;
 use crate::signature::Signature;
 use crate::trace::{RunStatus, Trace, redact, store};
 
-const FORMAT: u32 = 1;
+/// 2: a finding also holds its value's origin. 3: the seed of the order it was found in.
+const FORMAT: u32 = 3;
 
 #[derive(Debug, Serialize, Deserialize)]
 pub struct ReplayFile {
@@ -23,6 +24,8 @@ pub struct ReplayFile {
     /// The layers of each service's image.
     pub images: BTreeMap<String, String>,
     pub plan: RunPlan,
+    /// The seed, if schedules ran in a random order.
+    pub seed: Option<u64>,
     pub finding: Signature,
     /// What was seen, with secrets removed.
     pub observations: Value,
@@ -55,6 +58,7 @@ pub fn save(
     images: BTreeMap<String, String>,
     trace: &Trace,
     finding: &Signature,
+    seed: Option<u64>,
 ) -> std::io::Result<()> {
     let mut observations = serde_json::to_value(&trace.observations)?;
     redact::redact(&mut observations, &trace.secrets);
@@ -65,6 +69,7 @@ pub fn save(
         scenario_sha256: sha256_of(scenario)?,
         images,
         plan: trace.plan.clone(),
+        seed,
         finding: finding.clone(),
         observations,
     };
@@ -125,15 +130,15 @@ pub fn verdict(e: &Experiment, finding: &Signature, same_images: bool) -> Verdic
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::explore::testing::{Fake, is_schedule, ok};
+    use crate::explore::testing::{Fake, is_schedule, ok, options};
     use crate::plan::schedule;
     use crate::scenario::Outcome;
-    use crate::scenario::testing::address;
+    use crate::scenario::testing::example;
     use crate::schedule::text;
     use serde_json::json;
 
     fn experiment(faulty: bool) -> Experiment {
-        let s = address();
+        let s = example();
         let steps = "!expand !start_v2 !backfill update-address@v1 read-address@v2 !stop_v1";
         let plan = schedule(
             &s,
@@ -147,7 +152,7 @@ mod tests {
                     false => Ok(ok()),
                 },
             );
-        Experiment::run(&mut fake, &s, [plan])
+        Experiment::run(&mut fake, &s, [plan], &options(false))
     }
 
     #[test]
@@ -158,7 +163,15 @@ mod tests {
         let e = experiment(true);
         let (trace, finding) = e.findings().next().unwrap();
         let path = dir.path().join("finding.json");
-        save(&path, &scenario, BTreeMap::new(), trace, &finding.signature).unwrap();
+        save(
+            &path,
+            &scenario,
+            BTreeMap::new(),
+            trace,
+            &finding.signature,
+            None,
+        )
+        .unwrap();
         assert!(!std::fs::read_to_string(&path).unwrap().contains("hide-me"));
         let file = load(&path).unwrap();
         assert_eq!(

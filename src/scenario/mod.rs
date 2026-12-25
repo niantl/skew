@@ -27,6 +27,15 @@ pub enum Version {
     V2,
 }
 
+impl Version {
+    pub fn other(self) -> Version {
+        match self {
+            Version::V1 => Version::V2,
+            Version::V2 => Version::V1,
+        }
+    }
+}
+
 impl fmt::Display for Version {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         f.write_str(match self {
@@ -145,7 +154,15 @@ pub struct Operation {
     pub only: Option<Vec<Version>>,
     #[serde(default)]
     pub observational: bool,
+    /// For a probe that is known to change data. It needs a reason.
+    pub mutates: Option<Mutates>,
     pub reason: Option<String>,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Mutates {
+    Acknowledged,
 }
 
 #[derive(Debug, Clone, Default, Deserialize)]
@@ -155,7 +172,7 @@ pub struct Compare {
     pub rules: Vec<Rule>,
 }
 
-/// Only the rule's name is checked here. P5-T3 gives each kind its own type.
+/// A rule as written in the file. `compare::rules::parse` checks it.
 #[derive(Debug, Clone, Deserialize)]
 pub struct Rule {
     pub op: String,
@@ -171,6 +188,9 @@ pub struct Invariant {
     pub sql: String,
     /// A transition ID, or `start`.
     pub valid_from: String,
+    /// Checks it after every step, not only at the end.
+    #[serde(default)]
+    pub every_step: bool,
 }
 
 #[derive(Debug, Clone, Deserialize)]
@@ -207,7 +227,8 @@ pub struct Scenario {
     pub setup: Vec<Operation>,
     pub operations: Vec<Operation>,
     pub probes: Vec<Operation>,
-    pub compare: Compare,
+    /// What `compare` declares, in the order of the file.
+    pub rules: Vec<crate::compare::rules::Rule>,
     pub invariants: Vec<Invariant>,
     pub limits: Limits,
 }
@@ -246,11 +267,24 @@ impl Scenario {
 pub mod testing {
     use super::*;
 
-    pub fn address() -> Scenario {
+    pub fn example() -> Scenario {
         let file = concat!(
             env!("CARGO_MANIFEST_DIR"),
-            "/fixtures/dev/address/faulty.yaml"
+            "/tests/data/example/scenario.yaml"
         );
         load(std::path::Path::new(file)).unwrap()
+    }
+
+    /// The example with this many explored operations, `o1`, `o2` and so on.
+    pub fn with_operations(count: usize) -> Scenario {
+        let mut s = example();
+        let read = s.operations.remove(1);
+        s.operations = (1..=count)
+            .map(|n| Operation {
+                id: OpId(format!("o{n}")),
+                ..read.clone()
+            })
+            .collect();
+        s
     }
 }

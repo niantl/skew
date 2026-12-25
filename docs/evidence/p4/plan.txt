@@ -1,0 +1,23 @@
+Complete: 30 schedules
+  !expand !start_v2 !backfill !stop_v1 update-address@v2 read-address@v2
+  !expand !start_v2 !backfill update-address@v1 !stop_v1 read-address@v2
+  !expand !start_v2 !backfill update-address@v1 read-address@v1 !stop_v1
+  !expand !start_v2 !backfill update-address@v1 read-address@v2 !stop_v1
+  !expand !start_v2 !backfill update-address@v2 !stop_v1 read-address@v2
+  ... --all shows the other 25
+Abort: 30 schedules
+  !expand !start_v2 !backfill !stop_v1 update-address@v1 read-address@v1
+  !expand !start_v2 !backfill update-address@v1 !stop_v1 read-address@v1
+  !expand !start_v2 !backfill update-address@v1 read-address@v1 !stop_v1
+  !expand !start_v2 !backfill update-address@v1 read-address@v2 !stop_v1
+  !expand !start_v2 !backfill update-address@v2 !stop_v1 read-address@v1
+  ... --all shows the other 25
+60 schedules in total, roughly 15 minutes at 15 s each
+by hand one might test:
+  FS1 Complete: update-address@v1 read-address@v1 !expand !start_v2 !backfill !stop_v1
+  FS2 Complete: !expand !start_v2 !backfill !stop_v1 update-address@v2 read-address@v2
+  FS3 Complete: update-address@v1 !expand !start_v2 !backfill !stop_v1 read-address@v2
+  FS4 Complete: !expand !start_v2 !backfill update-address@v1 read-address@v2 !stop_v1
+  FS5 Complete: !expand !start_v2 !backfill update-address@v2 read-address@v1 !stop_v1
+  FS6 Complete: !expand !start_v2 update-address@v2 !backfill read-address@v1 !stop_v1
+  FS7 Abort: !expand !start_v2 !backfill update-address@v2 !stop_v1 read-address@v1

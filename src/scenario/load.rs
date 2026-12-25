@@ -4,6 +4,8 @@ use std::path::{Path, PathBuf};
 use serde::Deserialize;
 use serde_json::Value;
 
+use crate::compare::rules;
+
 use super::*;
 
 const MAX_FILE: u64 = 1 << 20;
@@ -110,6 +112,16 @@ pub fn load(path: &Path) -> Result<Scenario, ScenarioError> {
     }
     let services: Value = parse(&compose)?;
 
+    let operations = || {
+        file.setup
+            .iter()
+            .chain(&file.operations)
+            .chain(&file.probes)
+    };
+    let knows = |name: &str| operations().any(|o| o.id.0 == name);
+    let rules = rules::parse(&file.compare.rules, knows)
+        .map_err(|(n, problem)| invalid(format!("compare.rules[{n}]"), problem))?;
+
     let scenario = Scenario {
         name: file.name,
         folder,
@@ -120,7 +132,7 @@ pub fn load(path: &Path) -> Result<Scenario, ScenarioError> {
         setup: file.setup,
         operations: file.operations,
         probes: file.probes,
-        compare: file.compare,
+        rules,
         invariants: file.invariants,
         limits: file.limits,
     };

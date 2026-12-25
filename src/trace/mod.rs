@@ -64,6 +64,8 @@ pub enum InvalidReason {
     MigratesOnStartup { version: Version },
     #[error("probe '{}' changed the database; declare 'mutates: acknowledged' with a reason", op.0)]
     ProbeMutates { op: OpId },
+    #[error("interrupted by the user")]
+    Interrupted,
     /// Skew, Docker or the database failed.
     #[error("{0}")]
     Harness(String),
@@ -89,6 +91,8 @@ pub struct Trace {
     pub status: RunStatus,
     pub observations: Vec<Observation>,
     pub timings: Vec<Timing>,
+    #[serde(default)]
+    pub invariants: Vec<crate::invariant::Checked>,
     /// Captured values marked `secret`. They exist only in memory.
     #[serde(skip)]
     pub secrets: Vec<String>,
@@ -101,6 +105,7 @@ impl Trace {
             status: RunStatus::Valid,
             observations: Vec::new(),
             timings: Vec::new(),
+            invariants: Vec::new(),
             secrets: Vec::new(),
         }
     }

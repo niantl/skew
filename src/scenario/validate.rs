@@ -4,23 +4,14 @@ use std::collections::{BTreeMap, BTreeSet};
 
 use serde_json::Value;
 
+use crate::compare::path::JsonPath;
+
 use super::load::invalid;
 use super::*;
 
 type Checked = Result<(), ScenarioError>;
 
 const METHODS: [&str; 7] = ["GET", "HEAD", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"];
-/// Section 13.4 of the plan.
-const RULES: [&str; 8] = [
-    "identity",
-    "timestamp",
-    "format",
-    "unordered",
-    "same_number",
-    "ignore",
-    "view",
-    "expected",
-];
 /// Keeps the search in `running_versions` small.
 const MAX_TRANSITIONS: usize = 16;
 
@@ -40,17 +31,6 @@ pub(super) fn validate(s: &Scenario, compose: &Value) -> Checked {
     services(s, compose)?;
     transitions(&s.rollout)?;
     operations(s)?;
-    for (n, rule) in s.compare.rules.iter().enumerate() {
-        let field = format!("compare.rules[{n}]");
-        path_syntax(&format!("{field}.path"), &rule.path)?;
-        if let Some(name) = rule
-            .settings
-            .keys()
-            .find(|k| *k != "reason" && !RULES.contains(&k.as_str()))
-        {
-            return Err(invalid(field, format!("unknown rule '{name}'")));
-        }
-    }
     unique("invariants", s.invariants.iter().map(|i| &i.id))?;
     for i in &s.invariants {
         let known = |t: &Transition| t.id.0 == i.valid_from;
@@ -279,21 +259,35 @@ fn operations(s: &Scenario) -> Checked {
         }
         made.extend(op.capture.keys().cloned());
     }
+    if let Some(op) = s
+        .setup
+        .iter()
+        .chain(&s.operations)
+        .find(|o| o.mutates.is_some())
+    {
+        let field = format!("operations.{}.mutates", op.id.0);
+        return Err(invalid(
+            field,
+            "is only for probes; other operations may always change data",
+        ));
+    }
     for probe in &s.probes {
         let field = format!("probes.{}", probe.id.0);
         let reads_only = std::iter::once(&probe.request)
             .chain(probe.variants.values())
             .all(|r| r.method == "GET" || r.method == "HEAD");
-        if !reads_only && !probe.observational {
+        if !reads_only && !probe.observational && probe.mutates.is_none() {
             return Err(invalid(
                 field,
                 "a probe must not change data; use GET or HEAD, or set 'observational: true' with a reason",
             ));
         }
-        if !reads_only && probe.reason.as_deref().unwrap_or("").trim().is_empty() {
+        if (!reads_only || probe.mutates.is_some())
+            && probe.reason.as_deref().unwrap_or("").trim().is_empty()
+        {
             return Err(invalid(
                 format!("{field}.reason"),
-                "is required with 'observational: true'",
+                "is required with 'observational: true' or 'mutates: acknowledged'",
             ));
         }
     }
@@ -329,27 +323,11 @@ fn placeholders(path: &str) -> Option<Vec<String>> {
 
 /// Paths into a response support `$`, `.name`, `[0]` and `[*]` only.
 fn path_syntax(field: &str, path: &str) -> Checked {
-    let valid = || {
-        let mut rest = path.strip_prefix('$')?;
-        while !rest.is_empty() {
-            if let Some(index) = rest.strip_prefix('[') {
-                let (index, after) = index.split_once(']')?;
-                let number = !index.is_empty() && index.bytes().all(|b| b.is_ascii_digit());
-                (index == "*" || number).then_some(())?;
-                rest = after;
-            } else {
-                let name = rest.strip_prefix('.')?;
-                let end = name.find(['.', '[']).unwrap_or(name.len());
-                (end > 0).then_some(())?;
-                rest = &name[end..];
-            }
-        }
-        Some(())
-    };
-    valid().ok_or_else(|| {
-        invalid(
+    match JsonPath::parse(path) {
+        Ok(_) => Ok(()),
+        Err(at) => Err(invalid(
             field,
-            format!("'{path}' is not a path; use $, .name, [0] and [*]"),
-        )
-    })
+            format!("'{path}' is not a path, see position {at}; use $, .name, [0] and [*]"),
+        )),
+    }
 }

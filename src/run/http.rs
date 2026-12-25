@@ -91,7 +91,9 @@ impl Bindings {
     fn capture(&mut self, op: &Operation, body: &Body) {
         let Body::Json(body) = body else { return };
         for (name, capture) in &op.capture {
-            let value = JsonPath::parse(&capture.path).and_then(|p| p.get(body).cloned());
+            let value = JsonPath::parse(&capture.path)
+                .ok()
+                .and_then(|p| p.get(body).cloned());
             if let Some(value) = value.filter(|v| !v.is_null()) {
                 if capture.secret {
                     self.secrets.push(plain(&value));
@@ -213,7 +215,7 @@ fn body(bytes: Vec<u8>, is_json: bool) -> Body {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::scenario::testing::address;
+    use crate::scenario::testing::example;
     use serde_json::json;
     use std::io::{Read, Write};
     use std::net::TcpListener;
@@ -254,7 +256,7 @@ mod tests {
         mpsc::Receiver<String>,
     ) {
         let (base, received) = server(answer);
-        let s = address();
+        let s = example();
         let mut bindings = Bindings::new(&s);
         let request = prepare(&s.setup[0], Version::V1, &bindings).unwrap();
         let result = perform(
@@ -332,7 +334,7 @@ mod tests {
         std::thread::sleep(Duration::from_millis(300));
         assert_eq!(received.try_iter().count(), 1);
 
-        let s = address();
+        let s = example();
         let mut bindings = Bindings::new(&s);
         let request = prepare(&s.setup[0], Version::V1, &bindings).unwrap();
         let closed = format!(
@@ -371,7 +373,7 @@ mod tests {
         let answer = "HTTP/1.1 201 OK\r\nContent-Type: application/json\r\nContent-Length: 12\r\n\r\n{\"id\":\"a/b\"}";
         let (_, bindings, received) = send(answer);
         assert!(received.recv().unwrap().contains("Ada Q7"));
-        let s = address();
+        let s = example();
         let mut read = s.operations[1].clone();
         assert_eq!(
             prepare(&read, Version::V1, &bindings).unwrap().path,
@@ -387,7 +389,7 @@ mod tests {
 
     #[test]
     fn a_missing_capture_is_named() {
-        let s = address();
+        let s = example();
         let missing = prepare(&s.operations[1], Version::V1, &Bindings::new(&s)).unwrap_err();
         assert_eq!(missing, "customer");
     }

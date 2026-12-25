@@ -15,6 +15,7 @@ mod testing;
 use std::io::Read;
 use std::time::Duration;
 
+use crate::explore::Tables;
 use crate::plan::RunPlan;
 use crate::scenario::Scenario;
 use crate::trace::Trace;
@@ -24,6 +25,12 @@ use journal::JournalError;
 pub trait Execute {
     /// Returns a trace even when something fails, so that a failure can't be lost.
     fn execute(&mut self, s: &Scenario, plan: &RunPlan) -> Trace;
+
+    /// Whether an app that can't diverge passes the no-transition check here.
+    fn self_test(&mut self) -> Result<bool, String>;
+
+    /// Runs a plan once more and returns what is in the database at its end.
+    fn tables(&mut self, s: &Scenario, plan: &RunPlan) -> Result<Tables, String>;
 }
 
 pub const OWNER_LABEL: &str = "dev.skew.owner";

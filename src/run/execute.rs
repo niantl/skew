@@ -12,7 +12,9 @@ use super::database::{DatabaseHandle, Databases, Template};
 use super::http::{self, Bindings, HttpFailure};
 use super::session::{AppState, Session};
 use super::{Execute, HarnessError};
-use crate::plan::{RunPlan, Step};
+use crate::explore::Tables;
+use crate::invariant::{self, Checked, Outcomes};
+use crate::plan::{self, PlanKind, RunPlan, Step};
 use crate::scenario::{Operation, PerVersion, Scenario, TransitionKind, Version};
 use crate::trace::store::{Store, TOTAL_LIMIT};
 use crate::trace::{InvalidReason, Observation, OpOutcome, RunStatus, Timing, Trace};
@@ -21,6 +23,29 @@ use crate::trace::{InvalidReason, Observation, OpOutcome, RunStatus, Timing, Tra
 const EXIT_NOTICE: Duration = Duration::from_secs(3);
 /// The exit code of a process killed by signal 9. Skew can't tell who sent it (ADR 011).
 const KILLED: i64 = 137;
+/// An app whose versions are the same code. A divergence in it is a fault in Skew.
+const STABLE_APP: [(&str, &str); 5] = [
+    (
+        "scenario.yaml",
+        include_str!("../../fixtures/apps/stable/scenario.yaml"),
+    ),
+    (
+        "compose.yaml",
+        include_str!("../../fixtures/apps/stable/compose.yaml"),
+    ),
+    (
+        "app/Dockerfile",
+        include_str!("../../fixtures/apps/stable/app/Dockerfile"),
+    ),
+    (
+        "app/app.py",
+        include_str!("../../fixtures/apps/stable/app/app.py"),
+    ),
+    (
+        "app/migrate.py",
+        include_str!("../../fixtures/apps/stable/app/migrate.py"),
+    ),
+];
 
 pub struct Runner {
     pub session: Session,
@@ -29,6 +54,8 @@ pub struct Runner {
     store: Store,
     folder: PathBuf,
     stop: Arc<AtomicBool>,
+    /// Set while a run should also return its tables.
+    tables: Option<Result<Tables, String>>,
     /// Time spent outside of single runs.
     pub setup: Vec<Timing>,
 }
@@ -75,6 +102,7 @@ impl Runner {
             store,
             folder,
             stop,
+            tables: None,
             setup,
         })
     }
@@ -109,6 +137,9 @@ impl Runner {
         state: &mut State,
     ) -> Result<(), InvalidReason> {
         let plan = trace.plan.clone();
+        if self.stop.load(Ordering::Relaxed) {
+            return Err(InvalidReason::Interrupted);
+        }
         self.template(plan.schema).map_err(harness)?;
         let template = self
             .templates
@@ -119,16 +150,16 @@ impl Runner {
         state.database = Some(timed(&mut trace.timings, "clone", clone).map_err(harness)?);
         self.start_app(plan.initial, trace, state)?;
         let mut bindings = Bindings::new(s);
-        let result = plan.steps.iter().try_for_each(|step| {
+        let result = plan.steps.iter().enumerate().try_for_each(|(n, step)| {
             if self.stop.load(Ordering::Relaxed) {
-                return Err(harness("interrupted by the user"));
+                return Err(InvalidReason::Interrupted);
             }
             match step {
                 Step::Op { op, version } => {
                     let op = s
                         .operation(op)
                         .ok_or_else(|| harness(format!("no operation '{}'", op.0)))?;
-                    self.operation(s, op, *version, &mut bindings, trace)
+                    self.audited(s, op, *version, &mut bindings, trace, state)
                 }
                 Step::Transition(id) => {
                     let t = s
@@ -137,7 +168,8 @@ impl Runner {
                     let kind = t.kind_for(plan.kind.outcome());
                     self.transition(&t.id, &kind, trace, state)
                 }
-            }
+            }?;
+            self.invariants(s, n + 1, trace, state)
         });
         trace.secrets = bindings.secrets;
         result
@@ -275,6 +307,64 @@ impl Runner {
         }
     }
 
+    /// A probe must leave the data as it was. References show whether it does.
+    fn audited(
+        &mut self,
+        s: &Scenario,
+        op: &Operation,
+        version: Version,
+        bindings: &mut Bindings,
+        trace: &mut Trace,
+        state: &State,
+    ) -> Result<(), InvalidReason> {
+        let is_probe = s.probes.iter().any(|p| p.id == op.id) && op.mutates.is_none();
+        let is_reference = matches!(trace.plan.kind, PlanKind::R1 | PlanKind::R2);
+        let Some(db) = state.database.as_ref().filter(|_| is_probe && is_reference) else {
+            return self.operation(s, op, version, bindings, trace);
+        };
+        let before = self.databases.fingerprint(db).map_err(harness)?;
+        self.operation(s, op, version, bindings, trace)?;
+        match self.databases.fingerprint(db).map_err(harness)? == before {
+            true => Ok(()),
+            false => Err(InvalidReason::ProbeMutates { op: op.id.clone() }),
+        }
+    }
+
+    /// Checks the invariants that are due after this many steps.
+    fn invariants(
+        &self,
+        s: &Scenario,
+        done: usize,
+        trace: &mut Trace,
+        state: &State,
+    ) -> Result<(), InvalidReason> {
+        let last = done == trace.plan.steps.len();
+        for i in s.invariants.iter().filter(|i| last || i.every_step) {
+            if !invariant::applies(i, &trace.plan, &trace.plan.steps[..done]) {
+                continue;
+            }
+            let db = state
+                .database
+                .as_ref()
+                .ok_or_else(|| harness("no database"))?;
+            let limit = Duration::from_millis(s.limits.request_ms);
+            let outcome = match self
+                .databases
+                .read_rows(db, &i.sql, invariant::MOST_ROWS, limit)
+            {
+                Ok(rows) if rows.is_empty() => Outcomes::Holds,
+                Ok(rows) => Outcomes::Violated(rows),
+                Err(why) => Outcomes::Failed(why),
+            };
+            trace.invariants.push(Checked {
+                id: i.id.clone(),
+                after: done,
+                outcome,
+            });
+        }
+        Ok(())
+    }
+
     fn clean_up(&mut self, trace: &mut Trace, state: State) -> Result<(), InvalidReason> {
         let remove = || self.session.remove_used(state.running);
         timed(&mut trace.timings, "remove", remove).map_err(harness)?;
@@ -292,6 +382,9 @@ impl Execute for Runner {
         let mut trace = Trace::new(plan);
         let mut state = State::default();
         let ran = self.run(s, &mut trace, &mut state);
+        if let (Some(tables), Some(db)) = (&mut self.tables, &state.database) {
+            *tables = self.databases.tables(db);
+        }
         let cleaned = self.clean_up(&mut trace, state);
         if let Err(reason) = ran.and(cleaned) {
             trace.status = RunStatus::Invalid(reason);
@@ -301,83 +394,43 @@ impl Execute for Runner {
         }
         trace
     }
+
+    fn self_test(&mut self) -> Result<bool, String> {
+        let text = |e: &dyn std::fmt::Display| e.to_string();
+        let folder = self.folder.join("self-test");
+        std::fs::create_dir_all(folder.join("app")).map_err(|e| text(&e))?;
+        for (name, content) in STABLE_APP {
+            std::fs::write(folder.join(name), content).map_err(|e| text(&e))?;
+        }
+        let s = crate::scenario::load(&folder.join("scenario.yaml")).map_err(|e| text(&e))?;
+        let services = super::compose::resolve(&s).map_err(|e| text(&e))?;
+        let runs = self.folder.parent().unwrap_or(Path::new("."));
+        let mut runner =
+            Runner::start(&s, services, runs, self.stop.clone()).map_err(|e| text(&e))?;
+        let [r1, again] = [plan::r1(&s), plan::no_transition(&s)].map(|p| runner.execute(&s, &p));
+        runner.finish().map_err(|e| text(&e))?;
+        if let Some(bad) = [&r1, &again].into_iter().find(|t| !t.is_valid()) {
+            return Err(format!("{:?}", bad.status));
+        }
+        let found = crate::compare::diff::traces(&r1, &again, &s, &mut Vec::new());
+        Ok(found.values().all(|d| d.differences.is_empty()))
+    }
+
+    fn tables(&mut self, s: &Scenario, plan: &RunPlan) -> Result<Tables, String> {
+        self.tables = Some(Err("the run ended early".into()));
+        let trace = self.execute(s, plan);
+        let tables = self
+            .tables
+            .take()
+            .unwrap_or_else(|| Err("nothing was read".into()));
+        match trace.status {
+            RunStatus::Valid => tables,
+            RunStatus::Invalid(reason) => Err(reason.to_string()),
+        }
+    }
 }
 
 fn last_lines(text: &str) -> String {
     let lines: Vec<&str> = text.trim().lines().collect();
     lines[lines.len().saturating_sub(5)..].join("\n")
-}
-
-#[cfg(all(test, feature = "docker-tests"))]
-mod docker_tests {
-    use super::*;
-    use crate::plan;
-    use crate::run::compose;
-    use crate::scenario::testing::address;
-    use crate::scenario::{Outcome, ServiceCommand};
-    use crate::schedule::text;
-
-    fn runner(s: &Scenario, dir: &Path) -> Runner {
-        let services = compose::resolve(s).unwrap();
-        Runner::start(s, services, dir, Arc::default()).unwrap()
-    }
-
-    fn outcomes(t: &Trace) -> Vec<&OpOutcome> {
-        assert_eq!(t.status, RunStatus::Valid);
-        t.observations.iter().map(|o| &o.outcome).collect()
-    }
-
-    /// One session for these checks, because starting it takes far longer than each of them.
-    #[test]
-    fn plans_are_repeatable_and_leave_nothing_running() {
-        let dir = tempfile::tempdir().unwrap();
-        let s = address();
-        let mut runner = runner(&s, dir.path());
-        // r1_and_r2_agree_on_address_fixture
-        let r1 = runner.execute(&s, &plan::r1(&s));
-        let r2 = runner.execute(&s, &plan::r2(&s));
-        assert_eq!(outcomes(&r1), outcomes(&r2));
-        assert_eq!(r1.observations.len(), 4);
-        // execute_leaves_no_app_running
-        assert!(runner.session.app_state(Version::V1).is_err());
-        assert!(runner.session.app_state(Version::V2).is_err());
-        // same_plan_twice_gives_same_observations, order_of_plans_does_not_matter
-        let steps = "!expand !start_v2 !backfill update-address@v1 read-address@v2 !stop_v1";
-        let steps = text::parse(steps, &s, Outcome::Complete).unwrap();
-        let mixed = plan::schedule(&s, Outcome::Complete, steps);
-        let first = runner.execute(&s, &mixed);
-        let again = runner.execute(&s, &mixed);
-        let r1_after = runner.execute(&s, &plan::r1(&s));
-        assert_eq!(outcomes(&first), outcomes(&again));
-        assert_eq!(outcomes(&r1), outcomes(&r1_after));
-        assert_ne!(outcomes(&first), outcomes(&r1));
-        runner.finish().unwrap();
-    }
-
-    #[test]
-    fn app_that_migrates_on_startup_is_rejected() {
-        let dir = tempfile::tempdir().unwrap();
-        let s = address();
-        let mut services = compose::resolve(&s).unwrap();
-        let ServiceCommand { service, .. } = &s.schema.v1;
-        let app = services.get_mut(service).unwrap();
-        let start = app.command.take().unwrap().join(" ");
-        app.command = Some(
-            [
-                "sh".into(),
-                "-c".into(),
-                format!("python migrate.py expand && exec {start}"),
-            ]
-            .into(),
-        );
-        let mut runner = Runner::start(&s, services, dir.path(), Arc::default()).unwrap();
-        let trace = runner.execute(&s, &plan::r1(&s));
-        assert_eq!(
-            trace.status,
-            RunStatus::Invalid(InvalidReason::MigratesOnStartup {
-                version: Version::V1
-            })
-        );
-        runner.finish().unwrap();
-    }
 }

@@ -193,7 +193,7 @@ impl RunPlan {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::scenario::testing::address;
+    use crate::scenario::testing::example;
     use crate::schedule::text;
 
     fn all(plan: &RunPlan) -> String {
@@ -201,8 +201,8 @@ mod tests {
     }
 
     #[test]
-    fn exact_steps_for_the_address_scenario() {
-        let s = address();
+    fn exact_steps_for_the_example() {
+        let s = example();
         assert_eq!(
             all(&r1(&s)),
             "create-customer@v1 update-address@v1 read-address@v1 final-read@v1"
@@ -228,7 +228,7 @@ mod tests {
 
     #[test]
     fn r1_expanded_leaves_out_what_depends_on_stop_v1() {
-        let mut s = address();
+        let mut s = example();
         let mut contract = s.rollout.transitions[2].clone();
         contract.id = TransitionId("contract".into());
         contract.after = vec![TransitionId("stop_v1".into())];
@@ -239,7 +239,7 @@ mod tests {
 
     #[test]
     fn the_remaining_version_serves_the_probes() {
-        let s = address();
+        let s = example();
         let complete = schedule(&s, Outcome::Complete, vec![]);
         let abort = schedule(&s, Outcome::Abort, vec![]);
         assert!(all(&complete).ends_with("final-read@v2"));
@@ -249,7 +249,7 @@ mod tests {
 
     #[test]
     fn a_version_only_runs_what_it_supports() {
-        let mut s = address();
+        let mut s = example();
         s.operations[0].only = Some(vec![Version::V2]);
         assert!(!all(&r1(&s)).contains("update-address"));
         assert!(all(&r2(&s)).contains("update-address"));

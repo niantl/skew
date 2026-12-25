@@ -103,18 +103,18 @@ pub fn parse(text: &str, s: &Scenario, outcome: Outcome) -> Result<Vec<Step>, Sc
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::scenario::testing::address;
+    use crate::scenario::testing::example;
 
     const EXAMPLE: &str = "!expand !start_v2 !backfill update-address@v1 read-address@v2 !stop_v1";
 
     fn error(text: &str) -> ScheduleTextError {
-        parse(text, &address(), Outcome::Complete).unwrap_err()
+        parse(text, &example(), Outcome::Complete).unwrap_err()
     }
 
     #[test]
     fn the_example_round_trips() {
         assert_eq!(
-            print(&parse(EXAMPLE, &address(), Outcome::Complete).unwrap()),
+            print(&parse(EXAMPLE, &example(), Outcome::Complete).unwrap()),
             EXAMPLE
         );
     }
@@ -162,7 +162,7 @@ mod tests {
     #[test]
     fn after_an_abort_only_v1_is_left() {
         let text = "!expand !start_v2 !backfill update-address@v2 !stop_v1 read-address@v1";
-        assert!(parse(text, &address(), Outcome::Abort).is_ok());
+        assert!(parse(text, &example(), Outcome::Abort).is_ok());
         assert!(matches!(error(text), ScheduleTextError::NotRunning { .. }));
     }
 }

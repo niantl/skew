@@ -24,7 +24,7 @@ fn findings(case: &str) -> Vec<(String, bool)> {
         }
     }
     let start = Instant::now();
-    let judgement = judge(&run.unwrap(), &refs, &s);
+    let judgement = judge(&run.unwrap(), &refs, &s, &mut Vec::new());
     println!("{case}: judged in {:?}", start.elapsed());
     judgement
         .findings()

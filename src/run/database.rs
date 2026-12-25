@@ -8,11 +8,13 @@ use std::time::{Duration, Instant};
 use postgres::error::SqlState;
 use postgres::fallible_iterator::FallibleIterator;
 use postgres::{Client, Config, NoTls};
+use serde_json::Value;
 use sha2::{Digest, Sha256};
 
 use super::journal::{Journal, Resource};
 use super::session::Session;
 use super::{Failure, HarnessError, RunIdentity};
+use crate::explore::Tables;
 use crate::scenario::Version;
 
 const START_LIMIT: Duration = Duration::from_secs(90);
@@ -226,6 +228,55 @@ impl Databases {
         Ok(Fingerprint(
             hash.finalize().iter().map(|b| format!("{b:02x}")).collect(),
         ))
+    }
+
+    /// The rows that a query returns, at most this many. It runs as the app's role and can't write.
+    pub fn read_rows(
+        &self,
+        db: &DatabaseHandle,
+        sql: &str,
+        most: usize,
+        limit: Duration,
+    ) -> Result<Vec<Value>, String> {
+        let text = |e: postgres::Error| match e.as_db_error() {
+            Some(e) => e.message().to_string(),
+            None => e.to_string(),
+        };
+        let mut client = self.server.connect(&db.name).map_err(text)?;
+        let mut t = client
+            .build_transaction()
+            .read_only(true)
+            .start()
+            .map_err(text)?;
+        let limit = limit.as_millis();
+        t.batch_execute(&format!(
+            "SET LOCAL statement_timeout = {limit}; SET LOCAL ROLE app"
+        ))
+        .map_err(text)?;
+        // The line break ends a comment on the query's last line.
+        let sql = sql.trim().trim_end_matches(';');
+        let sql = format!("SELECT to_jsonb(q)::text FROM (\n{sql}\n) q LIMIT {most}");
+        let rows = t.query(&sql, &[]).map_err(text)?;
+        rows.iter()
+            .map(|r| serde_json::from_str(r.get(0)).map_err(|e| e.to_string()))
+            .collect()
+    }
+
+    /// The first rows of every table.
+    pub fn tables(&self, db: &DatabaseHandle) -> Result<Tables, String> {
+        const MOST: usize = 1_000; // shortcut: later rows are not compared; raise it if a workload needs more
+        let names = "SELECT format('%I.%I', schemaname, tablename) AS name FROM pg_tables
+                     WHERE schemaname NOT IN ('pg_catalog', 'information_schema') ORDER BY 1";
+        let mut tables = Tables::new();
+        for name in self.read_rows(db, names, MOST, STATEMENT_LIMIT)? {
+            let name = name["name"].as_str().unwrap_or_default();
+            let sql = format!("SELECT * FROM {name} t ORDER BY t::text");
+            tables.insert(
+                name.into(),
+                self.read_rows(db, &sql, MOST, STATEMENT_LIMIT)?,
+            );
+        }
+        Ok(tables)
     }
 
     /// Changes when a table, column, index, constraint, trigger or function does.

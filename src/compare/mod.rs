@@ -1,8 +1,10 @@
 //! Compares what a run saw with its references (section 13 of the plan). Pure: no Docker, no clock.
 
 pub mod diff;
+pub mod identity;
 pub mod judge;
 pub mod path;
+pub mod rules;
 
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
@@ -21,6 +23,7 @@ pub enum DiffKind {
     Order,
     Identity,
     Crash,
+    Invariant,
 }
 
 /// `left` is what was expected, `right` what was seen.
@@ -30,6 +33,8 @@ pub struct Difference {
     pub kind: DiffKind,
     pub left: Option<Value>,
     pub right: Option<Value>,
+    /// What a rule found wrong, in words.
+    pub note: Option<String>,
 }
 
 /// How the references relate to what was seen.
@@ -41,6 +46,8 @@ pub enum RefPattern {
     MatchesOther,
     MatchesNeither,
     SingleReference,
+    /// An invariant needs none.
+    NoReference,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]

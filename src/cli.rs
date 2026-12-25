@@ -4,19 +4,24 @@ use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::mpsc;
+use std::time::{Duration, Instant};
 
 use clap::{Parser, Subcommand};
 
-use crate::explore::{self, Experiment, HARNESS_FAILURE, INVALID, OK};
+use crate::explore::{self, Experiment, HARNESS_FAILURE, INVALID, OK, Options};
 use crate::plan;
 use crate::replay::{self, ReplayError, Verdict};
-use crate::report::terminal;
+use crate::report::{Times, json, terminal};
 use crate::run::clean::{self, RunState};
 use crate::run::compose::{self, ComposeError};
 use crate::run::execute::Runner;
 use crate::run::session::Session;
 use crate::scenario::{self, Outcome, Scenario, ScenarioError, Version};
+use crate::schedule::fixed::fixed;
+use crate::schedule::generate::{NoSchedule, schedules};
+use crate::schedule::order::{self, Order};
 use crate::schedule::text::{self, ScheduleTextError};
+use crate::trace::store::write_private;
 
 /// One folder for each run, below the current folder.
 const RUNS: &str = ".skew/runs";
@@ -33,15 +38,14 @@ struct Cli {
 enum Command {
     /// Check a scenario file. Starts nothing and needs no Docker.
     Validate { scenario: PathBuf },
-    /// Run a rollout schedule and compare it with each version alone.
-    Check {
+    /// Run every rollout schedule and compare each with both versions alone.
+    Check(CheckArgs),
+    /// Count the schedules and show the first ones. Starts nothing.
+    Plan {
         scenario: PathBuf,
-        /// For example "!expand !start_v2 update-address@v1 !stop_v1".
+        /// Show every schedule.
         #[arg(long)]
-        schedule: String,
-        /// complete, or abort to stop v2 where the rollout would stop v1
-        #[arg(long, default_value = "complete", value_parser = parse_outcome)]
-        outcome: Outcome,
+        all: bool,
     },
     /// Run a saved finding again.
     Replay { file: PathBuf },
@@ -58,6 +62,34 @@ enum Command {
         #[arg(long)]
         apply: bool,
     },
+}
+
+#[derive(clap::Args)]
+struct CheckArgs {
+    scenario: PathBuf,
+    /// Run only this one, for example "!expand !start_v2 update-address@v1 !stop_v1".
+    #[arg(long, conflicts_with_all = ["max_schedules", "order", "seed"])]
+    schedule: Option<String>,
+    /// complete, or abort to stop v2 where the rollout would stop v1; both by default
+    #[arg(long, value_parser = parse_outcome)]
+    outcome: Option<Outcome>,
+    /// exhaustive, systematic (the most different schedules first) or random
+    #[arg(long, default_value = "exhaustive", value_parser = ["exhaustive", "systematic", "random"])]
+    order: String,
+    /// Gives the same random order again.
+    #[arg(long, default_value_t = 1)]
+    seed: u64,
+    #[arg(long, value_parser = clap::value_parser!(u32).range(1..))]
+    max_schedules: Option<u32>,
+    /// Start no new schedule after this many minutes.
+    #[arg(long, value_parser = clap::value_parser!(u32).range(1..))]
+    max_minutes: Option<u32>,
+    /// Exit with 2 if a limit left schedules out.
+    #[arg(long)]
+    require_complete: bool,
+    /// Only find failures; don't look for what they need.
+    #[arg(long)]
+    no_attribution: bool,
 }
 
 pub fn main() -> i32 {
@@ -78,6 +110,7 @@ pub fn main() -> i32 {
             if e.is::<ScenarioError>()
                 || e.is::<ScheduleTextError>()
                 || e.is::<ReplayError>()
+                || e.is::<NoSchedule>()
                 || forbidden
             {
                 INVALID
@@ -102,11 +135,8 @@ fn run(command: Command) -> anyhow::Result<i32> {
             );
             Ok(OK)
         }
-        Command::Check {
-            scenario,
-            schedule,
-            outcome,
-        } => check(&scenario, &schedule, outcome),
+        Command::Check(args) => check(&args),
+        Command::Plan { scenario, all } => show_plan(&scenario, all),
         Command::Replay { file } => replay(&file),
         Command::Up { scenario, version } => up(&scenario, version).map(|()| OK),
         Command::Clean { apply } => clean(apply).map(|()| OK),
@@ -143,39 +173,153 @@ fn runner(s: &Scenario) -> anyhow::Result<Runner> {
     Ok(Runner::start(s, services, Path::new(RUNS), stop)?)
 }
 
-fn check(path: &Path, schedule: &str, outcome: Outcome) -> anyhow::Result<i32> {
-    let s = scenario::load(path)?;
-    let plan = plan::schedule(&s, outcome, text::parse(schedule, &s, outcome)?);
+fn check(args: &CheckArgs) -> anyhow::Result<i32> {
+    let started = Instant::now();
+    let s = scenario::load(&args.scenario)?;
+    let mut seed = None;
+    let (plans, legal) = match &args.schedule {
+        Some(schedule) => {
+            let outcome = args.outcome.unwrap_or(Outcome::Complete);
+            (
+                vec![plan::schedule(
+                    &s,
+                    outcome,
+                    text::parse(schedule, &s, outcome)?,
+                )],
+                1,
+            )
+        }
+        None => {
+            let mut all = Vec::new();
+            for outcome in args.outcome.map_or(s.rollout.outcomes.clone(), |o| vec![o]) {
+                all.extend(schedules(&s, outcome)?);
+            }
+            let legal = all.len();
+            let order = match args.order.as_str() {
+                "systematic" => Order::Systematic,
+                "random" => {
+                    seed = Some(args.seed);
+                    Order::Random { seed: args.seed }
+                }
+                _ => Order::Exhaustive,
+            };
+            let ordered = order::order(all, &order);
+            if let Some(all) = ordered.sampled_from {
+                println!(
+                    "note: a sample of {} of the {all} schedules was ordered",
+                    ordered.plans.len()
+                );
+            }
+            (ordered.plans, legal)
+        }
+    };
+    let options = Options {
+        started,
+        legal,
+        max_schedules: args.max_schedules.map(|n| n as usize),
+        max_time: args
+            .max_minutes
+            .map(|m| Duration::from_secs(60 * u64::from(m))),
+        attribute: !args.no_attribution,
+    };
     let mut runner = runner(&s)?;
-    let experiment = Experiment::run(&mut runner, &s, [plan]);
-    let mut saved = None;
-    if let Some((trace, finding)) = experiment.findings().next() {
-        let file = runner.folder().join("finding.json");
-        replay::save(
-            &file,
-            path,
-            runner.session.image_layers()?,
-            trace,
-            &finding.signature,
-        )?;
-        saved = Some(file);
+    let setup = started.elapsed();
+    let experiment = Experiment::run(&mut runner, &s, plans, &options);
+    let folder = runner.folder().to_path_buf();
+    let mut saved = Vec::new();
+    if !experiment.groups.is_empty() {
+        let images = runner.session.image_layers()?;
+        for (n, group) in experiment.groups.iter().enumerate() {
+            let file = folder.join(format!("finding-{}.json", n + 1));
+            let trace = &experiment.schedules[group.first].trace;
+            replay::save(
+                &file,
+                &args.scenario,
+                images.clone(),
+                trace,
+                &group.signature,
+                seed,
+            )?;
+            saved.push(file);
+        }
     }
     timings(&experiment, runner.finish()?);
-    print!("{}", terminal::report(&experiment, &s));
-    if let Some(file) = saved {
+    let times = Times {
+        setup,
+        total: started.elapsed(),
+    };
+    let json = json::report(&experiment, &s, times, seed);
+    write_private(
+        &folder.join("report.json"),
+        &serde_json::to_vec_pretty(&json)?,
+    )?;
+    print!("{}", terminal::report(&experiment, &s, times));
+    println!("full report: {}", folder.join("report.json").display());
+    for file in saved {
         println!("run it again with: skew replay {}", file.display());
     }
-    Ok(experiment.exit_code())
+    let code = experiment.exit_code(&s);
+    let partial = args.require_complete && !experiment.is_complete();
+    Ok(if code == OK && partial {
+        explore::ATTENTION
+    } else {
+        code
+    })
+}
+
+fn show_plan(path: &Path, all: bool) -> anyhow::Result<i32> {
+    /// The median of one schedule on the owner's laptop, see docs/evidence/checkpoint-a/report.md.
+    const SECONDS_EACH: usize = 15;
+    const FIRST: usize = 5;
+    let s = scenario::load(path)?;
+    let mut total = 0;
+    for outcome in s.rollout.outcomes.clone() {
+        let plans: Vec<_> = schedules(&s, outcome)?.collect();
+        println!("{outcome:?}: {} schedules", plans.len());
+        for plan in plans.iter().take(if all { usize::MAX } else { FIRST }) {
+            println!("  {}", text::print(plan.explored(&s)));
+        }
+        if !all && plans.len() > FIRST {
+            println!("  ... --all shows the other {}", plans.len() - FIRST);
+        }
+        total += plans.len();
+    }
+    println!(
+        "{total} schedules in total, roughly {} minutes at {SECONDS_EACH} s each",
+        (total * SECONDS_EACH).div_ceil(60)
+    );
+    println!("by hand one might test:");
+    for (name, plan) in fixed(&s) {
+        println!(
+            "  {name} {:?}: {}",
+            plan.kind.outcome(),
+            text::print(plan.explored(&s))
+        );
+    }
+    Ok(OK)
 }
 
 fn replay(path: &Path) -> anyhow::Result<i32> {
+    let started = Instant::now();
     let file = replay::load(path)?;
     let s = scenario::load(&file.scenario)?;
     let mut runner = runner(&s)?;
+    let setup = started.elapsed();
     let same_images = runner.session.image_layers()? == file.images;
-    let experiment = Experiment::run(&mut runner, &s, [file.plan.clone()]);
+    let options = Options {
+        started,
+        legal: 1,
+        max_schedules: None,
+        max_time: None,
+        attribute: false,
+    };
+    let experiment = Experiment::run(&mut runner, &s, [file.plan.clone()], &options);
     timings(&experiment, runner.finish()?);
-    print!("{}", terminal::report(&experiment, &s));
+    let times = Times {
+        setup,
+        total: started.elapsed(),
+    };
+    print!("{}", terminal::report(&experiment, &s, times));
     if !same_images {
         println!("note: the images are not the ones the finding was saved with");
     }
@@ -185,7 +329,14 @@ fn replay(path: &Path) -> anyhow::Result<i32> {
         Verdict::Inconclusive => ("inconclusive", explore::ATTENTION),
     };
     println!("{word}: {}", file.finding);
-    Ok(code.max(experiment.exit_code()))
+    let codes = [code, experiment.exit_code(&s)];
+    let first = [
+        HARNESS_FAILURE,
+        INVALID,
+        explore::DIVERGENCE,
+        explore::ATTENTION,
+    ];
+    Ok(first.into_iter().find(|c| codes.contains(c)).unwrap_or(OK))
 }
 
 fn up(scenario: &Path, version: Version) -> anyhow::Result<()> {

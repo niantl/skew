@@ -12,7 +12,10 @@ docker-tests = []
 anyhow = "1"
 clap = { version = "4", features = ["derive"] }
 ctrlc = { version = "3", features = ["termination"] }
+jiff = { version = "1", default-features = false, features = ["std"] }
 postgres = "0.19"
+rand_chacha = "0.10"
+regex = "1"
 serde = { version = "1", features = ["derive"] }
 serde-saphyr = "3"
 serde_json = { version = "1", features = ["arbitrary_precision"] }
@@ -22,6 +25,7 @@ ureq = { version = "3", default-features = false }
 
 [dev-dependencies]
 assert_cmd = "2"
+proptest = "1"
 tempfile = "3"
 
 [lints.rust]

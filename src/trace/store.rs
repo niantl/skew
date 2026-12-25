@@ -120,14 +120,14 @@ pub fn load(path: &Path) -> Result<Trace, StoreError> {
 mod tests {
     use super::*;
     use crate::plan;
-    use crate::scenario::testing::address;
+    use crate::scenario::testing::example;
     use crate::scenario::{OpId, Version};
     use crate::trace::{Body, Observation, OpOutcome, SentRequest, Timing};
     use serde_json::json;
     use std::os::unix::fs::PermissionsExt;
 
     fn trace(path: &str, sent: Value, body: Body) -> Trace {
-        let mut trace = Trace::new(&plan::r1(&address()));
+        let mut trace = Trace::new(&plan::r1(&example()));
         trace.timings.push(Timing {
             stage: "clone".into(),
             ms: 5,

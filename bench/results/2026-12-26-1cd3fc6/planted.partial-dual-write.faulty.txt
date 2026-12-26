@@ -1,0 +1,61 @@
+BEHAVIORAL_DIVERGENCE
+  read-customer@v1 $.email value refs_agree
+  expected: "ada.new@example.test"
+  actual:   "ada.old@example.test"
+  this value was sent by: create-customer
+  schedule: Schedule(Complete): !expand !start_v2 !backfill change-email@v2 read-customer@v1 !stop_v1 rename@v2
+  evidence: the same failure in 3 of 3 reruns, and in 24 of 204 schedules
+  In this scenario and schedule, changing the version of 'change-email' to v1 removed the divergence in 3 of 3 runs.
+  In this scenario and schedule, changing the version of 'read-customer' to v2 removed the divergence in 3 of 3 runs.
+  still there after changing: the position of 'backfill'; the position of 'stop_v1'
+  not tested: the version of 'rename' to v1, because v1 isn't running at this point
+  not tested: the position of 'expand', because the rollout allows no other position
+  not tested: the position of 'start_v2', because the rollout allows no other position
+  database: 0 rows differ from a run whose rollout ended before the first explored request (shown, not judged)
+BEHAVIORAL_DIVERGENCE (downstream of an earlier divergence)
+  rename@v1 $.email value refs_agree
+  expected: "ada.new@example.test"
+  actual:   "ada.old@example.test"
+  this value was sent by: create-customer
+  schedule: Schedule(Complete): !expand !start_v2 !backfill change-email@v2 read-customer@v1 rename@v1 !stop_v1
+  evidence: the same failure in 3 of 3 reruns, and in 24 of 204 schedules
+  In this scenario and schedule, changing the version of 'change-email' to v1 removed the divergence in 3 of 3 runs.
+  In this scenario and schedule, changing the version of 'rename' to v2 removed the divergence in 3 of 3 runs.
+  still there after changing: the version of 'read-customer' to v2; the position of 'backfill'
+  not tested: the position of 'expand', because the rollout allows no other position
+  not tested: the position of 'start_v2', because the rollout allows no other position
+  not tested: the position of 'stop_v1', because the rollout allows no other position
+  kind: mixed-version coexistence
+  database: 0 rows differ from a run whose rollout ended before the first explored request (shown, not judged)
+BEHAVIORAL_DIVERGENCE (downstream of an earlier divergence)
+  final-read@v1 $.email value refs_agree
+  expected: "ada.new@example.test"
+  actual:   "ada.old@example.test"
+  this value was sent by: create-customer
+  schedule: Schedule(Abort): !expand !start_v2 !backfill change-email@v2 !stop_v1 read-customer@v1 rename@v1
+  evidence: the same failure in 3 of 3 reruns, and in 24 of 204 schedules
+  In this scenario and schedule, changing the version of 'change-email' to v1 removed the divergence in 3 of 3 runs.
+  still there after changing: the position of 'backfill'; the position of 'stop_v1'
+  not tested: the version of 'read-customer' to v2, because v2 isn't running at this point
+  not tested: the version of 'rename' to v2, because v2 isn't running at this point
+  not tested: the position of 'expand', because the rollout allows no other position
+  not tested: the position of 'start_v2', because the rollout allows no other position
+  not tested: the outcome from abort to complete, because v1 can't serve the last operations if the rollout completes
+  database: 0 rows differ from a run whose rollout ended before the first explored request (shown, not judged)
+schedules: 204 of 204 legal ones run (100%), 204 valid, 0 inconclusive; 27 extra runs to confirm and explain
+time: 567 s in total, 55 s of it setup, first finding after 111 s
+full report: .skew/runs/4895016d/report.json
+run it again with: skew replay .skew/runs/4895016d/finding-1.json
+run it again with: skew replay .skew/runs/4895016d/finding-2.json
+run it again with: skew replay .skew/runs/4895016d/finding-3.json
+time clone: 242 times, median 171 ms, total 52689 ms
+time drop: 242 times, median 149 ms, total 48414 ms
+time finish: 2 times, median 13665 ms, total 29020 ms
+time migrate: 470 times, median 618 ms, total 330846 ms
+time ready: 474 times, median 417 ms, total 229774 ms
+time remove: 242 times, median 179 ms, total 44886 ms
+time request: 1210 times, median 13 ms, total 22884 ms
+time session: 2 times, median 27155 ms, total 55015 ms
+time start: 474 times, median 1 ms, total 22115 ms
+time stop: 232 times, median 178 ms, total 42709 ms
+time template: 4 times, median 7071 ms, total 29036 ms

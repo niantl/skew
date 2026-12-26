@@ -1,0 +1,39 @@
+BEHAVIORAL_DIVERGENCE
+  runner-requests-job@v1 $.CI_NODE_TOTAL value refs_agree
+  expected: "9"
+  actual:   "{\"total\": 9, \"number\": 9}"
+  schedule: Schedule(Complete): !start_v2 push-commit@v2 runner-requests-job@v1 !stop_v1
+  evidence: the same failure in 3 of 3 reruns, and in 3 of 22 schedules
+  In this scenario and schedule, changing the version of 'push-commit' to v1 removed the divergence in 3 of 3 runs.
+  In this scenario and schedule, changing the version of 'runner-requests-job' to v2 removed the divergence in 3 of 3 runs.
+  not tested: the position of 'start_v2', because the rollout allows no other position
+  not tested: the position of 'stop_v1', because the rollout allows no other position
+  kind: mixed-version coexistence
+  database: 0 rows differ from a run whose rollout ended before the first explored request (shown, not judged)
+BEHAVIORAL_DIVERGENCE (downstream of an earlier divergence)
+  final-variables@v1 $.CI_NODE_TOTAL value refs_agree
+  expected: "9"
+  actual:   "{\"total\": 9, \"number\": 9}"
+  schedule: Schedule(Abort): !start_v2 push-commit@v2 !stop_v1 runner-requests-job@v1
+  evidence: the same failure in 3 of 3 reruns, and in 3 of 22 schedules
+  In this scenario and schedule, changing the version of 'push-commit' to v1 removed the divergence in 3 of 3 runs.
+  still there after changing: the position of 'stop_v1'
+  not tested: the version of 'runner-requests-job' to v2, because v2 isn't running at this point
+  not tested: the position of 'start_v2', because the rollout allows no other position
+  not tested: the outcome from abort to complete, because v1 can't serve the last operations if the rollout completes
+  database: 0 rows differ from a run whose rollout ended before the first explored request (shown, not judged)
+schedules: 22 of 22 legal ones run (100%), 22 valid, 0 inconclusive; 15 extra runs to confirm and explain
+time: 166 s in total, 58 s of it setup, first finding after 96 s
+full report: .skew/runs/22c8a9a0/report.json
+run it again with: skew replay .skew/runs/22c8a9a0/finding-1.json
+run it again with: skew replay .skew/runs/22c8a9a0/finding-2.json
+time clone: 45 times, median 172 ms, total 9093 ms
+time drop: 45 times, median 146 ms, total 9723 ms
+time finish: 2 times, median 14217 ms, total 30129 ms
+time ready: 83 times, median 414 ms, total 36527 ms
+time remove: 45 times, median 185 ms, total 8466 ms
+time request: 135 times, median 12 ms, total 1848 ms
+time session: 2 times, median 28464 ms, total 57793 ms
+time start: 83 times, median 1 ms, total 20108 ms
+time stop: 38 times, median 183 ms, total 6980 ms
+time template: 4 times, median 6744 ms, total 26543 ms

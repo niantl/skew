@@ -1,0 +1,5052 @@
+{
+ "blocked": null,
+ "confirmed": [
+  {
+   "attribution": {
+    "labels": [
+     "migration_or_backfill"
+    ],
+    "necessary_in_this_context": [
+     "In this scenario and schedule, changing the version of 'change-price' to v2 removed the divergence in 3 of 3 runs.",
+     "In this scenario and schedule, changing the position of 'backfill' removed the divergence in 3 of 3 runs."
+    ],
+    "not_necessary": [
+     "the position of 'stop_v1'"
+    ],
+    "not_tested": [
+     {
+      "change": "the version of 'read-order' to v1",
+      "why": "v1 isn't running at this point"
+     },
+     {
+      "change": "the version of 'change-item' to v1",
+      "why": "v1 isn't running at this point"
+     },
+     {
+      "change": "the position of 'expand'",
+      "why": "the rollout allows no other position"
+     },
+     {
+      "change": "the position of 'start_v2'",
+      "why": "the rollout allows no other position"
+     }
+    ],
+    "schedules_without_it": [
+     "!expand !start_v2 !backfill change-price@v2 !stop_v1 read-order@v2 change-item@v2",
+     "!expand !start_v2 change-price@v1 !backfill !stop_v1 read-order@v2 change-item@v2"
+    ]
+   },
+   "database": [
+    {
+     "in_failing_run": true,
+     "row": {
+      "id": 1,
+      "item": "lamp-8",
+      "price": 15,
+      "unit": "cent"
+     },
+     "table": "public.orders"
+    },
+    {
+     "in_failing_run": false,
+     "row": {
+      "id": 1,
+      "item": "lamp-8",
+      "price": 1500,
+      "unit": "cent"
+     },
+     "table": "public.orders"
+    }
+   ],
+   "finding": {
+    "actual": 0,
+    "class": "BEHAVIORAL_DIVERGENCE",
+    "downstream": false,
+    "expected": 15,
+    "identity": {
+     "kind": "value",
+     "op": "read-order",
+     "origin": null,
+     "path": "$.price",
+     "pattern": "refs_agree",
+     "version": "v2"
+    },
+    "note": null
+   },
+   "first_schedule": "!expand !start_v2 !backfill change-price@v1 !stop_v1 read-order@v2 change-item@v2",
+   "outcome": "complete",
+   "reruns": {
+    "of": 3,
+    "same": 3
+   },
+   "schedules": 7
+  },
+  {
+   "attribution": {
+    "labels": [
+     "migration_or_backfill"
+    ],
+    "necessary_in_this_context": [
+     "In this scenario and schedule, changing the version of 'change-price' to v2 removed the divergence in 3 of 3 runs.",
+     "In this scenario and schedule, changing the position of 'backfill' removed the divergence in 3 of 3 runs."
+    ],
+    "not_necessary": [
+     "the position of 'stop_v1'"
+    ],
+    "not_tested": [
+     {
+      "change": "the version of 'read-order' to v1",
+      "why": "v1 isn't running at this point"
+     },
+     {
+      "change": "the version of 'change-item' to v1",
+      "why": "v1 isn't running at this point"
+     },
+     {
+      "change": "the position of 'expand'",
+      "why": "the rollout allows no other position"
+     },
+     {
+      "change": "the position of 'start_v2'",
+      "why": "the rollout allows no other position"
+     }
+    ],
+    "schedules_without_it": [
+     "!expand !start_v2 !backfill change-price@v2 !stop_v1 read-order@v2 change-item@v2",
+     "!expand !start_v2 change-price@v1 !backfill !stop_v1 read-order@v2 change-item@v2"
+    ]
+   },
+   "database": [
+    {
+     "in_failing_run": true,
+     "row": {
+      "id": 1,
+      "item": "lamp-8",
+      "price": 15,
+      "unit": "cent"
+     },
+     "table": "public.orders"
+    },
+    {
+     "in_failing_run": false,
+     "row": {
+      "id": 1,
+      "item": "lamp-8",
+      "price": 1500,
+      "unit": "cent"
+     },
+     "table": "public.orders"
+    }
+   ],
+   "finding": {
+    "actual": 0,
+    "class": "BEHAVIORAL_DIVERGENCE",
+    "downstream": true,
+    "expected": 15,
+    "identity": {
+     "kind": "value",
+     "op": "change-item",
+     "origin": null,
+     "path": "$.price",
+     "pattern": "refs_agree",
+     "version": "v2"
+    },
+    "note": null
+   },
+   "first_schedule": "!expand !start_v2 !backfill change-price@v1 !stop_v1 read-order@v2 change-item@v2",
+   "outcome": "complete",
+   "reruns": {
+    "of": 3,
+    "same": 3
+   },
+   "schedules": 7
+  },
+  {
+   "attribution": {
+    "labels": [
+     "migration_or_backfill"
+    ],
+    "necessary_in_this_context": [
+     "In this scenario and schedule, changing the version of 'change-price' to v2 removed the divergence in 3 of 3 runs.",
+     "In this scenario and schedule, changing the position of 'backfill' removed the divergence in 3 of 3 runs."
+    ],
+    "not_necessary": [
+     "the position of 'stop_v1'"
+    ],
+    "not_tested": [
+     {
+      "change": "the version of 'read-order' to v1",
+      "why": "v1 isn't running at this point"
+     },
+     {
+      "change": "the version of 'change-item' to v1",
+      "why": "v1 isn't running at this point"
+     },
+     {
+      "change": "the position of 'expand'",
+      "why": "the rollout allows no other position"
+     },
+     {
+      "change": "the position of 'start_v2'",
+      "why": "the rollout allows no other position"
+     }
+    ],
+    "schedules_without_it": [
+     "!expand !start_v2 !backfill change-price@v2 !stop_v1 read-order@v2 change-item@v2",
+     "!expand !start_v2 change-price@v1 !backfill !stop_v1 read-order@v2 change-item@v2"
+    ]
+   },
+   "database": [
+    {
+     "in_failing_run": true,
+     "row": {
+      "id": 1,
+      "item": "lamp-8",
+      "price": 15,
+      "unit": "cent"
+     },
+     "table": "public.orders"
+    },
+    {
+     "in_failing_run": false,
+     "row": {
+      "id": 1,
+      "item": "lamp-8",
+      "price": 1500,
+      "unit": "cent"
+     },
+     "table": "public.orders"
+    }
+   ],
+   "finding": {
+    "actual": 0,
+    "class": "BEHAVIORAL_DIVERGENCE",
+    "downstream": true,
+    "expected": 15,
+    "identity": {
+     "kind": "value",
+     "op": "final-read",
+     "origin": null,
+     "path": "$.price",
+     "pattern": "refs_agree",
+     "version": "v2"
+    },
+    "note": null
+   },
+   "first_schedule": "!expand !start_v2 !backfill change-price@v1 !stop_v1 read-order@v2 change-item@v2",
+   "outcome": "complete",
+   "reruns": {
+    "of": 3,
+    "same": 3
+   },
+   "schedules": 7
+  },
+  {
+   "attribution": {
+    "labels": [],
+    "necessary_in_this_context": [
+     "In this scenario and schedule, changing the version of 'change-price' to v1 removed the divergence in 3 of 3 runs.",
+     "In this scenario and schedule, changing the version of 'read-order' to v2 removed the divergence in 3 of 3 runs."
+    ],
+    "not_necessary": [
+     "the position of 'backfill'",
+     "the position of 'stop_v1'"
+    ],
+    "not_tested": [
+     {
+      "change": "the version of 'change-item' to v1",
+      "why": "v1 isn't running at this point"
+     },
+     {
+      "change": "the position of 'expand'",
+      "why": "the rollout allows no other position"
+     },
+     {
+      "change": "the position of 'start_v2'",
+      "why": "the rollout allows no other position"
+     }
+    ],
+    "schedules_without_it": [
+     "!expand !start_v2 !backfill change-price@v1 read-order@v1 !stop_v1 change-item@v2",
+     "!expand !start_v2 !backfill change-price@v2 read-order@v2 !stop_v1 change-item@v2"
+    ]
+   },
+   "database": [],
+   "finding": {
+    "actual": 1500,
+    "class": "BEHAVIORAL_DIVERGENCE",
+    "downstream": false,
+    "expected": 15,
+    "identity": {
+     "kind": "value",
+     "op": "read-order",
+     "origin": null,
+     "path": "$.price",
+     "pattern": "refs_agree",
+     "version": "v1"
+    },
+    "note": null
+   },
+   "first_schedule": "!expand !start_v2 !backfill change-price@v2 read-order@v1 !stop_v1 change-item@v2",
+   "outcome": "complete",
+   "reruns": {
+    "of": 3,
+    "same": 3
+   },
+   "schedules": 45
+  },
+  {
+   "attribution": {
+    "labels": [
+     "mixed_version_coexistence"
+    ],
+    "necessary_in_this_context": [
+     "In this scenario and schedule, changing the version of 'change-price' to v1 removed the divergence in 3 of 3 runs.",
+     "In this scenario and schedule, changing the version of 'change-item' to v2 removed the divergence in 3 of 3 runs."
+    ],
+    "not_necessary": [
+     "the version of 'read-order' to v2",
+     "the position of 'backfill'"
+    ],
+    "not_tested": [
+     {
+      "change": "the position of 'expand'",
+      "why": "the rollout allows no other position"
+     },
+     {
+      "change": "the position of 'start_v2'",
+      "why": "the rollout allows no other position"
+     },
+     {
+      "change": "the position of 'stop_v1'",
+      "why": "the rollout allows no other position"
+     }
+    ],
+    "schedules_without_it": [
+     "!expand !start_v2 !backfill change-price@v1 read-order@v1 change-item@v1 !stop_v1",
+     "!expand !start_v2 !backfill change-price@v2 read-order@v1 change-item@v2 !stop_v1"
+    ]
+   },
+   "database": [],
+   "finding": {
+    "actual": 1500,
+    "class": "BEHAVIORAL_DIVERGENCE",
+    "downstream": true,
+    "expected": 15,
+    "identity": {
+     "kind": "value",
+     "op": "change-item",
+     "origin": null,
+     "path": "$.price",
+     "pattern": "refs_agree",
+     "version": "v1"
+    },
+    "note": null
+   },
+   "first_schedule": "!expand !start_v2 !backfill change-price@v2 read-order@v1 change-item@v1 !stop_v1",
+   "outcome": "complete",
+   "reruns": {
+    "of": 3,
+    "same": 3
+   },
+   "schedules": 72
+  },
+  {
+   "attribution": null,
+   "database": null,
+   "finding": {
+    "actual": 1500,
+    "class": "BEHAVIORAL_DIVERGENCE",
+    "downstream": true,
+    "expected": 15,
+    "identity": {
+     "kind": "value",
+     "op": "final-read",
+     "origin": null,
+     "path": "$.price",
+     "pattern": "refs_agree",
+     "version": "v1"
+    },
+    "note": null
+   },
+   "first_schedule": "!expand !start_v2 !backfill change-price@v2 !stop_v1 read-order@v1 change-item@v1",
+   "outcome": "abort",
+   "reruns": {
+    "of": 3,
+    "same": 3
+   },
+   "schedules": 94
+  }
+ ],
+ "exit_code": 1,
+ "format": 1,
+ "invalid_runs": [],
+ "not_judged": [],
+ "other": [],
+ "probes_that_change_data": [],
+ "result": null,
+ "rules": [],
+ "runs": [
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 6539,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 !backfill !stop_v1 change-price@v2 read-order@v2 change-item@v2",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-order",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "change-item",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 6800,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 !backfill change-price@v1 !stop_v1 read-order@v2 change-item@v2",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "change-item",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 5211,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 !backfill change-price@v1 read-order@v1 !stop_v1 change-item@v2",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 5042,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 !backfill change-price@v1 read-order@v1 change-item@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "change-item",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3433,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 !backfill change-price@v1 read-order@v1 change-item@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-order",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "change-item",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3464,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 !backfill change-price@v1 read-order@v2 !stop_v1 change-item@v2",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-order",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2718,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 !backfill change-price@v1 read-order@v2 change-item@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-order",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "change-item",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2648,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 !backfill change-price@v1 read-order@v2 change-item@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2722,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 !backfill change-price@v2 !stop_v1 read-order@v2 change-item@v2",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-order",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2724,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 !backfill change-price@v2 read-order@v1 !stop_v1 change-item@v2",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-order",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "change-item",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2607,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 !backfill change-price@v2 read-order@v1 change-item@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-order",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2750,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 !backfill change-price@v2 read-order@v1 change-item@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3354,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 !backfill change-price@v2 read-order@v2 !stop_v1 change-item@v2",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "change-item",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3619,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 !backfill change-price@v2 read-order@v2 change-item@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2670,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 !backfill change-price@v2 read-order@v2 change-item@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2547,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 change-price@v1 !backfill !stop_v1 read-order@v2 change-item@v2",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-order",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2597,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 change-price@v1 !backfill read-order@v1 !stop_v1 change-item@v2",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-order",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "change-item",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2594,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 change-price@v1 !backfill read-order@v1 change-item@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-order",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3662,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 change-price@v1 !backfill read-order@v1 change-item@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3349,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 change-price@v1 !backfill read-order@v2 !stop_v1 change-item@v2",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "change-item",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2896,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 change-price@v1 !backfill read-order@v2 change-item@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2925,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 change-price@v1 !backfill read-order@v2 change-item@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2806,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 change-price@v1 read-order@v1 !backfill !stop_v1 change-item@v2",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "change-item",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2654,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 change-price@v1 read-order@v1 !backfill change-item@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2873,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 change-price@v1 read-order@v1 !backfill change-item@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2598,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 change-price@v1 read-order@v1 change-item@v1 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2608,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 change-price@v1 read-order@v1 change-item@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2640,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 change-price@v1 read-order@v2 !backfill !stop_v1 change-item@v2",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "change-item",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2442,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 change-price@v1 read-order@v2 !backfill change-item@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2563,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 change-price@v1 read-order@v2 !backfill change-item@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2362,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 change-price@v1 read-order@v2 change-item@v1 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2575,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 change-price@v1 read-order@v2 change-item@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2623,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 change-price@v2 !backfill !stop_v1 read-order@v2 change-item@v2",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-order",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2553,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 change-price@v2 !backfill read-order@v1 !stop_v1 change-item@v2",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-order",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "change-item",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2570,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 change-price@v2 !backfill read-order@v1 change-item@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-order",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2612,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 change-price@v2 !backfill read-order@v1 change-item@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2680,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 change-price@v2 !backfill read-order@v2 !stop_v1 change-item@v2",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "change-item",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2583,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 change-price@v2 !backfill read-order@v2 change-item@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2590,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 change-price@v2 !backfill read-order@v2 change-item@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-order",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3306,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 change-price@v2 read-order@v1 !backfill !stop_v1 change-item@v2",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-order",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "change-item",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2403,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 change-price@v2 read-order@v1 !backfill change-item@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-order",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2568,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 change-price@v2 read-order@v1 !backfill change-item@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-order",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "change-item",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2555,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 change-price@v2 read-order@v1 change-item@v1 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-order",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2535,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 change-price@v2 read-order@v1 change-item@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2462,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 change-price@v2 read-order@v2 !backfill !stop_v1 change-item@v2",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "change-item",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2701,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 change-price@v2 read-order@v2 !backfill change-item@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3669,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 change-price@v2 read-order@v2 !backfill change-item@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "change-item",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 4209,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 change-price@v2 read-order@v2 change-item@v1 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2662,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 change-price@v2 read-order@v2 change-item@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2312,
+   "outcome": "complete",
+   "schedule": "!expand change-price@v1 !start_v2 !backfill !stop_v1 read-order@v2 change-item@v2",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-order",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2557,
+   "outcome": "complete",
+   "schedule": "!expand change-price@v1 !start_v2 !backfill read-order@v1 !stop_v1 change-item@v2",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-order",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "change-item",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2550,
+   "outcome": "complete",
+   "schedule": "!expand change-price@v1 !start_v2 !backfill read-order@v1 change-item@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-order",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2283,
+   "outcome": "complete",
+   "schedule": "!expand change-price@v1 !start_v2 !backfill read-order@v1 change-item@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2568,
+   "outcome": "complete",
+   "schedule": "!expand change-price@v1 !start_v2 !backfill read-order@v2 !stop_v1 change-item@v2",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "change-item",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2706,
+   "outcome": "complete",
+   "schedule": "!expand change-price@v1 !start_v2 !backfill read-order@v2 change-item@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2467,
+   "outcome": "complete",
+   "schedule": "!expand change-price@v1 !start_v2 !backfill read-order@v2 change-item@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2643,
+   "outcome": "complete",
+   "schedule": "!expand change-price@v1 !start_v2 read-order@v1 !backfill !stop_v1 change-item@v2",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "change-item",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2552,
+   "outcome": "complete",
+   "schedule": "!expand change-price@v1 !start_v2 read-order@v1 !backfill change-item@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2994,
+   "outcome": "complete",
+   "schedule": "!expand change-price@v1 !start_v2 read-order@v1 !backfill change-item@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3095,
+   "outcome": "complete",
+   "schedule": "!expand change-price@v1 !start_v2 read-order@v1 change-item@v1 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2781,
+   "outcome": "complete",
+   "schedule": "!expand change-price@v1 !start_v2 read-order@v1 change-item@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2974,
+   "outcome": "complete",
+   "schedule": "!expand change-price@v1 !start_v2 read-order@v2 !backfill !stop_v1 change-item@v2",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "change-item",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2749,
+   "outcome": "complete",
+   "schedule": "!expand change-price@v1 !start_v2 read-order@v2 !backfill change-item@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2548,
+   "outcome": "complete",
+   "schedule": "!expand change-price@v1 !start_v2 read-order@v2 !backfill change-item@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2606,
+   "outcome": "complete",
+   "schedule": "!expand change-price@v1 !start_v2 read-order@v2 change-item@v1 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2683,
+   "outcome": "complete",
+   "schedule": "!expand change-price@v1 !start_v2 read-order@v2 change-item@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 4063,
+   "outcome": "complete",
+   "schedule": "!expand change-price@v1 read-order@v1 !start_v2 !backfill !stop_v1 change-item@v2",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "change-item",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2468,
+   "outcome": "complete",
+   "schedule": "!expand change-price@v1 read-order@v1 !start_v2 !backfill change-item@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2810,
+   "outcome": "complete",
+   "schedule": "!expand change-price@v1 read-order@v1 !start_v2 !backfill change-item@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2814,
+   "outcome": "complete",
+   "schedule": "!expand change-price@v1 read-order@v1 !start_v2 change-item@v1 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2574,
+   "outcome": "complete",
+   "schedule": "!expand change-price@v1 read-order@v1 !start_v2 change-item@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2593,
+   "outcome": "complete",
+   "schedule": "!expand change-price@v1 read-order@v1 change-item@v1 !start_v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3677,
+   "outcome": "complete",
+   "schedule": "change-price@v1 !expand !start_v2 !backfill !stop_v1 read-order@v2 change-item@v2",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-order",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3889,
+   "outcome": "complete",
+   "schedule": "change-price@v1 !expand !start_v2 !backfill read-order@v1 !stop_v1 change-item@v2",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-order",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "change-item",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2692,
+   "outcome": "complete",
+   "schedule": "change-price@v1 !expand !start_v2 !backfill read-order@v1 change-item@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-order",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2789,
+   "outcome": "complete",
+   "schedule": "change-price@v1 !expand !start_v2 !backfill read-order@v1 change-item@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2648,
+   "outcome": "complete",
+   "schedule": "change-price@v1 !expand !start_v2 !backfill read-order@v2 !stop_v1 change-item@v2",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "change-item",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2770,
+   "outcome": "complete",
+   "schedule": "change-price@v1 !expand !start_v2 !backfill read-order@v2 change-item@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2758,
+   "outcome": "complete",
+   "schedule": "change-price@v1 !expand !start_v2 !backfill read-order@v2 change-item@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2799,
+   "outcome": "complete",
+   "schedule": "change-price@v1 !expand !start_v2 read-order@v1 !backfill !stop_v1 change-item@v2",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "change-item",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2611,
+   "outcome": "complete",
+   "schedule": "change-price@v1 !expand !start_v2 read-order@v1 !backfill change-item@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2523,
+   "outcome": "complete",
+   "schedule": "change-price@v1 !expand !start_v2 read-order@v1 !backfill change-item@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2594,
+   "outcome": "complete",
+   "schedule": "change-price@v1 !expand !start_v2 read-order@v1 change-item@v1 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2657,
+   "outcome": "complete",
+   "schedule": "change-price@v1 !expand !start_v2 read-order@v1 change-item@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2590,
+   "outcome": "complete",
+   "schedule": "change-price@v1 !expand !start_v2 read-order@v2 !backfill !stop_v1 change-item@v2",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "change-item",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2674,
+   "outcome": "complete",
+   "schedule": "change-price@v1 !expand !start_v2 read-order@v2 !backfill change-item@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2586,
+   "outcome": "complete",
+   "schedule": "change-price@v1 !expand !start_v2 read-order@v2 !backfill change-item@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2535,
+   "outcome": "complete",
+   "schedule": "change-price@v1 !expand !start_v2 read-order@v2 change-item@v1 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2562,
+   "outcome": "complete",
+   "schedule": "change-price@v1 !expand !start_v2 read-order@v2 change-item@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2628,
+   "outcome": "complete",
+   "schedule": "change-price@v1 !expand read-order@v1 !start_v2 !backfill !stop_v1 change-item@v2",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "change-item",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2519,
+   "outcome": "complete",
+   "schedule": "change-price@v1 !expand read-order@v1 !start_v2 !backfill change-item@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2439,
+   "outcome": "complete",
+   "schedule": "change-price@v1 !expand read-order@v1 !start_v2 !backfill change-item@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2987,
+   "outcome": "complete",
+   "schedule": "change-price@v1 !expand read-order@v1 !start_v2 change-item@v1 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2814,
+   "outcome": "complete",
+   "schedule": "change-price@v1 !expand read-order@v1 !start_v2 change-item@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 4608,
+   "outcome": "complete",
+   "schedule": "change-price@v1 !expand read-order@v1 change-item@v1 !start_v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 4554,
+   "outcome": "complete",
+   "schedule": "change-price@v1 read-order@v1 !expand !start_v2 !backfill !stop_v1 change-item@v2",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "change-item",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3647,
+   "outcome": "complete",
+   "schedule": "change-price@v1 read-order@v1 !expand !start_v2 !backfill change-item@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3714,
+   "outcome": "complete",
+   "schedule": "change-price@v1 read-order@v1 !expand !start_v2 !backfill change-item@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2671,
+   "outcome": "complete",
+   "schedule": "change-price@v1 read-order@v1 !expand !start_v2 change-item@v1 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2736,
+   "outcome": "complete",
+   "schedule": "change-price@v1 read-order@v1 !expand !start_v2 change-item@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2475,
+   "outcome": "complete",
+   "schedule": "change-price@v1 read-order@v1 !expand change-item@v1 !start_v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2680,
+   "outcome": "complete",
+   "schedule": "change-price@v1 read-order@v1 change-item@v1 !expand !start_v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2649,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 !backfill !stop_v1 change-price@v1 read-order@v1 change-item@v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2607,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 !backfill change-price@v1 !stop_v1 read-order@v1 change-item@v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3674,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 !backfill change-price@v1 read-order@v1 !stop_v1 change-item@v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3870,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 !backfill change-price@v1 read-order@v1 change-item@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "change-item",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2964,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 !backfill change-price@v1 read-order@v1 change-item@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-order",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2899,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 !backfill change-price@v1 read-order@v2 !stop_v1 change-item@v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-order",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2581,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 !backfill change-price@v1 read-order@v2 change-item@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-order",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "change-item",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2461,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 !backfill change-price@v1 read-order@v2 change-item@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-order",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "change-item",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3964,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 !backfill change-price@v2 !stop_v1 read-order@v1 change-item@v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-order",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "change-item",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 4858,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 !backfill change-price@v2 read-order@v1 !stop_v1 change-item@v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-order",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "change-item",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2721,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 !backfill change-price@v2 read-order@v1 change-item@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-order",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2549,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 !backfill change-price@v2 read-order@v1 change-item@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "change-item",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2603,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 !backfill change-price@v2 read-order@v2 !stop_v1 change-item@v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "change-item",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2566,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 !backfill change-price@v2 read-order@v2 change-item@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2431,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 !backfill change-price@v2 read-order@v2 change-item@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-order",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "change-item",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2620,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 change-price@v1 !backfill !stop_v1 read-order@v1 change-item@v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-order",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "change-item",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2541,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 change-price@v1 !backfill read-order@v1 !stop_v1 change-item@v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-order",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "change-item",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2520,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 change-price@v1 !backfill read-order@v1 change-item@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-order",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2643,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 change-price@v1 !backfill read-order@v1 change-item@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "change-item",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2541,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 change-price@v1 !backfill read-order@v2 !stop_v1 change-item@v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "change-item",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2749,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 change-price@v1 !backfill read-order@v2 change-item@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 4290,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 change-price@v1 !backfill read-order@v2 change-item@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "change-item",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2670,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 change-price@v1 read-order@v1 !backfill !stop_v1 change-item@v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "change-item",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2853,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 change-price@v1 read-order@v1 !backfill change-item@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3094,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 change-price@v1 read-order@v1 !backfill change-item@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2737,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 change-price@v1 read-order@v1 change-item@v1 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2888,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 change-price@v1 read-order@v1 change-item@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "change-item",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2980,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 change-price@v1 read-order@v2 !backfill !stop_v1 change-item@v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "change-item",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2666,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 change-price@v1 read-order@v2 !backfill change-item@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2566,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 change-price@v1 read-order@v2 !backfill change-item@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2630,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 change-price@v1 read-order@v2 change-item@v1 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2702,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 change-price@v1 read-order@v2 change-item@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-order",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "change-item",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2680,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 change-price@v2 !backfill !stop_v1 read-order@v1 change-item@v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-order",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "change-item",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2740,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 change-price@v2 !backfill read-order@v1 !stop_v1 change-item@v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-order",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "change-item",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2718,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 change-price@v2 !backfill read-order@v1 change-item@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-order",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2827,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 change-price@v2 !backfill read-order@v1 change-item@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "change-item",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3136,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 change-price@v2 !backfill read-order@v2 !stop_v1 change-item@v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "change-item",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2981,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 change-price@v2 !backfill read-order@v2 change-item@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2984,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 change-price@v2 !backfill read-order@v2 change-item@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-order",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "change-item",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2551,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 change-price@v2 read-order@v1 !backfill !stop_v1 change-item@v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-order",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "change-item",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2495,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 change-price@v2 read-order@v1 !backfill change-item@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-order",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2611,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 change-price@v2 read-order@v1 !backfill change-item@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-order",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "change-item",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2604,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 change-price@v2 read-order@v1 change-item@v1 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-order",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2586,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 change-price@v2 read-order@v1 change-item@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "change-item",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2527,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 change-price@v2 read-order@v2 !backfill !stop_v1 change-item@v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "change-item",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2610,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 change-price@v2 read-order@v2 !backfill change-item@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2527,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 change-price@v2 read-order@v2 !backfill change-item@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "change-item",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2557,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 change-price@v2 read-order@v2 change-item@v1 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3241,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 change-price@v2 read-order@v2 change-item@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-order",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "change-item",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2597,
+   "outcome": "abort",
+   "schedule": "!expand change-price@v1 !start_v2 !backfill !stop_v1 read-order@v1 change-item@v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-order",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "change-item",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2511,
+   "outcome": "abort",
+   "schedule": "!expand change-price@v1 !start_v2 !backfill read-order@v1 !stop_v1 change-item@v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-order",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "change-item",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2744,
+   "outcome": "abort",
+   "schedule": "!expand change-price@v1 !start_v2 !backfill read-order@v1 change-item@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-order",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2779,
+   "outcome": "abort",
+   "schedule": "!expand change-price@v1 !start_v2 !backfill read-order@v1 change-item@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "change-item",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2618,
+   "outcome": "abort",
+   "schedule": "!expand change-price@v1 !start_v2 !backfill read-order@v2 !stop_v1 change-item@v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "change-item",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2757,
+   "outcome": "abort",
+   "schedule": "!expand change-price@v1 !start_v2 !backfill read-order@v2 change-item@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2585,
+   "outcome": "abort",
+   "schedule": "!expand change-price@v1 !start_v2 !backfill read-order@v2 change-item@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "change-item",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2595,
+   "outcome": "abort",
+   "schedule": "!expand change-price@v1 !start_v2 read-order@v1 !backfill !stop_v1 change-item@v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "change-item",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2604,
+   "outcome": "abort",
+   "schedule": "!expand change-price@v1 !start_v2 read-order@v1 !backfill change-item@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3297,
+   "outcome": "abort",
+   "schedule": "!expand change-price@v1 !start_v2 read-order@v1 !backfill change-item@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2368,
+   "outcome": "abort",
+   "schedule": "!expand change-price@v1 !start_v2 read-order@v1 change-item@v1 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2668,
+   "outcome": "abort",
+   "schedule": "!expand change-price@v1 !start_v2 read-order@v1 change-item@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "change-item",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2499,
+   "outcome": "abort",
+   "schedule": "!expand change-price@v1 !start_v2 read-order@v2 !backfill !stop_v1 change-item@v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "change-item",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2459,
+   "outcome": "abort",
+   "schedule": "!expand change-price@v1 !start_v2 read-order@v2 !backfill change-item@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2553,
+   "outcome": "abort",
+   "schedule": "!expand change-price@v1 !start_v2 read-order@v2 !backfill change-item@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2401,
+   "outcome": "abort",
+   "schedule": "!expand change-price@v1 !start_v2 read-order@v2 change-item@v1 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2646,
+   "outcome": "abort",
+   "schedule": "!expand change-price@v1 !start_v2 read-order@v2 change-item@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "change-item",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2625,
+   "outcome": "abort",
+   "schedule": "!expand change-price@v1 read-order@v1 !start_v2 !backfill !stop_v1 change-item@v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "change-item",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2582,
+   "outcome": "abort",
+   "schedule": "!expand change-price@v1 read-order@v1 !start_v2 !backfill change-item@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 4170,
+   "outcome": "abort",
+   "schedule": "!expand change-price@v1 read-order@v1 !start_v2 !backfill change-item@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 4688,
+   "outcome": "abort",
+   "schedule": "!expand change-price@v1 read-order@v1 !start_v2 change-item@v1 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2478,
+   "outcome": "abort",
+   "schedule": "!expand change-price@v1 read-order@v1 !start_v2 change-item@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2306,
+   "outcome": "abort",
+   "schedule": "!expand change-price@v1 read-order@v1 change-item@v1 !start_v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-order",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "change-item",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2398,
+   "outcome": "abort",
+   "schedule": "change-price@v1 !expand !start_v2 !backfill !stop_v1 read-order@v1 change-item@v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-order",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "change-item",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2535,
+   "outcome": "abort",
+   "schedule": "change-price@v1 !expand !start_v2 !backfill read-order@v1 !stop_v1 change-item@v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-order",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "change-item",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2513,
+   "outcome": "abort",
+   "schedule": "change-price@v1 !expand !start_v2 !backfill read-order@v1 change-item@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-order",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2388,
+   "outcome": "abort",
+   "schedule": "change-price@v1 !expand !start_v2 !backfill read-order@v1 change-item@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "change-item",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3767,
+   "outcome": "abort",
+   "schedule": "change-price@v1 !expand !start_v2 !backfill read-order@v2 !stop_v1 change-item@v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "change-item",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3050,
+   "outcome": "abort",
+   "schedule": "change-price@v1 !expand !start_v2 !backfill read-order@v2 change-item@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2903,
+   "outcome": "abort",
+   "schedule": "change-price@v1 !expand !start_v2 !backfill read-order@v2 change-item@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "change-item",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2734,
+   "outcome": "abort",
+   "schedule": "change-price@v1 !expand !start_v2 read-order@v1 !backfill !stop_v1 change-item@v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "change-item",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2874,
+   "outcome": "abort",
+   "schedule": "change-price@v1 !expand !start_v2 read-order@v1 !backfill change-item@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2916,
+   "outcome": "abort",
+   "schedule": "change-price@v1 !expand !start_v2 read-order@v1 !backfill change-item@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2688,
+   "outcome": "abort",
+   "schedule": "change-price@v1 !expand !start_v2 read-order@v1 change-item@v1 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2675,
+   "outcome": "abort",
+   "schedule": "change-price@v1 !expand !start_v2 read-order@v1 change-item@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "change-item",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2608,
+   "outcome": "abort",
+   "schedule": "change-price@v1 !expand !start_v2 read-order@v2 !backfill !stop_v1 change-item@v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "change-item",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2621,
+   "outcome": "abort",
+   "schedule": "change-price@v1 !expand !start_v2 read-order@v2 !backfill change-item@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2530,
+   "outcome": "abort",
+   "schedule": "change-price@v1 !expand !start_v2 read-order@v2 !backfill change-item@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2631,
+   "outcome": "abort",
+   "schedule": "change-price@v1 !expand !start_v2 read-order@v2 change-item@v1 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2713,
+   "outcome": "abort",
+   "schedule": "change-price@v1 !expand !start_v2 read-order@v2 change-item@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "change-item",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2665,
+   "outcome": "abort",
+   "schedule": "change-price@v1 !expand read-order@v1 !start_v2 !backfill !stop_v1 change-item@v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "change-item",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2521,
+   "outcome": "abort",
+   "schedule": "change-price@v1 !expand read-order@v1 !start_v2 !backfill change-item@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2441,
+   "outcome": "abort",
+   "schedule": "change-price@v1 !expand read-order@v1 !start_v2 !backfill change-item@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2415,
+   "outcome": "abort",
+   "schedule": "change-price@v1 !expand read-order@v1 !start_v2 change-item@v1 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2475,
+   "outcome": "abort",
+   "schedule": "change-price@v1 !expand read-order@v1 !start_v2 change-item@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2643,
+   "outcome": "abort",
+   "schedule": "change-price@v1 !expand read-order@v1 change-item@v1 !start_v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "change-item",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2550,
+   "outcome": "abort",
+   "schedule": "change-price@v1 read-order@v1 !expand !start_v2 !backfill !stop_v1 change-item@v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "change-item",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2528,
+   "outcome": "abort",
+   "schedule": "change-price@v1 read-order@v1 !expand !start_v2 !backfill change-item@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2688,
+   "outcome": "abort",
+   "schedule": "change-price@v1 read-order@v1 !expand !start_v2 !backfill change-item@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2674,
+   "outcome": "abort",
+   "schedule": "change-price@v1 read-order@v1 !expand !start_v2 change-item@v1 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2682,
+   "outcome": "abort",
+   "schedule": "change-price@v1 read-order@v1 !expand !start_v2 change-item@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2591,
+   "outcome": "abort",
+   "schedule": "change-price@v1 read-order@v1 !expand change-item@v1 !start_v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.price",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2670,
+   "outcome": "abort",
+   "schedule": "change-price@v1 read-order@v1 change-item@v1 !expand !start_v2 !backfill !stop_v1",
+   "valid": true
+  }
+ ],
+ "scenario": "price-units-faulty",
+ "schedules": {
+  "complete": true,
+  "coverage": 1.0,
+  "executed": 204,
+  "inconclusive": 0,
+  "legal": 204,
+  "seed": null,
+  "stopped": null,
+  "valid": 204
+ },
+ "seconds": {
+  "first_finding": 91.929009655,
+  "setup": 52.817984327,
+  "total": 520.9839751
+ },
+ "stages": {
+  "clone": {
+   "max": 1096,
+   "median": 150,
+   "p95": 267,
+   "times": 248,
+   "total": 43534
+  },
+  "drop": {
+   "max": 1706,
+   "median": 142,
+   "p95": 760,
+   "times": 248,
+   "total": 51871
+  },
+  "finish": {
+   "max": 13943,
+   "median": 12888,
+   "p95": 12888,
+   "times": 2,
+   "total": 26831
+  },
+  "migrate": {
+   "max": 4628,
+   "median": 544,
+   "p95": 736,
+   "times": 482,
+   "total": 288250
+  },
+  "ready": {
+   "max": 1853,
+   "median": 411,
+   "p95": 519,
+   "times": 486,
+   "total": 204031
+  },
+  "remove": {
+   "max": 490,
+   "median": 173,
+   "p95": 213,
+   "times": 248,
+   "total": 43375
+  },
+  "request": {
+   "max": 250,
+   "median": 12,
+   "p95": 21,
+   "times": 1240,
+   "total": 16840
+  },
+  "session": {
+   "max": 26435,
+   "median": 26193,
+   "p95": 26193,
+   "times": 2,
+   "total": 52628
+  },
+  "start": {
+   "max": 5531,
+   "median": 1,
+   "p95": 4,
+   "times": 486,
+   "total": 21535
+  },
+  "stop": {
+   "max": 426,
+   "median": 163,
+   "p95": 213,
+   "times": 238,
+   "total": 39451
+  },
+  "template": {
+   "max": 7526,
+   "median": 6618,
+   "p95": 7512,
+   "times": 4,
+   "total": 26732
+  }
+ },
+ "tool": "0.1.0",
+ "without_rollout": [],
+ "workers": 2,
+ "fixture": {
+  "scenario": "fixtures/dev/planted/price-units.faulty.yaml",
+  "expected_sha256": "6135c598a1b71aabb4e96e7bc10da7d4191a537d4ac6aa63ac4c756a75cb3a11",
+  "commit": "1cd3fc6",
+  "finished": "2026-12-26T02:52:19+00:00"
+ }
+}

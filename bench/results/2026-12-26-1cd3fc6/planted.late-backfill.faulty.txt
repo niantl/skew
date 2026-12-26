@@ -1,0 +1,122 @@
+INVALID RUN Schedule(Abort): !expand !start_v2 change-note@v2 !backfill !stop_v1 read-order@v1 change-item@v1
+  no answer to 'change-note' within the time limit
+BEHAVIORAL_DIVERGENCE
+  read-order@v2 $.note value refs_agree
+  expected: "call before"
+  actual:   "leave at door"
+  this value was sent by: create-order
+  schedule: Schedule(Complete): !expand !start_v2 change-note@v2 !backfill !stop_v1 read-order@v2 change-item@v2
+  evidence: the same failure in 3 of 3 reruns, and in 7 of 204 schedules
+  In this scenario and schedule, changing the version of 'change-note' to v1 removed the divergence in 3 of 3 runs.
+  In this scenario and schedule, changing the position of 'backfill' removed the divergence in 3 of 3 runs.
+  still there after changing: the position of 'stop_v1'
+  not tested: the version of 'read-order' to v1, because v1 isn't running at this point
+  not tested: the version of 'change-item' to v1, because v1 isn't running at this point
+  not tested: the position of 'expand', because the rollout allows no other position
+  not tested: the position of 'start_v2', because the rollout allows no other position
+  kind: migration or backfill
+  database: 2 rows differ from a run whose rollout ended before the first explored request (shown, not judged)
+    here only  public.orders: {"comment":"leave at door","id":1,"item":"lamp-8","note":"leave at door"}
+    there only public.orders: {"comment":"call before","id":1,"item":"lamp-8","note":"leave at door"}
+BEHAVIORAL_DIVERGENCE (downstream of an earlier divergence)
+  change-item@v2 $.note value refs_agree
+  expected: "call before"
+  actual:   "leave at door"
+  this value was sent by: create-order
+  schedule: Schedule(Complete): !expand !start_v2 change-note@v2 !backfill !stop_v1 read-order@v2 change-item@v2
+  evidence: the same failure in 3 of 3 reruns, and in 13 of 204 schedules
+  In this scenario and schedule, changing the version of 'change-note' to v1 removed the divergence in 3 of 3 runs.
+  In this scenario and schedule, changing the position of 'backfill' removed the divergence in 3 of 3 runs.
+  still there after changing: the position of 'stop_v1'
+  not tested: the version of 'read-order' to v1, because v1 isn't running at this point
+  not tested: the version of 'change-item' to v1, because v1 isn't running at this point
+  not tested: the position of 'expand', because the rollout allows no other position
+  not tested: the position of 'start_v2', because the rollout allows no other position
+  kind: migration or backfill
+  database: 2 rows differ from a run whose rollout ended before the first explored request (shown, not judged)
+    here only  public.orders: {"comment":"leave at door","id":1,"item":"lamp-8","note":"leave at door"}
+    there only public.orders: {"comment":"call before","id":1,"item":"lamp-8","note":"leave at door"}
+BEHAVIORAL_DIVERGENCE (downstream of an earlier divergence)
+  final-read@v2 $.note value refs_agree
+  expected: "call before"
+  actual:   "leave at door"
+  this value was sent by: create-order
+  schedule: Schedule(Complete): !expand !start_v2 change-note@v2 !backfill !stop_v1 read-order@v2 change-item@v2
+  evidence: the same failure in 3 of 3 reruns, and in 17 of 204 schedules
+  In this scenario and schedule, changing the version of 'change-note' to v1 removed the divergence in 3 of 3 runs.
+  In this scenario and schedule, changing the position of 'backfill' removed the divergence in 3 of 3 runs.
+  still there after changing: the position of 'stop_v1'
+  not tested: the version of 'read-order' to v1, because v1 isn't running at this point
+  not tested: the version of 'change-item' to v1, because v1 isn't running at this point
+  not tested: the position of 'expand', because the rollout allows no other position
+  not tested: the position of 'start_v2', because the rollout allows no other position
+  kind: migration or backfill
+  database: 2 rows differ from a run whose rollout ended before the first explored request (shown, not judged)
+    here only  public.orders: {"comment":"leave at door","id":1,"item":"lamp-8","note":"leave at door"}
+    there only public.orders: {"comment":"call before","id":1,"item":"lamp-8","note":"leave at door"}
+BEHAVIORAL_DIVERGENCE
+  read-order@v1 $.note value refs_agree
+  expected: "call before"
+  actual:   "leave at door"
+  this value was sent by: create-order
+  schedule: Schedule(Complete): !expand !start_v2 change-note@v2 !backfill read-order@v1 !stop_v1 change-item@v2
+  evidence: the same failure in 3 of 3 reruns, and in 7 of 204 schedules
+  In this scenario and schedule, changing the version of 'change-note' to v1 removed the divergence in 3 of 3 runs.
+  In this scenario and schedule, changing the position of 'backfill' removed the divergence in 3 of 3 runs.
+  still there after changing: the version of 'read-order' to v2; the position of 'stop_v1'
+  not tested: the version of 'change-item' to v1, because v1 isn't running at this point
+  not tested: the position of 'expand', because the rollout allows no other position
+  not tested: the position of 'start_v2', because the rollout allows no other position
+  kind: migration or backfill
+  database: 2 rows differ from a run whose rollout ended before the first explored request (shown, not judged)
+    here only  public.orders: {"comment":"leave at door","id":1,"item":"lamp-8","note":"leave at door"}
+    there only public.orders: {"comment":"call before","id":1,"item":"lamp-8","note":"leave at door"}
+BEHAVIORAL_DIVERGENCE (downstream of an earlier divergence)
+  change-item@v1 $.note value refs_agree
+  expected: "call before"
+  actual:   "leave at door"
+  this value was sent by: create-order
+  schedule: Schedule(Complete): !expand !start_v2 change-note@v2 !backfill read-order@v1 change-item@v1 !stop_v1
+  evidence: the same failure in 3 of 3 reruns, and in 13 of 204 schedules
+  In this scenario and schedule, changing the version of 'change-note' to v1 removed the divergence in 3 of 3 runs.
+  In this scenario and schedule, changing the position of 'backfill' removed the divergence in 3 of 3 runs.
+  still there after changing: the version of 'read-order' to v2; the version of 'change-item' to v2
+  not tested: the position of 'expand', because the rollout allows no other position
+  not tested: the position of 'start_v2', because the rollout allows no other position
+  not tested: the position of 'stop_v1', because the rollout allows no other position
+  kind: migration or backfill
+  database: 2 rows differ from a run whose rollout ended before the first explored request (shown, not judged)
+    here only  public.orders: {"comment":"leave at door","id":1,"item":"lamp-8","note":"leave at door"}
+    there only public.orders: {"comment":"call before","id":1,"item":"lamp-8","note":"leave at door"}
+BEHAVIORAL_DIVERGENCE (downstream of an earlier divergence)
+  final-read@v1 $.note value refs_agree
+  expected: "call before"
+  actual:   "leave at door"
+  this value was sent by: create-order
+  schedule: Schedule(Abort): !expand !start_v2 change-note@v2 !backfill read-order@v1 !stop_v1 change-item@v1
+  evidence: the same failure in 3 of 3 reruns, and in 16 of 204 schedules
+INCONCLUSIVE (downstream of an earlier divergence)
+  final-read@v1 $.note value refs_agree
+  this value was sent by: create-order
+  note: seen again in only 0 of 3 reruns of this schedule
+  in 1 of 204 schedules
+schedules: 204 of 204 legal ones run (100%), 204 valid, 1 inconclusive; 31 extra runs to confirm and explain
+time: 592 s in total, 50 s of it setup, first finding after 144 s
+full report: .skew/runs/2f3b6006/report.json
+run it again with: skew replay .skew/runs/2f3b6006/finding-1.json
+run it again with: skew replay .skew/runs/2f3b6006/finding-2.json
+run it again with: skew replay .skew/runs/2f3b6006/finding-3.json
+run it again with: skew replay .skew/runs/2f3b6006/finding-4.json
+run it again with: skew replay .skew/runs/2f3b6006/finding-5.json
+run it again with: skew replay .skew/runs/2f3b6006/finding-6.json
+time clone: 246 times, median 154 ms, total 45606 ms
+time drop: 246 times, median 145 ms, total 45725 ms
+time finish: 2 times, median 14395 ms, total 34103 ms
+time migrate: 477 times, median 612 ms, total 314704 ms
+time ready: 482 times, median 415 ms, total 228227 ms
+time remove: 246 times, median 184 ms, total 62718 ms
+time request: 1226 times, median 13 ms, total 18474 ms
+time session: 2 times, median 24014 ms, total 50037 ms
+time start: 482 times, median 1 ms, total 22578 ms
+time stop: 235 times, median 180 ms, total 42951 ms
+time template: 4 times, median 7398 ms, total 27365 ms

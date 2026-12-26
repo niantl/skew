@@ -1,0 +1,66 @@
+BEHAVIORAL_DIVERGENCE
+  move@v2 $.name value refs_agree
+  expected: "Ada Maria Lovelace"
+  actual:   "Ada Maria"
+  schedule: Schedule(Complete): !expand !start_v2 !backfill !stop_v1 move@v2 read-customer@v2 rename@v2
+  evidence: the same failure in 3 of 3 reruns, and in 15 of 204 schedules
+  no single change removed it, so its cause is only suspected
+  still there after changing: the position of 'stop_v1'
+  not tested: the version of 'move' to v1, because v1 isn't running at this point
+  not tested: the version of 'read-customer' to v1, because v1 isn't running at this point
+  not tested: the version of 'rename' to v1, because v1 isn't running at this point
+  not tested: the position of 'expand', because the rollout allows no other position
+  not tested: the position of 'start_v2', because the rollout allows no other position
+  not tested: the position of 'backfill', because the rollout allows no other position
+  kind: migration or backfill
+  database: 0 rows differ from a run whose rollout ended before the first explored request (shown, not judged)
+BEHAVIORAL_DIVERGENCE (downstream of an earlier divergence)
+  read-customer@v2 $.name value refs_agree
+  expected: "Ada Maria Lovelace"
+  actual:   "Ada Maria"
+  schedule: Schedule(Complete): !expand !start_v2 !backfill !stop_v1 move@v2 read-customer@v2 rename@v2
+  evidence: the same failure in 3 of 3 reruns, and in 43 of 204 schedules
+  no single change removed it, so its cause is only suspected
+  still there after changing: the position of 'stop_v1'
+  not tested: the version of 'move' to v1, because v1 isn't running at this point
+  not tested: the version of 'read-customer' to v1, because v1 isn't running at this point
+  not tested: the version of 'rename' to v1, because v1 isn't running at this point
+  not tested: the position of 'expand', because the rollout allows no other position
+  not tested: the position of 'start_v2', because the rollout allows no other position
+  not tested: the position of 'backfill', because the rollout allows no other position
+  kind: migration or backfill
+  database: 0 rows differ from a run whose rollout ended before the first explored request (shown, not judged)
+BEHAVIORAL_DIVERGENCE
+  final-read@v2 $.name value refs_agree
+  expected: "Ada King Noel"
+  actual:   "Ada King"
+  schedule: Schedule(Complete): move@v1 read-customer@v1 rename@v1 !expand !start_v2 !backfill !stop_v1
+  evidence: the same failure in 3 of 3 reruns, and in 1 of 204 schedules
+  In this scenario and schedule, changing the position of 'expand' removed the divergence in 3 of 3 runs.
+  not tested: the version of 'move' to v2, because v2 isn't running at this point
+  not tested: the version of 'read-customer' to v2, because v2 isn't running at this point
+  not tested: the version of 'rename' to v2, because v2 isn't running at this point
+  not tested: the position of 'start_v2', because the rollout allows no other position
+  not tested: the position of 'backfill', because the rollout allows no other position
+  not tested: the position of 'stop_v1', because the rollout allows no other position
+  kind: migration or backfill
+  database: 2 rows differ from a run whose rollout ended before the first explored request (shown, not judged)
+    here only  public.customers: {"city":"Turin","first":"Ada","id":1,"name":"Ada King Noel","rest":"King"}
+    there only public.customers: {"city":"Turin","first":"Ada","id":1,"name":"Ada King Noel","rest":"King Noel"}
+schedules: 204 of 204 legal ones run (100%), 204 valid, 0 inconclusive; 9 extra runs to confirm and explain
+time: 508 s in total, 57 s of it setup, first finding after 99 s
+full report: .skew/runs/b3b3e78b/report.json
+run it again with: skew replay .skew/runs/b3b3e78b/finding-1.json
+run it again with: skew replay .skew/runs/b3b3e78b/finding-2.json
+run it again with: skew replay .skew/runs/b3b3e78b/finding-3.json
+time clone: 224 times, median 161 ms, total 44191 ms
+time drop: 224 times, median 146 ms, total 39022 ms
+time finish: 2 times, median 13568 ms, total 29641 ms
+time migrate: 434 times, median 603 ms, total 291321 ms
+time ready: 438 times, median 414 ms, total 208155 ms
+time remove: 224 times, median 184 ms, total 42513 ms
+time request: 1120 times, median 13 ms, total 16453 ms
+time session: 2 times, median 27263 ms, total 57284 ms
+time start: 438 times, median 1 ms, total 21763 ms
+time stop: 214 times, median 176 ms, total 38316 ms
+time template: 4 times, median 7574 ms, total 28872 ms

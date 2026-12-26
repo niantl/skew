@@ -1,0 +1,1721 @@
+{
+ "blocked": null,
+ "confirmed": [
+  {
+   "attribution": {
+    "labels": [
+     "version_incompatibility",
+     "migration_or_backfill"
+    ],
+    "necessary_in_this_context": [],
+    "not_necessary": [
+     "the position of 'stop_v1'"
+    ],
+    "not_tested": [
+     {
+      "change": "the version of 'edit' to v1",
+      "why": "v1 isn't running at this point"
+     },
+     {
+      "change": "the version of 'view' to v1",
+      "why": "v1 isn't running at this point"
+     },
+     {
+      "change": "the position of 'start_v2'",
+      "why": "the rollout allows no other position"
+     }
+    ],
+    "schedules_without_it": []
+   },
+   "database": [],
+   "finding": {
+    "actual": "<p dir=\"auto\">first text</p>",
+    "class": "BEHAVIORAL_DIVERGENCE",
+    "downstream": false,
+    "expected": "<p dir=\"auto\">second text</p>",
+    "identity": {
+     "kind": "value",
+     "op": "edit",
+     "origin": null,
+     "path": "$.description_html",
+     "pattern": "broke_expected",
+     "version": "v2"
+    },
+    "note": null
+   },
+   "first_schedule": "!start_v2 !stop_v1 edit@v2 view@v2",
+   "outcome": "complete",
+   "reruns": {
+    "of": 3,
+    "same": 3
+   },
+   "schedules": 7
+  },
+  {
+   "attribution": {
+    "labels": [
+     "version_incompatibility",
+     "migration_or_backfill"
+    ],
+    "necessary_in_this_context": [],
+    "not_necessary": [
+     "the position of 'stop_v1'"
+    ],
+    "not_tested": [
+     {
+      "change": "the version of 'edit' to v1",
+      "why": "v1 isn't running at this point"
+     },
+     {
+      "change": "the version of 'view' to v1",
+      "why": "v1 isn't running at this point"
+     },
+     {
+      "change": "the position of 'start_v2'",
+      "why": "the rollout allows no other position"
+     }
+    ],
+    "schedules_without_it": []
+   },
+   "database": [],
+   "finding": {
+    "actual": "<p dir=\"auto\">first text</p>",
+    "class": "BEHAVIORAL_DIVERGENCE",
+    "downstream": true,
+    "expected": "<p dir=\"auto\">second text</p>",
+    "identity": {
+     "kind": "value",
+     "op": "view",
+     "origin": null,
+     "path": "$.description_html",
+     "pattern": "broke_expected",
+     "version": "v2"
+    },
+    "note": null
+   },
+   "first_schedule": "!start_v2 !stop_v1 edit@v2 view@v2",
+   "outcome": "complete",
+   "reruns": {
+    "of": 3,
+    "same": 3
+   },
+   "schedules": 4
+  },
+  {
+   "attribution": {
+    "labels": [
+     "version_incompatibility",
+     "migration_or_backfill"
+    ],
+    "necessary_in_this_context": [],
+    "not_necessary": [
+     "the position of 'stop_v1'"
+    ],
+    "not_tested": [
+     {
+      "change": "the version of 'edit' to v1",
+      "why": "v1 isn't running at this point"
+     },
+     {
+      "change": "the version of 'view' to v1",
+      "why": "v1 isn't running at this point"
+     },
+     {
+      "change": "the position of 'start_v2'",
+      "why": "the rollout allows no other position"
+     }
+    ],
+    "schedules_without_it": []
+   },
+   "database": [],
+   "finding": {
+    "actual": "<p dir=\"auto\">first text</p>",
+    "class": "BEHAVIORAL_DIVERGENCE",
+    "downstream": true,
+    "expected": "<p dir=\"auto\">second text</p>",
+    "identity": {
+     "kind": "value",
+     "op": "final-view",
+     "origin": null,
+     "path": "$.description_html",
+     "pattern": "broke_expected",
+     "version": "v2"
+    },
+    "note": null
+   },
+   "first_schedule": "!start_v2 !stop_v1 edit@v2 view@v2",
+   "outcome": "complete",
+   "reruns": {
+    "of": 3,
+    "same": 3
+   },
+   "schedules": 3
+  },
+  {
+   "attribution": {
+    "labels": [],
+    "necessary_in_this_context": [],
+    "not_necessary": [
+     "the position of 'stop_v1'"
+    ],
+    "not_tested": [
+     {
+      "change": "the version of 'edit' to v1",
+      "why": "v1 isn't running at this point"
+     },
+     {
+      "change": "the version of 'view' to v1",
+      "why": "v1 isn't running at this point"
+     },
+     {
+      "change": "the position of 'start_v2'",
+      "why": "the rollout allows no other position"
+     }
+    ],
+    "schedules_without_it": []
+   },
+   "database": [],
+   "finding": {
+    "actual": [
+     {
+      "id": 1
+     }
+    ],
+    "class": "INVARIANT_VIOLATION",
+    "downstream": false,
+    "expected": null,
+    "identity": {
+     "kind": "invariant",
+     "op": "html-shows-text",
+     "origin": null,
+     "path": "invariant",
+     "pattern": "no_reference",
+     "version": "v2"
+    },
+    "note": "after step 6 of 6"
+   },
+   "first_schedule": "!start_v2 !stop_v1 edit@v2 view@v2",
+   "outcome": "complete",
+   "reruns": {
+    "of": 3,
+    "same": 3
+   },
+   "schedules": 3
+  }
+ ],
+ "exit_code": 1,
+ "format": 1,
+ "invalid_runs": [],
+ "not_judged": [],
+ "other": [
+  {
+   "finding": {
+    "actual": "<p>first text</p>",
+    "class": "EXPECTED_DIFFERENCE",
+    "downstream": false,
+    "expected": "<p dir=\"auto\">first text</p>",
+    "identity": {
+     "kind": "value",
+     "op": "create-issue",
+     "origin": null,
+     "path": "$.description_html",
+     "pattern": "matches_other",
+     "version": "v1"
+    },
+    "note": null
+   },
+   "schedules": 22
+  },
+  {
+   "finding": {
+    "actual": "<p>second text</p>",
+    "class": "EXPECTED_DIFFERENCE",
+    "downstream": false,
+    "expected": "<p dir=\"auto\">second text</p>",
+    "identity": {
+     "kind": "value",
+     "op": "edit",
+     "origin": null,
+     "path": "$.description_html",
+     "pattern": "matches_other",
+     "version": "v1"
+    },
+    "note": null
+   },
+   "schedules": 15
+  },
+  {
+   "finding": {
+    "actual": "<p dir=\"auto\">second text</p>",
+    "class": "EXPECTED_DIFFERENCE",
+    "downstream": false,
+    "expected": "<p>second text</p>",
+    "identity": {
+     "kind": "value",
+     "op": "view",
+     "origin": null,
+     "path": "$.description_html",
+     "pattern": "matches_other",
+     "version": "v2"
+    },
+    "note": null
+   },
+   "schedules": 6
+  },
+  {
+   "finding": {
+    "actual": "<p dir=\"auto\">second text</p>",
+    "class": "EXPECTED_DIFFERENCE",
+    "downstream": false,
+    "expected": "<p>second text</p>",
+    "identity": {
+     "kind": "value",
+     "op": "final-view",
+     "origin": null,
+     "path": "$.description_html",
+     "pattern": "matches_other",
+     "version": "v2"
+    },
+    "note": null
+   },
+   "schedules": 8
+  },
+  {
+   "finding": {
+    "actual": "<p>second text</p>",
+    "class": "EXPECTED_DIFFERENCE",
+    "downstream": false,
+    "expected": "<p dir=\"auto\">second text</p>",
+    "identity": {
+     "kind": "value",
+     "op": "view",
+     "origin": null,
+     "path": "$.description_html",
+     "pattern": "matches_other",
+     "version": "v1"
+    },
+    "note": null
+   },
+   "schedules": 12
+  },
+  {
+   "finding": {
+    "actual": "<p>second text</p>",
+    "class": "EXPECTED_DIFFERENCE",
+    "downstream": false,
+    "expected": "<p dir=\"auto\">second text</p>",
+    "identity": {
+     "kind": "value",
+     "op": "final-view",
+     "origin": null,
+     "path": "$.description_html",
+     "pattern": "matches_other",
+     "version": "v1"
+    },
+    "note": null
+   },
+   "schedules": 11
+  }
+ ],
+ "probes_that_change_data": [],
+ "result": null,
+ "rules": [
+  {
+   "hidden": 0,
+   "kind": "expected",
+   "op": null,
+   "path": "$.description_html",
+   "reason": "V2 renders paragraphs with another attribute, which is why the cache version changed",
+   "used": 700
+  }
+ ],
+ "runs": [
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "create-issue",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "edit",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "broke_expected",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "view",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "broke_expected",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-view",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "broke_expected",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "html-shows-text",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 1665,
+   "outcome": "complete",
+   "schedule": "!start_v2 !stop_v1 edit@v2 view@v2",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "create-issue",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "edit",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "view",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-view",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 1771,
+   "outcome": "complete",
+   "schedule": "!start_v2 edit@v1 !stop_v1 view@v2",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "create-issue",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "edit",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "view",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-view",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 1672,
+   "outcome": "complete",
+   "schedule": "!start_v2 edit@v1 view@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "create-issue",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "edit",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "view",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-view",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 1621,
+   "outcome": "complete",
+   "schedule": "!start_v2 edit@v1 view@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "create-issue",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "edit",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "broke_expected",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "view",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "broke_expected",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-view",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "broke_expected",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "html-shows-text",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 1730,
+   "outcome": "complete",
+   "schedule": "!start_v2 edit@v2 !stop_v1 view@v2",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "create-issue",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "edit",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "broke_expected",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "view",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-view",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 1715,
+   "outcome": "complete",
+   "schedule": "!start_v2 edit@v2 view@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "create-issue",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "edit",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "broke_expected",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "view",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "broke_expected",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-view",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "broke_expected",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "html-shows-text",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 1713,
+   "outcome": "complete",
+   "schedule": "!start_v2 edit@v2 view@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "create-issue",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "edit",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "view",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-view",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 1710,
+   "outcome": "complete",
+   "schedule": "edit@v1 !start_v2 !stop_v1 view@v2",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "create-issue",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "edit",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "view",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-view",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 1662,
+   "outcome": "complete",
+   "schedule": "edit@v1 !start_v2 view@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "create-issue",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "edit",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "view",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-view",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 1723,
+   "outcome": "complete",
+   "schedule": "edit@v1 !start_v2 view@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "create-issue",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "edit",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "view",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-view",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 1889,
+   "outcome": "complete",
+   "schedule": "edit@v1 view@v1 !start_v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "create-issue",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "edit",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "view",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-view",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 1830,
+   "outcome": "abort",
+   "schedule": "!start_v2 !stop_v1 edit@v1 view@v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "create-issue",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "edit",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "view",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-view",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 1828,
+   "outcome": "abort",
+   "schedule": "!start_v2 edit@v1 !stop_v1 view@v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "create-issue",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "edit",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "view",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-view",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 1657,
+   "outcome": "abort",
+   "schedule": "!start_v2 edit@v1 view@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "create-issue",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "edit",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "view",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-view",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 1608,
+   "outcome": "abort",
+   "schedule": "!start_v2 edit@v1 view@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "create-issue",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "edit",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "broke_expected",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "view",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-view",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 1688,
+   "outcome": "abort",
+   "schedule": "!start_v2 edit@v2 !stop_v1 view@v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "create-issue",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "edit",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "broke_expected",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "view",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-view",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 1471,
+   "outcome": "abort",
+   "schedule": "!start_v2 edit@v2 view@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "create-issue",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "edit",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "broke_expected",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "view",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "broke_expected",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-view",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 1602,
+   "outcome": "abort",
+   "schedule": "!start_v2 edit@v2 view@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "create-issue",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "edit",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "view",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-view",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 1554,
+   "outcome": "abort",
+   "schedule": "edit@v1 !start_v2 !stop_v1 view@v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "create-issue",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "edit",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "view",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-view",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 1945,
+   "outcome": "abort",
+   "schedule": "edit@v1 !start_v2 view@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "create-issue",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "edit",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "view",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-view",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 1899,
+   "outcome": "abort",
+   "schedule": "edit@v1 !start_v2 view@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "create-issue",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "edit",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "view",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-view",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 1563,
+   "outcome": "abort",
+   "schedule": "edit@v1 view@v1 !start_v2 !stop_v1",
+   "valid": true
+  }
+ ],
+ "scenario": "markdown-cache",
+ "schedules": {
+  "complete": true,
+  "coverage": 1.0,
+  "executed": 22,
+  "inconclusive": 0,
+  "legal": 22,
+  "seed": null,
+  "stopped": null,
+  "valid": 22
+ },
+ "seconds": {
+  "first_finding": 82.645332287,
+  "setup": 49.298611667,
+  "total": 143.050331523
+ },
+ "stages": {
+  "clone": {
+   "max": 605,
+   "median": 215,
+   "p95": 362,
+   "times": 33,
+   "total": 7853
+  },
+  "drop": {
+   "max": 1502,
+   "median": 134,
+   "p95": 213,
+   "times": 33,
+   "total": 6190
+  },
+  "finish": {
+   "max": 14280,
+   "median": 13926,
+   "p95": 13926,
+   "times": 2,
+   "total": 28206
+  },
+  "ready": {
+   "max": 537,
+   "median": 415,
+   "p95": 519,
+   "times": 59,
+   "total": 25449
+  },
+  "remove": {
+   "max": 311,
+   "median": 184,
+   "p95": 224,
+   "times": 33,
+   "total": 6062
+  },
+  "request": {
+   "max": 41,
+   "median": 14,
+   "p95": 28,
+   "times": 132,
+   "total": 2007
+  },
+  "session": {
+   "max": 25038,
+   "median": 24057,
+   "p95": 24057,
+   "times": 2,
+   "total": 49095
+  },
+  "start": {
+   "max": 5089,
+   "median": 1,
+   "p95": 4263,
+   "times": 59,
+   "total": 19539
+  },
+  "stop": {
+   "max": 328,
+   "median": 181,
+   "p95": 265,
+   "times": 26,
+   "total": 5018
+  },
+  "template": {
+   "max": 7993,
+   "median": 6786,
+   "p95": 7989,
+   "times": 4,
+   "total": 28192
+  }
+ },
+ "tool": "0.1.0",
+ "without_rollout": [],
+ "workers": 2,
+ "fixture": {
+  "scenario": "fixtures/historical/markdown-cache.yaml",
+  "expected_sha256": "c301a403a839a3ad0ba5785c2f47f9a277cb4ad9e035accc6527737b755518bf",
+  "commit": "1cd3fc6",
+  "finished": "2026-12-26T01:00:38+00:00"
+ }
+}

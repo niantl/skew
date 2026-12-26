@@ -1,0 +1,50 @@
+BEHAVIORAL_DIVERGENCE
+  read-address@v2 $.address value refs_agree
+  expected: "22 Updated Road"
+  actual:   "11 Setup Street"
+  this value was sent by: create-customer
+  schedule: Schedule(Complete): !expand !start_v2 !backfill update-address@v1 !stop_v1 read-address@v2
+  evidence: the same failure in 3 of 3 reruns, and in 3 of 60 schedules
+  In this scenario and schedule, changing the version of 'update-address' to v2 removed the divergence in 3 of 3 runs.
+  In this scenario and schedule, changing the position of 'backfill' removed the divergence in 3 of 3 runs.
+  still there after changing: the position of 'stop_v1'
+  not tested: the version of 'read-address' to v1, because v1 isn't running at this point
+  not tested: the position of 'expand', because the rollout allows no other position
+  not tested: the position of 'start_v2', because the rollout allows no other position
+  kind: migration or backfill
+  database: 2 rows differ from a run whose rollout ended before the first explored request (shown, not judged)
+    here only  public.customers: {"address":"22 Updated Road","address_json":{"line":"11 Setup Street"},"id":1,"name":"Ada Q7"}
+    there only public.customers: {"address":"22 Updated Road","address_json":{"line":"22 Updated Road"},"id":1,"name":"Ada Q7"}
+BEHAVIORAL_DIVERGENCE (downstream of an earlier divergence)
+  final-read@v2 $.address value refs_agree
+  expected: "22 Updated Road"
+  actual:   "11 Setup Street"
+  this value was sent by: create-customer
+  schedule: Schedule(Complete): !expand !start_v2 !backfill update-address@v1 !stop_v1 read-address@v2
+  evidence: the same failure in 3 of 3 reruns, and in 3 of 60 schedules
+  In this scenario and schedule, changing the version of 'update-address' to v2 removed the divergence in 3 of 3 runs.
+  In this scenario and schedule, changing the position of 'backfill' removed the divergence in 3 of 3 runs.
+  still there after changing: the position of 'stop_v1'
+  not tested: the version of 'read-address' to v1, because v1 isn't running at this point
+  not tested: the position of 'expand', because the rollout allows no other position
+  not tested: the position of 'start_v2', because the rollout allows no other position
+  kind: migration or backfill
+  database: 2 rows differ from a run whose rollout ended before the first explored request (shown, not judged)
+    here only  public.customers: {"address":"22 Updated Road","address_json":{"line":"11 Setup Street"},"id":1,"name":"Ada Q7"}
+    there only public.customers: {"address":"22 Updated Road","address_json":{"line":"22 Updated Road"},"id":1,"name":"Ada Q7"}
+schedules: 60 of 60 legal ones run (100%), 60 valid, 0 inconclusive; 9 extra runs to confirm and explain
+time: 1327 s in total, 56 s of it setup, first finding after 164 s
+full report: .skew/runs/5e024803/report.json
+run it again with: skew replay .skew/runs/5e024803/finding-1.json
+run it again with: skew replay .skew/runs/5e024803/finding-2.json
+time clone: 80 times, median 272 ms, total 23407 ms
+time drop: 80 times, median 175 ms, total 14448 ms
+time finish: 2 times, median 9962 ms, total 19928 ms
+time migrate: 146 times, median 5952 ms, total 879676 ms
+time ready: 150 times, median 5 ms, total 22337 ms
+time remove: 80 times, median 3981 ms, total 315979 ms
+time request: 320 times, median 14 ms, total 6425 ms
+time session: 2 times, median 27294 ms, total 55868 ms
+time start: 150 times, median 4916 ms, total 737911 ms
+time stop: 70 times, median 2938 ms, total 210105 ms
+time template: 4 times, median 7746 ms, total 32393 ms

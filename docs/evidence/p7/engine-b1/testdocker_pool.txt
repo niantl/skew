@@ -1,0 +1,11 @@
+commit 1cd3fc6, 2026-12-26T00:41:26+00:00, cargo test --test docker_pool
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.11s
+     Running tests/docker_pool.rs (target/debug/build/skew/997014463e642441/out/docker_pool-997014463e642441)
+
+running 2 tests
+test a_broken_worker_does_not_affect_the_others ... ok
+test reuse_and_workers_change_no_answer ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 544.67s
+
+exit code 0

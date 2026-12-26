@@ -1,0 +1,835 @@
+{
+ "blocked": null,
+ "confirmed": [
+  {
+   "attribution": {
+    "labels": [
+     "migration_or_backfill"
+    ],
+    "necessary_in_this_context": [
+     "In this scenario and schedule, changing the version of 'update-address' to v2 removed the divergence in 3 of 3 runs.",
+     "In this scenario and schedule, changing the position of 'backfill' removed the divergence in 3 of 3 runs."
+    ],
+    "not_necessary": [
+     "the position of 'stop_v1'"
+    ],
+    "not_tested": [
+     {
+      "change": "the version of 'read-address' to v1",
+      "why": "v1 isn't running at this point"
+     },
+     {
+      "change": "the position of 'expand'",
+      "why": "the rollout allows no other position"
+     },
+     {
+      "change": "the position of 'start_v2'",
+      "why": "the rollout allows no other position"
+     }
+    ],
+    "schedules_without_it": [
+     "!expand !start_v2 !backfill update-address@v2 !stop_v1 read-address@v2",
+     "!expand !start_v2 update-address@v1 !backfill !stop_v1 read-address@v2"
+    ]
+   },
+   "database": [
+    {
+     "in_failing_run": true,
+     "row": {
+      "address": "22 Updated Road",
+      "address_json": {
+       "line": "11 Setup Street"
+      },
+      "id": 1,
+      "name": "Ada Q7"
+     },
+     "table": "public.customers"
+    },
+    {
+     "in_failing_run": false,
+     "row": {
+      "address": "22 Updated Road",
+      "address_json": {
+       "line": "22 Updated Road"
+      },
+      "id": 1,
+      "name": "Ada Q7"
+     },
+     "table": "public.customers"
+    }
+   ],
+   "finding": {
+    "actual": "11 Setup Street",
+    "class": "BEHAVIORAL_DIVERGENCE",
+    "downstream": false,
+    "expected": "22 Updated Road",
+    "identity": {
+     "kind": "value",
+     "op": "read-address",
+     "origin": "create-customer",
+     "path": "$.address",
+     "pattern": "refs_agree",
+     "version": "v2"
+    },
+    "note": null
+   },
+   "first_schedule": "!expand !start_v2 !backfill update-address@v1 !stop_v1 read-address@v2",
+   "outcome": "complete",
+   "reruns": {
+    "of": 3,
+    "same": 3
+   },
+   "schedules": 3
+  },
+  {
+   "attribution": {
+    "labels": [
+     "migration_or_backfill"
+    ],
+    "necessary_in_this_context": [
+     "In this scenario and schedule, changing the version of 'update-address' to v2 removed the divergence in 3 of 3 runs.",
+     "In this scenario and schedule, changing the position of 'backfill' removed the divergence in 3 of 3 runs."
+    ],
+    "not_necessary": [
+     "the position of 'stop_v1'"
+    ],
+    "not_tested": [
+     {
+      "change": "the version of 'read-address' to v1",
+      "why": "v1 isn't running at this point"
+     },
+     {
+      "change": "the position of 'expand'",
+      "why": "the rollout allows no other position"
+     },
+     {
+      "change": "the position of 'start_v2'",
+      "why": "the rollout allows no other position"
+     }
+    ],
+    "schedules_without_it": [
+     "!expand !start_v2 !backfill update-address@v2 !stop_v1 read-address@v2",
+     "!expand !start_v2 update-address@v1 !backfill !stop_v1 read-address@v2"
+    ]
+   },
+   "database": [
+    {
+     "in_failing_run": true,
+     "row": {
+      "address": "22 Updated Road",
+      "address_json": {
+       "line": "11 Setup Street"
+      },
+      "id": 1,
+      "name": "Ada Q7"
+     },
+     "table": "public.customers"
+    },
+    {
+     "in_failing_run": false,
+     "row": {
+      "address": "22 Updated Road",
+      "address_json": {
+       "line": "22 Updated Road"
+      },
+      "id": 1,
+      "name": "Ada Q7"
+     },
+     "table": "public.customers"
+    }
+   ],
+   "finding": {
+    "actual": "11 Setup Street",
+    "class": "BEHAVIORAL_DIVERGENCE",
+    "downstream": true,
+    "expected": "22 Updated Road",
+    "identity": {
+     "kind": "value",
+     "op": "final-read",
+     "origin": "create-customer",
+     "path": "$.address",
+     "pattern": "refs_agree",
+     "version": "v2"
+    },
+    "note": null
+   },
+   "first_schedule": "!expand !start_v2 !backfill update-address@v1 !stop_v1 read-address@v2",
+   "outcome": "complete",
+   "reruns": {
+    "of": 3,
+    "same": 3
+   },
+   "schedules": 3
+  }
+ ],
+ "exit_code": 1,
+ "format": 1,
+ "invalid_runs": [],
+ "not_judged": [],
+ "other": [],
+ "probes_that_change_data": [],
+ "result": null,
+ "rules": [],
+ "runs": [
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 33710,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 !backfill !stop_v1 update-address@v2 read-address@v2",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-address",
+      "origin": "create-customer",
+      "path": "$.address",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": "create-customer",
+      "path": "$.address",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 34207,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 !backfill update-address@v1 !stop_v1 read-address@v2",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": "create-customer",
+      "path": "$.address",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 32295,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 !backfill update-address@v1 read-address@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-address",
+      "origin": "create-customer",
+      "path": "$.address",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": "create-customer",
+      "path": "$.address",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 31350,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 !backfill update-address@v1 read-address@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 29382,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 !backfill update-address@v2 !stop_v1 read-address@v2",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 29368,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 !backfill update-address@v2 read-address@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 30769,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 !backfill update-address@v2 read-address@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 30909,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 update-address@v1 !backfill !stop_v1 read-address@v2",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 30222,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 update-address@v1 !backfill read-address@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 30173,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 update-address@v1 !backfill read-address@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 31153,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 update-address@v1 read-address@v1 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 30960,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 update-address@v1 read-address@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 28737,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 update-address@v2 !backfill !stop_v1 read-address@v2",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 28865,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 update-address@v2 !backfill read-address@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 31817,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 update-address@v2 !backfill read-address@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 31707,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 update-address@v2 read-address@v1 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 28668,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 update-address@v2 read-address@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 28745,
+   "outcome": "complete",
+   "schedule": "!expand update-address@v1 !start_v2 !backfill !stop_v1 read-address@v2",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 31964,
+   "outcome": "complete",
+   "schedule": "!expand update-address@v1 !start_v2 !backfill read-address@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 31990,
+   "outcome": "complete",
+   "schedule": "!expand update-address@v1 !start_v2 !backfill read-address@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 32314,
+   "outcome": "complete",
+   "schedule": "!expand update-address@v1 !start_v2 read-address@v1 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 37365,
+   "outcome": "complete",
+   "schedule": "!expand update-address@v1 !start_v2 read-address@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 33713,
+   "outcome": "complete",
+   "schedule": "!expand update-address@v1 read-address@v1 !start_v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 33472,
+   "outcome": "complete",
+   "schedule": "update-address@v1 !expand !start_v2 !backfill !stop_v1 read-address@v2",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 31795,
+   "outcome": "complete",
+   "schedule": "update-address@v1 !expand !start_v2 !backfill read-address@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 31823,
+   "outcome": "complete",
+   "schedule": "update-address@v1 !expand !start_v2 !backfill read-address@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 31629,
+   "outcome": "complete",
+   "schedule": "update-address@v1 !expand !start_v2 read-address@v1 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 32030,
+   "outcome": "complete",
+   "schedule": "update-address@v1 !expand !start_v2 read-address@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 29744,
+   "outcome": "complete",
+   "schedule": "update-address@v1 !expand read-address@v1 !start_v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 30111,
+   "outcome": "complete",
+   "schedule": "update-address@v1 read-address@v1 !expand !start_v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 28730,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 !backfill !stop_v1 update-address@v1 read-address@v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 28294,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 !backfill update-address@v1 !stop_v1 read-address@v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 30484,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 !backfill update-address@v1 read-address@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-address",
+      "origin": "create-customer",
+      "path": "$.address",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 29837,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 !backfill update-address@v1 read-address@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 28665,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 !backfill update-address@v2 !stop_v1 read-address@v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 30705,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 !backfill update-address@v2 read-address@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 30934,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 !backfill update-address@v2 read-address@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 28218,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 update-address@v1 !backfill !stop_v1 read-address@v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 29300,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 update-address@v1 !backfill read-address@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 32954,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 update-address@v1 !backfill read-address@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 30701,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 update-address@v1 read-address@v1 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 32374,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 update-address@v1 read-address@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 29079,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 update-address@v2 !backfill !stop_v1 read-address@v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 29303,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 update-address@v2 !backfill read-address@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 30158,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 update-address@v2 !backfill read-address@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 30810,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 update-address@v2 read-address@v1 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 29158,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 update-address@v2 read-address@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 28866,
+   "outcome": "abort",
+   "schedule": "!expand update-address@v1 !start_v2 !backfill !stop_v1 read-address@v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 31420,
+   "outcome": "abort",
+   "schedule": "!expand update-address@v1 !start_v2 !backfill read-address@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 30357,
+   "outcome": "abort",
+   "schedule": "!expand update-address@v1 !start_v2 !backfill read-address@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 29905,
+   "outcome": "abort",
+   "schedule": "!expand update-address@v1 !start_v2 read-address@v1 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 30073,
+   "outcome": "abort",
+   "schedule": "!expand update-address@v1 !start_v2 read-address@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 30940,
+   "outcome": "abort",
+   "schedule": "!expand update-address@v1 read-address@v1 !start_v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 30329,
+   "outcome": "abort",
+   "schedule": "update-address@v1 !expand !start_v2 !backfill !stop_v1 read-address@v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 29564,
+   "outcome": "abort",
+   "schedule": "update-address@v1 !expand !start_v2 !backfill read-address@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 29761,
+   "outcome": "abort",
+   "schedule": "update-address@v1 !expand !start_v2 !backfill read-address@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 30378,
+   "outcome": "abort",
+   "schedule": "update-address@v1 !expand !start_v2 read-address@v1 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 30588,
+   "outcome": "abort",
+   "schedule": "update-address@v1 !expand !start_v2 read-address@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 30897,
+   "outcome": "abort",
+   "schedule": "update-address@v1 !expand read-address@v1 !start_v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 28158,
+   "outcome": "abort",
+   "schedule": "update-address@v1 read-address@v1 !expand !start_v2 !backfill !stop_v1",
+   "valid": true
+  }
+ ],
+ "scenario": "address-faulty",
+ "schedules": {
+  "complete": true,
+  "coverage": 1.0,
+  "executed": 60,
+  "inconclusive": 0,
+  "legal": 60,
+  "seed": null,
+  "stopped": null,
+  "valid": 60
+ },
+ "seconds": {
+  "first_finding": 163.871822387,
+  "setup": 56.052086886,
+  "total": 1326.865831668
+ },
+ "stages": {
+  "clone": {
+   "max": 594,
+   "median": 272,
+   "p95": 454,
+   "times": 80,
+   "total": 23407
+  },
+  "drop": {
+   "max": 412,
+   "median": 175,
+   "p95": 245,
+   "times": 80,
+   "total": 14448
+  },
+  "finish": {
+   "max": 9966,
+   "median": 9962,
+   "p95": 9962,
+   "times": 2,
+   "total": 19928
+  },
+  "migrate": {
+   "max": 10792,
+   "median": 5952,
+   "p95": 7551,
+   "times": 146,
+   "total": 879676
+  },
+  "ready": {
+   "max": 2678,
+   "median": 5,
+   "p95": 645,
+   "times": 150,
+   "total": 22337
+  },
+  "remove": {
+   "max": 6603,
+   "median": 3981,
+   "p95": 4964,
+   "times": 80,
+   "total": 315979
+  },
+  "request": {
+   "max": 485,
+   "median": 14,
+   "p95": 39,
+   "times": 320,
+   "total": 6425
+  },
+  "session": {
+   "max": 28574,
+   "median": 27294,
+   "p95": 27294,
+   "times": 2,
+   "total": 55868
+  },
+  "start": {
+   "max": 7845,
+   "median": 4916,
+   "p95": 6202,
+   "times": 150,
+   "total": 737911
+  },
+  "stop": {
+   "max": 4415,
+   "median": 2938,
+   "p95": 3844,
+   "times": 70,
+   "total": 210105
+  },
+  "template": {
+   "max": 9196,
+   "median": 7746,
+   "p95": 8973,
+   "times": 4,
+   "total": 32393
+  }
+ },
+ "tool": "0.1.0",
+ "without_rollout": [],
+ "workers": 2,
+ "fixture": {
+  "scenario": "fixtures/dev/address/faulty.yaml",
+  "expected_sha256": "89a9978113ee63e40c4aeac3bc60ee0d15d38934081469a6e8a7ceb017062482",
+  "commit": "1cd3fc6",
+  "finished": "2026-12-26T01:42:13+00:00"
+ }
+}

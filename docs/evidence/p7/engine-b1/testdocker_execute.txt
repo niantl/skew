@@ -1,0 +1,14 @@
+commit 1cd3fc6, 2026-12-26T00:03:39+00:00, cargo test --test docker_execute
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.32s
+     Running tests/docker_execute.rs (target/debug/build/skew/4ffaa82ec58a9191/out/docker_execute-4ffaa82ec58a9191)
+
+running 5 tests
+test a_probe_that_changes_data_must_be_declared ... ok
+test app_that_migrates_on_startup_is_rejected ... ok
+test invariants_never_pass_by_accident ... ok
+test plans_are_repeatable_and_leave_nothing_running ... ok
+test support_services_are_new_in_every_schedule ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 485.17s
+
+exit code 0

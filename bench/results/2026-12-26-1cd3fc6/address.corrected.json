@@ -1,0 +1,598 @@
+{
+ "blocked": null,
+ "confirmed": [],
+ "exit_code": 0,
+ "format": 1,
+ "invalid_runs": [],
+ "not_judged": [],
+ "other": [],
+ "probes_that_change_data": [],
+ "result": "NO_VIOLATION_FOUND",
+ "rules": [],
+ "runs": [
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 31768,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 !backfill !stop_v1 update-address@v2 read-address@v2",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 31258,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 !backfill update-address@v1 !stop_v1 read-address@v2",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 31788,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 !backfill update-address@v1 read-address@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 31592,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 !backfill update-address@v1 read-address@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 33696,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 !backfill update-address@v2 !stop_v1 read-address@v2",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 33623,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 !backfill update-address@v2 read-address@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 32336,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 !backfill update-address@v2 read-address@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 32385,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 update-address@v1 !backfill !stop_v1 read-address@v2",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 34483,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 update-address@v1 !backfill read-address@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 34659,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 update-address@v1 !backfill read-address@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 31603,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 update-address@v1 read-address@v1 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 30383,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 update-address@v1 read-address@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 30370,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 update-address@v2 !backfill !stop_v1 read-address@v2",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 30291,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 update-address@v2 !backfill read-address@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 33271,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 update-address@v2 !backfill read-address@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 31718,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 update-address@v2 read-address@v1 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 30976,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 update-address@v2 read-address@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 29422,
+   "outcome": "complete",
+   "schedule": "!expand update-address@v1 !start_v2 !backfill !stop_v1 read-address@v2",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 31704,
+   "outcome": "complete",
+   "schedule": "!expand update-address@v1 !start_v2 !backfill read-address@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 31702,
+   "outcome": "complete",
+   "schedule": "!expand update-address@v1 !start_v2 !backfill read-address@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 36975,
+   "outcome": "complete",
+   "schedule": "!expand update-address@v1 !start_v2 read-address@v1 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 29510,
+   "outcome": "complete",
+   "schedule": "!expand update-address@v1 !start_v2 read-address@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 33146,
+   "outcome": "complete",
+   "schedule": "!expand update-address@v1 read-address@v1 !start_v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 31306,
+   "outcome": "complete",
+   "schedule": "update-address@v1 !expand !start_v2 !backfill !stop_v1 read-address@v2",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 29776,
+   "outcome": "complete",
+   "schedule": "update-address@v1 !expand !start_v2 !backfill read-address@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 30094,
+   "outcome": "complete",
+   "schedule": "update-address@v1 !expand !start_v2 !backfill read-address@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 31717,
+   "outcome": "complete",
+   "schedule": "update-address@v1 !expand !start_v2 read-address@v1 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 31462,
+   "outcome": "complete",
+   "schedule": "update-address@v1 !expand !start_v2 read-address@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 30027,
+   "outcome": "complete",
+   "schedule": "update-address@v1 !expand read-address@v1 !start_v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 29832,
+   "outcome": "complete",
+   "schedule": "update-address@v1 read-address@v1 !expand !start_v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 29547,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 !backfill !stop_v1 update-address@v1 read-address@v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 29630,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 !backfill update-address@v1 !stop_v1 read-address@v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 30159,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 !backfill update-address@v1 read-address@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 31001,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 !backfill update-address@v1 read-address@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 33614,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 !backfill update-address@v2 !stop_v1 read-address@v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 32661,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 !backfill update-address@v2 read-address@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 31073,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 !backfill update-address@v2 read-address@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 36160,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 update-address@v1 !backfill !stop_v1 read-address@v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 31187,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 update-address@v1 !backfill read-address@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 29645,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 update-address@v1 !backfill read-address@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 29157,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 update-address@v1 read-address@v1 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 30789,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 update-address@v1 read-address@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 33149,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 update-address@v2 !backfill !stop_v1 read-address@v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 29069,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 update-address@v2 !backfill read-address@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 29218,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 update-address@v2 !backfill read-address@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 29244,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 update-address@v2 read-address@v1 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 29060,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 update-address@v2 read-address@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 30016,
+   "outcome": "abort",
+   "schedule": "!expand update-address@v1 !start_v2 !backfill !stop_v1 read-address@v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 30454,
+   "outcome": "abort",
+   "schedule": "!expand update-address@v1 !start_v2 !backfill read-address@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 31564,
+   "outcome": "abort",
+   "schedule": "!expand update-address@v1 !start_v2 !backfill read-address@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 43430,
+   "outcome": "abort",
+   "schedule": "!expand update-address@v1 !start_v2 read-address@v1 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 40453,
+   "outcome": "abort",
+   "schedule": "!expand update-address@v1 !start_v2 read-address@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 32985,
+   "outcome": "abort",
+   "schedule": "!expand update-address@v1 read-address@v1 !start_v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 33162,
+   "outcome": "abort",
+   "schedule": "update-address@v1 !expand !start_v2 !backfill !stop_v1 read-address@v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 30042,
+   "outcome": "abort",
+   "schedule": "update-address@v1 !expand !start_v2 !backfill read-address@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 29254,
+   "outcome": "abort",
+   "schedule": "update-address@v1 !expand !start_v2 !backfill read-address@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 30359,
+   "outcome": "abort",
+   "schedule": "update-address@v1 !expand !start_v2 read-address@v1 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 30790,
+   "outcome": "abort",
+   "schedule": "update-address@v1 !expand !start_v2 read-address@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 28724,
+   "outcome": "abort",
+   "schedule": "update-address@v1 !expand read-address@v1 !start_v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 26768,
+   "outcome": "abort",
+   "schedule": "update-address@v1 read-address@v1 !expand !start_v2 !backfill !stop_v1",
+   "valid": true
+  }
+ ],
+ "scenario": "address-corrected",
+ "schedules": {
+  "complete": true,
+  "coverage": 1.0,
+  "executed": 60,
+  "inconclusive": 0,
+  "legal": 60,
+  "seed": null,
+  "stopped": null,
+  "valid": 60
+ },
+ "seconds": {
+  "first_finding": null,
+  "setup": 52.473793329,
+  "total": 1101.587343677
+ },
+ "stages": {
+  "clone": {
+   "max": 957,
+   "median": 300,
+   "p95": 558,
+   "times": 68,
+   "total": 23025
+  },
+  "drop": {
+   "max": 807,
+   "median": 173,
+   "p95": 301,
+   "times": 68,
+   "total": 13147
+  },
+  "finish": {
+   "max": 10457,
+   "median": 10184,
+   "p95": 10184,
+   "times": 2,
+   "total": 20641
+  },
+  "migrate": {
+   "max": 12426,
+   "median": 5926,
+   "p95": 8070,
+   "times": 122,
+   "total": 763169
+  },
+  "ready": {
+   "max": 2141,
+   "median": 5,
+   "p95": 926,
+   "times": 129,
+   "total": 21284
+  },
+  "remove": {
+   "max": 7098,
+   "median": 4115,
+   "p95": 4924,
+   "times": 68,
+   "total": 281943
+  },
+  "request": {
+   "max": 1255,
+   "median": 14,
+   "p95": 36,
+   "times": 272,
+   "total": 6666
+  },
+  "session": {
+   "max": 26615,
+   "median": 25687,
+   "p95": 25687,
+   "times": 2,
+   "total": 52302
+  },
+  "start": {
+   "max": 11269,
+   "median": 5237,
+   "p95": 6667,
+   "times": 129,
+   "total": 687549
+  },
+  "stop": {
+   "max": 4147,
+   "median": 2933,
+   "p95": 3883,
+   "times": 61,
+   "total": 185123
+  },
+  "template": {
+   "max": 8882,
+   "median": 8480,
+   "p95": 8765,
+   "times": 4,
+   "total": 32628
+  }
+ },
+ "tool": "0.1.0",
+ "without_rollout": [],
+ "workers": 2,
+ "fixture": {
+  "scenario": "fixtures/dev/address/corrected.yaml",
+  "expected_sha256": "89a9978113ee63e40c4aeac3bc60ee0d15d38934081469a6e8a7ceb017062482",
+  "commit": "1cd3fc6",
+  "finished": "2026-12-26T01:19:31+00:00"
+ }
+}

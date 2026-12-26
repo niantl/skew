@@ -1,0 +1,100 @@
+BEHAVIORAL_DIVERGENCE
+  edit@v2 $.description_html value broke_expected
+  expected: "<p dir=\"auto\">second text</p>"
+  actual:   "<p dir=\"auto\">first text</p>"
+  schedule: Schedule(Complete): !start_v2 !stop_v1 edit@v2 view@v2
+  evidence: the same failure in 3 of 3 reruns, and in 7 of 22 schedules
+  no single change removed it, so its cause is only suspected
+  still there after changing: the position of 'stop_v1'
+  not tested: the version of 'edit' to v1, because v1 isn't running at this point
+  not tested: the version of 'view' to v1, because v1 isn't running at this point
+  not tested: the position of 'start_v2', because the rollout allows no other position
+  kind: version incompatibility, migration or backfill
+  database: 0 rows differ from a run whose rollout ended before the first explored request (shown, not judged)
+BEHAVIORAL_DIVERGENCE (downstream of an earlier divergence)
+  view@v2 $.description_html value broke_expected
+  expected: "<p dir=\"auto\">second text</p>"
+  actual:   "<p dir=\"auto\">first text</p>"
+  schedule: Schedule(Complete): !start_v2 !stop_v1 edit@v2 view@v2
+  evidence: the same failure in 3 of 3 reruns, and in 4 of 22 schedules
+  no single change removed it, so its cause is only suspected
+  still there after changing: the position of 'stop_v1'
+  not tested: the version of 'edit' to v1, because v1 isn't running at this point
+  not tested: the version of 'view' to v1, because v1 isn't running at this point
+  not tested: the position of 'start_v2', because the rollout allows no other position
+  kind: version incompatibility, migration or backfill
+  database: 0 rows differ from a run whose rollout ended before the first explored request (shown, not judged)
+BEHAVIORAL_DIVERGENCE (downstream of an earlier divergence)
+  final-view@v2 $.description_html value broke_expected
+  expected: "<p dir=\"auto\">second text</p>"
+  actual:   "<p dir=\"auto\">first text</p>"
+  schedule: Schedule(Complete): !start_v2 !stop_v1 edit@v2 view@v2
+  evidence: the same failure in 3 of 3 reruns, and in 3 of 22 schedules
+  no single change removed it, so its cause is only suspected
+  still there after changing: the position of 'stop_v1'
+  not tested: the version of 'edit' to v1, because v1 isn't running at this point
+  not tested: the version of 'view' to v1, because v1 isn't running at this point
+  not tested: the position of 'start_v2', because the rollout allows no other position
+  kind: version incompatibility, migration or backfill
+  database: 0 rows differ from a run whose rollout ended before the first explored request (shown, not judged)
+INVARIANT_VIOLATION
+  html-shows-text@v2 invariant invariant no_reference
+  expected: nothing
+  actual:   [{"id":1}]
+  note: after step 6 of 6
+  schedule: Schedule(Complete): !start_v2 !stop_v1 edit@v2 view@v2
+  evidence: the same failure in 3 of 3 reruns, and in 3 of 22 schedules
+  no single change removed it, so its cause is only suspected
+  still there after changing: the position of 'stop_v1'
+  not tested: the version of 'edit' to v1, because v1 isn't running at this point
+  not tested: the version of 'view' to v1, because v1 isn't running at this point
+  not tested: the position of 'start_v2', because the rollout allows no other position
+  database: 0 rows differ from a run whose rollout ended before the first explored request (shown, not judged)
+EXPECTED_DIFFERENCE
+  create-issue@v1 $.description_html value matches_other
+  expected: "<p dir=\"auto\">first text</p>"
+  actual:   "<p>first text</p>"
+  in 22 of 22 schedules
+EXPECTED_DIFFERENCE
+  edit@v1 $.description_html value matches_other
+  expected: "<p dir=\"auto\">second text</p>"
+  actual:   "<p>second text</p>"
+  in 15 of 22 schedules
+EXPECTED_DIFFERENCE
+  view@v2 $.description_html value matches_other
+  expected: "<p>second text</p>"
+  actual:   "<p dir=\"auto\">second text</p>"
+  in 6 of 22 schedules
+EXPECTED_DIFFERENCE
+  final-view@v2 $.description_html value matches_other
+  expected: "<p>second text</p>"
+  actual:   "<p dir=\"auto\">second text</p>"
+  in 8 of 22 schedules
+EXPECTED_DIFFERENCE
+  view@v1 $.description_html value matches_other
+  expected: "<p dir=\"auto\">second text</p>"
+  actual:   "<p>second text</p>"
+  in 12 of 22 schedules
+EXPECTED_DIFFERENCE
+  final-view@v1 $.description_html value matches_other
+  expected: "<p dir=\"auto\">second text</p>"
+  actual:   "<p>second text</p>"
+  in 11 of 22 schedules
+rule expected for * $.description_html (V2 renders paragraphs with another attribute, which is why the cache version changed): used 700 times, hid 0 differences
+schedules: 22 of 22 legal ones run (100%), 22 valid, 0 inconclusive; 3 extra runs to confirm and explain
+time: 143 s in total, 49 s of it setup, first finding after 83 s
+full report: .skew/runs/80157a7f/report.json
+run it again with: skew replay .skew/runs/80157a7f/finding-1.json
+run it again with: skew replay .skew/runs/80157a7f/finding-2.json
+run it again with: skew replay .skew/runs/80157a7f/finding-3.json
+run it again with: skew replay .skew/runs/80157a7f/finding-4.json
+time clone: 33 times, median 215 ms, total 7853 ms
+time drop: 33 times, median 134 ms, total 6190 ms
+time finish: 2 times, median 13926 ms, total 28206 ms
+time ready: 59 times, median 415 ms, total 25449 ms
+time remove: 33 times, median 184 ms, total 6062 ms
+time request: 132 times, median 14 ms, total 2007 ms
+time session: 2 times, median 24057 ms, total 49095 ms
+time start: 59 times, median 1 ms, total 19539 ms
+time stop: 26 times, median 181 ms, total 5018 ms
+time template: 4 times, median 6786 ms, total 28192 ms

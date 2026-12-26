@@ -1,0 +1,104 @@
+BEHAVIORAL_DIVERGENCE
+  read-order@v2 $.price value refs_agree
+  expected: 15
+  actual:   0
+  schedule: Schedule(Complete): !expand !start_v2 !backfill change-price@v1 !stop_v1 read-order@v2 change-item@v2
+  evidence: the same failure in 3 of 3 reruns, and in 7 of 204 schedules
+  In this scenario and schedule, changing the version of 'change-price' to v2 removed the divergence in 3 of 3 runs.
+  In this scenario and schedule, changing the position of 'backfill' removed the divergence in 3 of 3 runs.
+  still there after changing: the position of 'stop_v1'
+  not tested: the version of 'read-order' to v1, because v1 isn't running at this point
+  not tested: the version of 'change-item' to v1, because v1 isn't running at this point
+  not tested: the position of 'expand', because the rollout allows no other position
+  not tested: the position of 'start_v2', because the rollout allows no other position
+  kind: migration or backfill
+  database: 2 rows differ from a run whose rollout ended before the first explored request (shown, not judged)
+    here only  public.orders: {"id":1,"item":"lamp-8","price":15,"unit":"cent"}
+    there only public.orders: {"id":1,"item":"lamp-8","price":1500,"unit":"cent"}
+BEHAVIORAL_DIVERGENCE (downstream of an earlier divergence)
+  change-item@v2 $.price value refs_agree
+  expected: 15
+  actual:   0
+  schedule: Schedule(Complete): !expand !start_v2 !backfill change-price@v1 !stop_v1 read-order@v2 change-item@v2
+  evidence: the same failure in 3 of 3 reruns, and in 7 of 204 schedules
+  In this scenario and schedule, changing the version of 'change-price' to v2 removed the divergence in 3 of 3 runs.
+  In this scenario and schedule, changing the position of 'backfill' removed the divergence in 3 of 3 runs.
+  still there after changing: the position of 'stop_v1'
+  not tested: the version of 'read-order' to v1, because v1 isn't running at this point
+  not tested: the version of 'change-item' to v1, because v1 isn't running at this point
+  not tested: the position of 'expand', because the rollout allows no other position
+  not tested: the position of 'start_v2', because the rollout allows no other position
+  kind: migration or backfill
+  database: 2 rows differ from a run whose rollout ended before the first explored request (shown, not judged)
+    here only  public.orders: {"id":1,"item":"lamp-8","price":15,"unit":"cent"}
+    there only public.orders: {"id":1,"item":"lamp-8","price":1500,"unit":"cent"}
+BEHAVIORAL_DIVERGENCE (downstream of an earlier divergence)
+  final-read@v2 $.price value refs_agree
+  expected: 15
+  actual:   0
+  schedule: Schedule(Complete): !expand !start_v2 !backfill change-price@v1 !stop_v1 read-order@v2 change-item@v2
+  evidence: the same failure in 3 of 3 reruns, and in 7 of 204 schedules
+  In this scenario and schedule, changing the version of 'change-price' to v2 removed the divergence in 3 of 3 runs.
+  In this scenario and schedule, changing the position of 'backfill' removed the divergence in 3 of 3 runs.
+  still there after changing: the position of 'stop_v1'
+  not tested: the version of 'read-order' to v1, because v1 isn't running at this point
+  not tested: the version of 'change-item' to v1, because v1 isn't running at this point
+  not tested: the position of 'expand', because the rollout allows no other position
+  not tested: the position of 'start_v2', because the rollout allows no other position
+  kind: migration or backfill
+  database: 2 rows differ from a run whose rollout ended before the first explored request (shown, not judged)
+    here only  public.orders: {"id":1,"item":"lamp-8","price":15,"unit":"cent"}
+    there only public.orders: {"id":1,"item":"lamp-8","price":1500,"unit":"cent"}
+BEHAVIORAL_DIVERGENCE
+  read-order@v1 $.price value refs_agree
+  expected: 15
+  actual:   1500
+  schedule: Schedule(Complete): !expand !start_v2 !backfill change-price@v2 read-order@v1 !stop_v1 change-item@v2
+  evidence: the same failure in 3 of 3 reruns, and in 45 of 204 schedules
+  In this scenario and schedule, changing the version of 'change-price' to v1 removed the divergence in 3 of 3 runs.
+  In this scenario and schedule, changing the version of 'read-order' to v2 removed the divergence in 3 of 3 runs.
+  still there after changing: the position of 'backfill'; the position of 'stop_v1'
+  not tested: the version of 'change-item' to v1, because v1 isn't running at this point
+  not tested: the position of 'expand', because the rollout allows no other position
+  not tested: the position of 'start_v2', because the rollout allows no other position
+  database: 0 rows differ from a run whose rollout ended before the first explored request (shown, not judged)
+BEHAVIORAL_DIVERGENCE (downstream of an earlier divergence)
+  change-item@v1 $.price value refs_agree
+  expected: 15
+  actual:   1500
+  schedule: Schedule(Complete): !expand !start_v2 !backfill change-price@v2 read-order@v1 change-item@v1 !stop_v1
+  evidence: the same failure in 3 of 3 reruns, and in 72 of 204 schedules
+  In this scenario and schedule, changing the version of 'change-price' to v1 removed the divergence in 3 of 3 runs.
+  In this scenario and schedule, changing the version of 'change-item' to v2 removed the divergence in 3 of 3 runs.
+  still there after changing: the version of 'read-order' to v2; the position of 'backfill'
+  not tested: the position of 'expand', because the rollout allows no other position
+  not tested: the position of 'start_v2', because the rollout allows no other position
+  not tested: the position of 'stop_v1', because the rollout allows no other position
+  kind: mixed-version coexistence
+  database: 0 rows differ from a run whose rollout ended before the first explored request (shown, not judged)
+BEHAVIORAL_DIVERGENCE (downstream of an earlier divergence)
+  final-read@v1 $.price value refs_agree
+  expected: 15
+  actual:   1500
+  schedule: Schedule(Abort): !expand !start_v2 !backfill change-price@v2 !stop_v1 read-order@v1 change-item@v1
+  evidence: the same failure in 3 of 3 reruns, and in 94 of 204 schedules
+schedules: 204 of 204 legal ones run (100%), 204 valid, 0 inconclusive; 33 extra runs to confirm and explain
+time: 521 s in total, 53 s of it setup, first finding after 92 s
+full report: .skew/runs/e8884b27/report.json
+run it again with: skew replay .skew/runs/e8884b27/finding-1.json
+run it again with: skew replay .skew/runs/e8884b27/finding-2.json
+run it again with: skew replay .skew/runs/e8884b27/finding-3.json
+run it again with: skew replay .skew/runs/e8884b27/finding-4.json
+run it again with: skew replay .skew/runs/e8884b27/finding-5.json
+run it again with: skew replay .skew/runs/e8884b27/finding-6.json
+time clone: 248 times, median 150 ms, total 43534 ms
+time drop: 248 times, median 142 ms, total 51871 ms
+time finish: 2 times, median 12888 ms, total 26831 ms
+time migrate: 482 times, median 544 ms, total 288250 ms
+time ready: 486 times, median 411 ms, total 204031 ms
+time remove: 248 times, median 173 ms, total 43375 ms
+time request: 1240 times, median 12 ms, total 16840 ms
+time session: 2 times, median 26193 ms, total 52628 ms
+time start: 486 times, median 1 ms, total 21535 ms
+time stop: 238 times, median 163 ms, total 39451 ms
+time template: 4 times, median 6618 ms, total 26732 ms

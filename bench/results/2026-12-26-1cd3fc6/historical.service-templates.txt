@@ -1,0 +1,137 @@
+BEHAVIORAL_DIVERGENCE
+  services-of-second@v2 $.services[*] extra refs_agree
+  expected: nothing
+  actual:   "slack"
+  this value was sent by: create-template
+  schedule: Schedule(Complete): !rename !start_v2 !stop_v1 create-first@v2 !cleanup create-second@v2
+  evidence: the same failure in 3 of 3 reruns, and in 6 of 44 schedules
+  In this scenario and schedule, changing the position of 'cleanup' removed the divergence in 3 of 3 runs.
+  still there after changing: the position of 'stop_v1'
+  not tested: the version of 'create-first' to v1, because v1 isn't running at this point
+  not tested: the version of 'create-second' to v1, because v1 isn't running at this point
+  not tested: the position of 'rename', because the rollout allows no other position
+  not tested: the position of 'start_v2', because the rollout allows no other position
+  kind: migration or backfill
+  database: 3 rows differ from a run whose rollout ended before the first explored request (shown, not judged)
+    here only  public.services: {"active":true,"id":2,"instance":true,"project_id":1,"type":"slack"}
+    here only  public.services: {"active":true,"id":4,"instance":false,"project_id":2,"type":"slack"}
+    there only public.services: {"active":true,"id":2,"instance":false,"project_id":1,"type":"slack"}
+INVARIANT_VIOLATION
+  one-service-each@v2 invariant invariant no_reference
+  expected: nothing
+  actual:   [{"project_id":2,"type":"slack"}]
+  note: after step 9 of 9
+  schedule: Schedule(Complete): !rename !start_v2 !stop_v1 create-first@v2 !cleanup create-second@v2
+  evidence: the same failure in 3 of 3 reruns, and in 6 of 44 schedules
+  In this scenario and schedule, changing the position of 'cleanup' removed the divergence in 3 of 3 runs.
+  still there after changing: the position of 'stop_v1'
+  not tested: the version of 'create-first' to v1, because v1 isn't running at this point
+  not tested: the version of 'create-second' to v1, because v1 isn't running at this point
+  not tested: the position of 'rename', because the rollout allows no other position
+  not tested: the position of 'start_v2', because the rollout allows no other position
+  kind: migration or backfill
+  database: 3 rows differ from a run whose rollout ended before the first explored request (shown, not judged)
+    here only  public.services: {"active":true,"id":2,"instance":true,"project_id":1,"type":"slack"}
+    here only  public.services: {"active":true,"id":4,"instance":false,"project_id":2,"type":"slack"}
+    there only public.services: {"active":true,"id":2,"instance":false,"project_id":1,"type":"slack"}
+BEHAVIORAL_DIVERGENCE
+  create-first@v1 status status refs_agree
+  expected: 201
+  actual:   500
+  schedule: Schedule(Abort): !rename !start_v2 !stop_v1 !cleanup create-first@v1 create-second@v1
+  evidence: the same failure in 3 of 3 reruns, and in 1 of 44 schedules
+  In this scenario and schedule, changing the position of 'cleanup' removed the divergence in 3 of 3 runs.
+  not tested: the version of 'create-first' to v2, because v2 isn't running at this point
+  not tested: the version of 'create-second' to v2, because v2 isn't running at this point
+  not tested: the position of 'rename', because the rollout allows no other position
+  not tested: the position of 'start_v2', because the rollout allows no other position
+  not tested: the position of 'stop_v1', because the rollout allows no other position
+  not tested: the outcome from abort to complete, because v1 can't serve the last operations if the rollout completes
+  kind: migration or backfill
+  database: 4 rows differ from a run whose rollout ended before the first explored request (shown, not judged)
+    there only public.projects: {"id":1,"name":"first"}
+    there only public.projects: {"id":2,"name":"second"}
+    there only public.services: {"active":true,"id":2,"instance":false,"project_id":1,"type":"slack"}
+    there only public.services: {"active":true,"id":3,"instance":false,"project_id":2,"type":"slack"}
+BEHAVIORAL_DIVERGENCE (downstream of an earlier divergence)
+  create-second@v1 status status refs_agree
+  expected: 201
+  actual:   500
+  schedule: Schedule(Abort): !rename !start_v2 !stop_v1 !cleanup create-first@v1 create-second@v1
+  evidence: the same failure in 3 of 3 reruns, and in 6 of 44 schedules
+  In this scenario and schedule, changing the position of 'cleanup' removed the divergence in 3 of 3 runs.
+  not tested: the version of 'create-first' to v2, because v2 isn't running at this point
+  not tested: the version of 'create-second' to v2, because v2 isn't running at this point
+  not tested: the position of 'rename', because the rollout allows no other position
+  not tested: the position of 'start_v2', because the rollout allows no other position
+  not tested: the position of 'stop_v1', because the rollout allows no other position
+  not tested: the outcome from abort to complete, because v1 can't serve the last operations if the rollout completes
+  kind: migration or backfill
+  database: 4 rows differ from a run whose rollout ended before the first explored request (shown, not judged)
+    there only public.projects: {"id":1,"name":"first"}
+    there only public.projects: {"id":2,"name":"second"}
+    there only public.services: {"active":true,"id":2,"instance":false,"project_id":1,"type":"slack"}
+    there only public.services: {"active":true,"id":3,"instance":false,"project_id":2,"type":"slack"}
+BEHAVIORAL_DIVERGENCE (downstream of an earlier divergence)
+  services-of-first@v1 status missing refs_agree
+  expected: 200
+  actual:   "not executed: no value for 'first'"
+  note: not executed, because an earlier operation didn't return a value it needs
+  schedule: Schedule(Abort): !rename !start_v2 !stop_v1 !cleanup create-first@v1 create-second@v1
+  evidence: the same failure in 3 of 3 reruns, and in 1 of 44 schedules
+  In this scenario and schedule, changing the position of 'cleanup' removed the divergence in 3 of 3 runs.
+  not tested: the version of 'create-first' to v2, because v2 isn't running at this point
+  not tested: the version of 'create-second' to v2, because v2 isn't running at this point
+  not tested: the position of 'rename', because the rollout allows no other position
+  not tested: the position of 'start_v2', because the rollout allows no other position
+  not tested: the position of 'stop_v1', because the rollout allows no other position
+  not tested: the outcome from abort to complete, because v1 can't serve the last operations if the rollout completes
+  kind: migration or backfill
+  database: 4 rows differ from a run whose rollout ended before the first explored request (shown, not judged)
+    there only public.projects: {"id":1,"name":"first"}
+    there only public.projects: {"id":2,"name":"second"}
+    there only public.services: {"active":true,"id":2,"instance":false,"project_id":1,"type":"slack"}
+    there only public.services: {"active":true,"id":3,"instance":false,"project_id":2,"type":"slack"}
+BEHAVIORAL_DIVERGENCE (downstream of an earlier divergence)
+  services-of-second@v1 status missing refs_agree
+  expected: 200
+  actual:   "not executed: no value for 'second'"
+  note: not executed, because an earlier operation didn't return a value it needs
+  schedule: Schedule(Abort): !rename !start_v2 !stop_v1 !cleanup create-first@v1 create-second@v1
+  evidence: the same failure in 3 of 3 reruns, and in 6 of 44 schedules
+BEHAVIORAL_DIVERGENCE
+  services-of-second@v1 $.services[*] extra refs_agree
+  expected: nothing
+  actual:   "slack"
+  this value was sent by: create-template
+  schedule: Schedule(Abort): !rename !start_v2 create-first@v2 !stop_v1 create-second@v1 !cleanup
+  evidence: the same failure in 3 of 3 reruns, and in 3 of 44 schedules
+INVARIANT_VIOLATION
+  one-service-each@v1 invariant invariant no_reference
+  expected: nothing
+  actual:   [{"project_id":2,"type":"slack"}]
+  note: after step 9 of 9
+  schedule: Schedule(Abort): !rename !start_v2 create-first@v2 !stop_v1 create-second@v1 !cleanup
+  evidence: the same failure in 3 of 3 reruns, and in 3 of 44 schedules
+schedules: 44 of 44 legal ones run (100%), 44 valid, 0 inconclusive; 18 extra runs to confirm and explain
+time: 253 s in total, 56 s of it setup, first finding after 96 s
+full report: .skew/runs/fc8ab3ef/report.json
+run it again with: skew replay .skew/runs/fc8ab3ef/finding-1.json
+run it again with: skew replay .skew/runs/fc8ab3ef/finding-2.json
+run it again with: skew replay .skew/runs/fc8ab3ef/finding-3.json
+run it again with: skew replay .skew/runs/fc8ab3ef/finding-4.json
+run it again with: skew replay .skew/runs/fc8ab3ef/finding-5.json
+run it again with: skew replay .skew/runs/fc8ab3ef/finding-6.json
+run it again with: skew replay .skew/runs/fc8ab3ef/finding-7.json
+run it again with: skew replay .skew/runs/fc8ab3ef/finding-8.json
+time clone: 73 times, median 181 ms, total 15397 ms
+time drop: 73 times, median 150 ms, total 15059 ms
+time finish: 2 times, median 12713 ms, total 26657 ms
+time migrate: 129 times, median 620 ms, total 81266 ms
+time ready: 136 times, median 413 ms, total 60864 ms
+time remove: 73 times, median 184 ms, total 13797 ms
+time request: 365 times, median 13 ms, total 5070 ms
+time session: 2 times, median 26231 ms, total 55984 ms
+time start: 136 times, median 1 ms, total 23065 ms
+time stop: 63 times, median 176 ms, total 11651 ms
+time template: 4 times, median 8079 ms, total 30628 ms

@@ -1,0 +1,464 @@
+{
+ "blocked": null,
+ "confirmed": [
+  {
+   "attribution": {
+    "labels": [
+     "mixed_version_coexistence"
+    ],
+    "necessary_in_this_context": [
+     "In this scenario and schedule, changing the version of 'push-commit' to v1 removed the divergence in 3 of 3 runs.",
+     "In this scenario and schedule, changing the version of 'runner-requests-job' to v2 removed the divergence in 3 of 3 runs."
+    ],
+    "not_necessary": [],
+    "not_tested": [
+     {
+      "change": "the position of 'start_v2'",
+      "why": "the rollout allows no other position"
+     },
+     {
+      "change": "the position of 'stop_v1'",
+      "why": "the rollout allows no other position"
+     }
+    ],
+    "schedules_without_it": [
+     "!start_v2 push-commit@v1 runner-requests-job@v1 !stop_v1",
+     "!start_v2 push-commit@v2 runner-requests-job@v2 !stop_v1"
+    ]
+   },
+   "database": [],
+   "finding": {
+    "actual": "{\"total\": 9, \"number\": 9}",
+    "class": "BEHAVIORAL_DIVERGENCE",
+    "downstream": false,
+    "expected": "9",
+    "identity": {
+     "kind": "value",
+     "op": "runner-requests-job",
+     "origin": null,
+     "path": "$.CI_NODE_TOTAL",
+     "pattern": "refs_agree",
+     "version": "v1"
+    },
+    "note": null
+   },
+   "first_schedule": "!start_v2 push-commit@v2 runner-requests-job@v1 !stop_v1",
+   "outcome": "complete",
+   "reruns": {
+    "of": 3,
+    "same": 3
+   },
+   "schedules": 3
+  },
+  {
+   "attribution": {
+    "labels": [],
+    "necessary_in_this_context": [
+     "In this scenario and schedule, changing the version of 'push-commit' to v1 removed the divergence in 3 of 3 runs."
+    ],
+    "not_necessary": [
+     "the position of 'stop_v1'"
+    ],
+    "not_tested": [
+     {
+      "change": "the version of 'runner-requests-job' to v2",
+      "why": "v2 isn't running at this point"
+     },
+     {
+      "change": "the position of 'start_v2'",
+      "why": "the rollout allows no other position"
+     },
+     {
+      "change": "the outcome from abort to complete",
+      "why": "v1 can't serve the last operations if the rollout completes"
+     }
+    ],
+    "schedules_without_it": [
+     "!start_v2 push-commit@v1 !stop_v1 runner-requests-job@v1"
+    ]
+   },
+   "database": [],
+   "finding": {
+    "actual": "{\"total\": 9, \"number\": 9}",
+    "class": "BEHAVIORAL_DIVERGENCE",
+    "downstream": true,
+    "expected": "9",
+    "identity": {
+     "kind": "value",
+     "op": "final-variables",
+     "origin": null,
+     "path": "$.CI_NODE_TOTAL",
+     "pattern": "refs_agree",
+     "version": "v1"
+    },
+    "note": null
+   },
+   "first_schedule": "!start_v2 push-commit@v2 !stop_v1 runner-requests-job@v1",
+   "outcome": "abort",
+   "reruns": {
+    "of": 3,
+    "same": 3
+   },
+   "schedules": 3
+  }
+ ],
+ "exit_code": 1,
+ "format": 1,
+ "invalid_runs": [],
+ "not_judged": [],
+ "other": [],
+ "probes_that_change_data": [],
+ "result": null,
+ "rules": [],
+ "runs": [
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 1668,
+   "outcome": "complete",
+   "schedule": "!start_v2 !stop_v1 push-commit@v2 runner-requests-job@v2",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 1653,
+   "outcome": "complete",
+   "schedule": "!start_v2 push-commit@v1 !stop_v1 runner-requests-job@v2",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 1765,
+   "outcome": "complete",
+   "schedule": "!start_v2 push-commit@v1 runner-requests-job@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 1799,
+   "outcome": "complete",
+   "schedule": "!start_v2 push-commit@v1 runner-requests-job@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 1542,
+   "outcome": "complete",
+   "schedule": "!start_v2 push-commit@v2 !stop_v1 runner-requests-job@v2",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "runner-requests-job",
+      "origin": null,
+      "path": "$.CI_NODE_TOTAL",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 1636,
+   "outcome": "complete",
+   "schedule": "!start_v2 push-commit@v2 runner-requests-job@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 1617,
+   "outcome": "complete",
+   "schedule": "!start_v2 push-commit@v2 runner-requests-job@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 1610,
+   "outcome": "complete",
+   "schedule": "push-commit@v1 !start_v2 !stop_v1 runner-requests-job@v2",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 1557,
+   "outcome": "complete",
+   "schedule": "push-commit@v1 !start_v2 runner-requests-job@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 1514,
+   "outcome": "complete",
+   "schedule": "push-commit@v1 !start_v2 runner-requests-job@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 1520,
+   "outcome": "complete",
+   "schedule": "push-commit@v1 runner-requests-job@v1 !start_v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 1533,
+   "outcome": "abort",
+   "schedule": "!start_v2 !stop_v1 push-commit@v1 runner-requests-job@v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 1576,
+   "outcome": "abort",
+   "schedule": "!start_v2 push-commit@v1 !stop_v1 runner-requests-job@v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 1616,
+   "outcome": "abort",
+   "schedule": "!start_v2 push-commit@v1 runner-requests-job@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2261,
+   "outcome": "abort",
+   "schedule": "!start_v2 push-commit@v1 runner-requests-job@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "runner-requests-job",
+      "origin": null,
+      "path": "$.CI_NODE_TOTAL",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-variables",
+      "origin": null,
+      "path": "$.CI_NODE_TOTAL",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 1999,
+   "outcome": "abort",
+   "schedule": "!start_v2 push-commit@v2 !stop_v1 runner-requests-job@v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "runner-requests-job",
+      "origin": null,
+      "path": "$.CI_NODE_TOTAL",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-variables",
+      "origin": null,
+      "path": "$.CI_NODE_TOTAL",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 1717,
+   "outcome": "abort",
+   "schedule": "!start_v2 push-commit@v2 runner-requests-job@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-variables",
+      "origin": null,
+      "path": "$.CI_NODE_TOTAL",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 1595,
+   "outcome": "abort",
+   "schedule": "!start_v2 push-commit@v2 runner-requests-job@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 1562,
+   "outcome": "abort",
+   "schedule": "push-commit@v1 !start_v2 !stop_v1 runner-requests-job@v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 1831,
+   "outcome": "abort",
+   "schedule": "push-commit@v1 !start_v2 runner-requests-job@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 1865,
+   "outcome": "abort",
+   "schedule": "push-commit@v1 !start_v2 runner-requests-job@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 1490,
+   "outcome": "abort",
+   "schedule": "push-commit@v1 runner-requests-job@v1 !start_v2 !stop_v1",
+   "valid": true
+  }
+ ],
+ "scenario": "parallel-builds",
+ "schedules": {
+  "complete": true,
+  "coverage": 1.0,
+  "executed": 22,
+  "inconclusive": 0,
+  "legal": 22,
+  "seed": null,
+  "stopped": null,
+  "valid": 22
+ },
+ "seconds": {
+  "first_finding": 95.500297912,
+  "setup": 57.989677616,
+  "total": 166.065982216
+ },
+ "stages": {
+  "clone": {
+   "max": 641,
+   "median": 172,
+   "p95": 317,
+   "times": 45,
+   "total": 9093
+  },
+  "drop": {
+   "max": 2128,
+   "median": 146,
+   "p95": 195,
+   "times": 45,
+   "total": 9723
+  },
+  "finish": {
+   "max": 15912,
+   "median": 14217,
+   "p95": 14217,
+   "times": 2,
+   "total": 30129
+  },
+  "ready": {
+   "max": 1040,
+   "median": 414,
+   "p95": 539,
+   "times": 83,
+   "total": 36527
+  },
+  "remove": {
+   "max": 324,
+   "median": 185,
+   "p95": 223,
+   "times": 45,
+   "total": 8466
+  },
+  "request": {
+   "max": 34,
+   "median": 12,
+   "p95": 20,
+   "times": 135,
+   "total": 1848
+  },
+  "session": {
+   "max": 29329,
+   "median": 28464,
+   "p95": 28464,
+   "times": 2,
+   "total": 57793
+  },
+  "start": {
+   "max": 5639,
+   "median": 1,
+   "p95": 5,
+   "times": 83,
+   "total": 20108
+  },
+  "stop": {
+   "max": 269,
+   "median": 183,
+   "p95": 216,
+   "times": 38,
+   "total": 6980
+  },
+  "template": {
+   "max": 7205,
+   "median": 6744,
+   "p95": 7197,
+   "times": 4,
+   "total": 26543
+  }
+ },
+ "tool": "0.1.0",
+ "without_rollout": [],
+ "workers": 2,
+ "fixture": {
+  "scenario": "fixtures/historical/parallel-builds.yaml",
+  "expected_sha256": "35f2563ee75dcac22307cb03751a3194753eaee562320fa758e671918d7103e1",
+  "commit": "1cd3fc6",
+  "finished": "2026-12-26T00:58:11+00:00"
+ }
+}

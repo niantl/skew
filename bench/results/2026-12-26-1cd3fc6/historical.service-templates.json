@@ -1,0 +1,1446 @@
+{
+ "blocked": null,
+ "confirmed": [
+  {
+   "attribution": {
+    "labels": [
+     "migration_or_backfill"
+    ],
+    "necessary_in_this_context": [
+     "In this scenario and schedule, changing the position of 'cleanup' removed the divergence in 3 of 3 runs."
+    ],
+    "not_necessary": [
+     "the position of 'stop_v1'"
+    ],
+    "not_tested": [
+     {
+      "change": "the version of 'create-first' to v1",
+      "why": "v1 isn't running at this point"
+     },
+     {
+      "change": "the version of 'create-second' to v1",
+      "why": "v1 isn't running at this point"
+     },
+     {
+      "change": "the position of 'rename'",
+      "why": "the rollout allows no other position"
+     },
+     {
+      "change": "the position of 'start_v2'",
+      "why": "the rollout allows no other position"
+     }
+    ],
+    "schedules_without_it": [
+     "!rename !start_v2 !stop_v1 !cleanup create-first@v2 create-second@v2"
+    ]
+   },
+   "database": [
+    {
+     "in_failing_run": true,
+     "row": {
+      "active": true,
+      "id": 2,
+      "instance": true,
+      "project_id": 1,
+      "type": "slack"
+     },
+     "table": "public.services"
+    },
+    {
+     "in_failing_run": true,
+     "row": {
+      "active": true,
+      "id": 4,
+      "instance": false,
+      "project_id": 2,
+      "type": "slack"
+     },
+     "table": "public.services"
+    },
+    {
+     "in_failing_run": false,
+     "row": {
+      "active": true,
+      "id": 2,
+      "instance": false,
+      "project_id": 1,
+      "type": "slack"
+     },
+     "table": "public.services"
+    }
+   ],
+   "finding": {
+    "actual": "slack",
+    "class": "BEHAVIORAL_DIVERGENCE",
+    "downstream": false,
+    "expected": null,
+    "identity": {
+     "kind": "extra",
+     "op": "services-of-second",
+     "origin": "create-template",
+     "path": "$.services[*]",
+     "pattern": "refs_agree",
+     "version": "v2"
+    },
+    "note": null
+   },
+   "first_schedule": "!rename !start_v2 !stop_v1 create-first@v2 !cleanup create-second@v2",
+   "outcome": "complete",
+   "reruns": {
+    "of": 3,
+    "same": 3
+   },
+   "schedules": 6
+  },
+  {
+   "attribution": {
+    "labels": [
+     "migration_or_backfill"
+    ],
+    "necessary_in_this_context": [
+     "In this scenario and schedule, changing the position of 'cleanup' removed the divergence in 3 of 3 runs."
+    ],
+    "not_necessary": [
+     "the position of 'stop_v1'"
+    ],
+    "not_tested": [
+     {
+      "change": "the version of 'create-first' to v1",
+      "why": "v1 isn't running at this point"
+     },
+     {
+      "change": "the version of 'create-second' to v1",
+      "why": "v1 isn't running at this point"
+     },
+     {
+      "change": "the position of 'rename'",
+      "why": "the rollout allows no other position"
+     },
+     {
+      "change": "the position of 'start_v2'",
+      "why": "the rollout allows no other position"
+     }
+    ],
+    "schedules_without_it": [
+     "!rename !start_v2 !stop_v1 !cleanup create-first@v2 create-second@v2"
+    ]
+   },
+   "database": [
+    {
+     "in_failing_run": true,
+     "row": {
+      "active": true,
+      "id": 2,
+      "instance": true,
+      "project_id": 1,
+      "type": "slack"
+     },
+     "table": "public.services"
+    },
+    {
+     "in_failing_run": true,
+     "row": {
+      "active": true,
+      "id": 4,
+      "instance": false,
+      "project_id": 2,
+      "type": "slack"
+     },
+     "table": "public.services"
+    },
+    {
+     "in_failing_run": false,
+     "row": {
+      "active": true,
+      "id": 2,
+      "instance": false,
+      "project_id": 1,
+      "type": "slack"
+     },
+     "table": "public.services"
+    }
+   ],
+   "finding": {
+    "actual": [
+     {
+      "project_id": 2,
+      "type": "slack"
+     }
+    ],
+    "class": "INVARIANT_VIOLATION",
+    "downstream": false,
+    "expected": null,
+    "identity": {
+     "kind": "invariant",
+     "op": "one-service-each",
+     "origin": null,
+     "path": "invariant",
+     "pattern": "no_reference",
+     "version": "v2"
+    },
+    "note": "after step 9 of 9"
+   },
+   "first_schedule": "!rename !start_v2 !stop_v1 create-first@v2 !cleanup create-second@v2",
+   "outcome": "complete",
+   "reruns": {
+    "of": 3,
+    "same": 3
+   },
+   "schedules": 6
+  },
+  {
+   "attribution": {
+    "labels": [
+     "migration_or_backfill"
+    ],
+    "necessary_in_this_context": [
+     "In this scenario and schedule, changing the position of 'cleanup' removed the divergence in 3 of 3 runs."
+    ],
+    "not_necessary": [],
+    "not_tested": [
+     {
+      "change": "the version of 'create-first' to v2",
+      "why": "v2 isn't running at this point"
+     },
+     {
+      "change": "the version of 'create-second' to v2",
+      "why": "v2 isn't running at this point"
+     },
+     {
+      "change": "the position of 'rename'",
+      "why": "the rollout allows no other position"
+     },
+     {
+      "change": "the position of 'start_v2'",
+      "why": "the rollout allows no other position"
+     },
+     {
+      "change": "the position of 'stop_v1'",
+      "why": "the rollout allows no other position"
+     },
+     {
+      "change": "the outcome from abort to complete",
+      "why": "v1 can't serve the last operations if the rollout completes"
+     }
+    ],
+    "schedules_without_it": [
+     "!rename !start_v2 !stop_v1 create-first@v1 !cleanup create-second@v1"
+    ]
+   },
+   "database": [
+    {
+     "in_failing_run": false,
+     "row": {
+      "id": 1,
+      "name": "first"
+     },
+     "table": "public.projects"
+    },
+    {
+     "in_failing_run": false,
+     "row": {
+      "id": 2,
+      "name": "second"
+     },
+     "table": "public.projects"
+    },
+    {
+     "in_failing_run": false,
+     "row": {
+      "active": true,
+      "id": 2,
+      "instance": false,
+      "project_id": 1,
+      "type": "slack"
+     },
+     "table": "public.services"
+    },
+    {
+     "in_failing_run": false,
+     "row": {
+      "active": true,
+      "id": 3,
+      "instance": false,
+      "project_id": 2,
+      "type": "slack"
+     },
+     "table": "public.services"
+    }
+   ],
+   "finding": {
+    "actual": 500,
+    "class": "BEHAVIORAL_DIVERGENCE",
+    "downstream": false,
+    "expected": 201,
+    "identity": {
+     "kind": "status",
+     "op": "create-first",
+     "origin": null,
+     "path": "status",
+     "pattern": "refs_agree",
+     "version": "v1"
+    },
+    "note": null
+   },
+   "first_schedule": "!rename !start_v2 !stop_v1 !cleanup create-first@v1 create-second@v1",
+   "outcome": "abort",
+   "reruns": {
+    "of": 3,
+    "same": 3
+   },
+   "schedules": 1
+  },
+  {
+   "attribution": {
+    "labels": [
+     "migration_or_backfill"
+    ],
+    "necessary_in_this_context": [
+     "In this scenario and schedule, changing the position of 'cleanup' removed the divergence in 3 of 3 runs."
+    ],
+    "not_necessary": [],
+    "not_tested": [
+     {
+      "change": "the version of 'create-first' to v2",
+      "why": "v2 isn't running at this point"
+     },
+     {
+      "change": "the version of 'create-second' to v2",
+      "why": "v2 isn't running at this point"
+     },
+     {
+      "change": "the position of 'rename'",
+      "why": "the rollout allows no other position"
+     },
+     {
+      "change": "the position of 'start_v2'",
+      "why": "the rollout allows no other position"
+     },
+     {
+      "change": "the position of 'stop_v1'",
+      "why": "the rollout allows no other position"
+     },
+     {
+      "change": "the outcome from abort to complete",
+      "why": "v1 can't serve the last operations if the rollout completes"
+     }
+    ],
+    "schedules_without_it": [
+     "!rename !start_v2 !stop_v1 create-first@v1 create-second@v1 !cleanup"
+    ]
+   },
+   "database": [
+    {
+     "in_failing_run": false,
+     "row": {
+      "id": 1,
+      "name": "first"
+     },
+     "table": "public.projects"
+    },
+    {
+     "in_failing_run": false,
+     "row": {
+      "id": 2,
+      "name": "second"
+     },
+     "table": "public.projects"
+    },
+    {
+     "in_failing_run": false,
+     "row": {
+      "active": true,
+      "id": 2,
+      "instance": false,
+      "project_id": 1,
+      "type": "slack"
+     },
+     "table": "public.services"
+    },
+    {
+     "in_failing_run": false,
+     "row": {
+      "active": true,
+      "id": 3,
+      "instance": false,
+      "project_id": 2,
+      "type": "slack"
+     },
+     "table": "public.services"
+    }
+   ],
+   "finding": {
+    "actual": 500,
+    "class": "BEHAVIORAL_DIVERGENCE",
+    "downstream": true,
+    "expected": 201,
+    "identity": {
+     "kind": "status",
+     "op": "create-second",
+     "origin": null,
+     "path": "status",
+     "pattern": "refs_agree",
+     "version": "v1"
+    },
+    "note": null
+   },
+   "first_schedule": "!rename !start_v2 !stop_v1 !cleanup create-first@v1 create-second@v1",
+   "outcome": "abort",
+   "reruns": {
+    "of": 3,
+    "same": 3
+   },
+   "schedules": 6
+  },
+  {
+   "attribution": {
+    "labels": [
+     "migration_or_backfill"
+    ],
+    "necessary_in_this_context": [
+     "In this scenario and schedule, changing the position of 'cleanup' removed the divergence in 3 of 3 runs."
+    ],
+    "not_necessary": [],
+    "not_tested": [
+     {
+      "change": "the version of 'create-first' to v2",
+      "why": "v2 isn't running at this point"
+     },
+     {
+      "change": "the version of 'create-second' to v2",
+      "why": "v2 isn't running at this point"
+     },
+     {
+      "change": "the position of 'rename'",
+      "why": "the rollout allows no other position"
+     },
+     {
+      "change": "the position of 'start_v2'",
+      "why": "the rollout allows no other position"
+     },
+     {
+      "change": "the position of 'stop_v1'",
+      "why": "the rollout allows no other position"
+     },
+     {
+      "change": "the outcome from abort to complete",
+      "why": "v1 can't serve the last operations if the rollout completes"
+     }
+    ],
+    "schedules_without_it": [
+     "!rename !start_v2 !stop_v1 create-first@v1 !cleanup create-second@v1"
+    ]
+   },
+   "database": [
+    {
+     "in_failing_run": false,
+     "row": {
+      "id": 1,
+      "name": "first"
+     },
+     "table": "public.projects"
+    },
+    {
+     "in_failing_run": false,
+     "row": {
+      "id": 2,
+      "name": "second"
+     },
+     "table": "public.projects"
+    },
+    {
+     "in_failing_run": false,
+     "row": {
+      "active": true,
+      "id": 2,
+      "instance": false,
+      "project_id": 1,
+      "type": "slack"
+     },
+     "table": "public.services"
+    },
+    {
+     "in_failing_run": false,
+     "row": {
+      "active": true,
+      "id": 3,
+      "instance": false,
+      "project_id": 2,
+      "type": "slack"
+     },
+     "table": "public.services"
+    }
+   ],
+   "finding": {
+    "actual": "not executed: no value for 'first'",
+    "class": "BEHAVIORAL_DIVERGENCE",
+    "downstream": true,
+    "expected": 200,
+    "identity": {
+     "kind": "missing",
+     "op": "services-of-first",
+     "origin": null,
+     "path": "status",
+     "pattern": "refs_agree",
+     "version": "v1"
+    },
+    "note": "not executed, because an earlier operation didn't return a value it needs"
+   },
+   "first_schedule": "!rename !start_v2 !stop_v1 !cleanup create-first@v1 create-second@v1",
+   "outcome": "abort",
+   "reruns": {
+    "of": 3,
+    "same": 3
+   },
+   "schedules": 1
+  },
+  {
+   "attribution": null,
+   "database": null,
+   "finding": {
+    "actual": "not executed: no value for 'second'",
+    "class": "BEHAVIORAL_DIVERGENCE",
+    "downstream": true,
+    "expected": 200,
+    "identity": {
+     "kind": "missing",
+     "op": "services-of-second",
+     "origin": null,
+     "path": "status",
+     "pattern": "refs_agree",
+     "version": "v1"
+    },
+    "note": "not executed, because an earlier operation didn't return a value it needs"
+   },
+   "first_schedule": "!rename !start_v2 !stop_v1 !cleanup create-first@v1 create-second@v1",
+   "outcome": "abort",
+   "reruns": {
+    "of": 3,
+    "same": 3
+   },
+   "schedules": 6
+  },
+  {
+   "attribution": null,
+   "database": null,
+   "finding": {
+    "actual": "slack",
+    "class": "BEHAVIORAL_DIVERGENCE",
+    "downstream": false,
+    "expected": null,
+    "identity": {
+     "kind": "extra",
+     "op": "services-of-second",
+     "origin": "create-template",
+     "path": "$.services[*]",
+     "pattern": "refs_agree",
+     "version": "v1"
+    },
+    "note": null
+   },
+   "first_schedule": "!rename !start_v2 create-first@v2 !stop_v1 create-second@v1 !cleanup",
+   "outcome": "abort",
+   "reruns": {
+    "of": 3,
+    "same": 3
+   },
+   "schedules": 3
+  },
+  {
+   "attribution": null,
+   "database": null,
+   "finding": {
+    "actual": [
+     {
+      "project_id": 2,
+      "type": "slack"
+     }
+    ],
+    "class": "INVARIANT_VIOLATION",
+    "downstream": false,
+    "expected": null,
+    "identity": {
+     "kind": "invariant",
+     "op": "one-service-each",
+     "origin": null,
+     "path": "invariant",
+     "pattern": "no_reference",
+     "version": "v1"
+    },
+    "note": "after step 9 of 9"
+   },
+   "first_schedule": "!rename !start_v2 create-first@v2 !stop_v1 create-second@v1 !cleanup",
+   "outcome": "abort",
+   "reruns": {
+    "of": 3,
+    "same": 3
+   },
+   "schedules": 3
+  }
+ ],
+ "exit_code": 1,
+ "format": 1,
+ "invalid_runs": [],
+ "not_judged": [],
+ "other": [],
+ "probes_that_change_data": [],
+ "result": null,
+ "rules": [],
+ "runs": [
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2946,
+   "outcome": "complete",
+   "schedule": "!rename !start_v2 !stop_v1 !cleanup create-first@v2 create-second@v2",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "services-of-second",
+      "origin": "create-template",
+      "path": "$.services[*]",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "one-service-each",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2880,
+   "outcome": "complete",
+   "schedule": "!rename !start_v2 !stop_v1 create-first@v2 !cleanup create-second@v2",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "services-of-second",
+      "origin": "create-template",
+      "path": "$.services[*]",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "one-service-each",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3276,
+   "outcome": "complete",
+   "schedule": "!rename !start_v2 !stop_v1 create-first@v2 create-second@v2 !cleanup",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3322,
+   "outcome": "complete",
+   "schedule": "!rename !start_v2 create-first@v1 !stop_v1 !cleanup create-second@v2",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3909,
+   "outcome": "complete",
+   "schedule": "!rename !start_v2 create-first@v1 !stop_v1 create-second@v2 !cleanup",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3961,
+   "outcome": "complete",
+   "schedule": "!rename !start_v2 create-first@v1 create-second@v1 !stop_v1 !cleanup",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3412,
+   "outcome": "complete",
+   "schedule": "!rename !start_v2 create-first@v1 create-second@v2 !stop_v1 !cleanup",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "services-of-second",
+      "origin": "create-template",
+      "path": "$.services[*]",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "one-service-each",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3463,
+   "outcome": "complete",
+   "schedule": "!rename !start_v2 create-first@v2 !stop_v1 !cleanup create-second@v2",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "services-of-second",
+      "origin": "create-template",
+      "path": "$.services[*]",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "one-service-each",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3077,
+   "outcome": "complete",
+   "schedule": "!rename !start_v2 create-first@v2 !stop_v1 create-second@v2 !cleanup",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "services-of-second",
+      "origin": "create-template",
+      "path": "$.services[*]",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "one-service-each",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2915,
+   "outcome": "complete",
+   "schedule": "!rename !start_v2 create-first@v2 create-second@v1 !stop_v1 !cleanup",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "services-of-second",
+      "origin": "create-template",
+      "path": "$.services[*]",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "one-service-each",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3326,
+   "outcome": "complete",
+   "schedule": "!rename !start_v2 create-first@v2 create-second@v2 !stop_v1 !cleanup",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3013,
+   "outcome": "complete",
+   "schedule": "!rename create-first@v1 !start_v2 !stop_v1 !cleanup create-second@v2",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2956,
+   "outcome": "complete",
+   "schedule": "!rename create-first@v1 !start_v2 !stop_v1 create-second@v2 !cleanup",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2935,
+   "outcome": "complete",
+   "schedule": "!rename create-first@v1 !start_v2 create-second@v1 !stop_v1 !cleanup",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2878,
+   "outcome": "complete",
+   "schedule": "!rename create-first@v1 !start_v2 create-second@v2 !stop_v1 !cleanup",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2924,
+   "outcome": "complete",
+   "schedule": "!rename create-first@v1 create-second@v1 !start_v2 !stop_v1 !cleanup",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3014,
+   "outcome": "complete",
+   "schedule": "create-first@v1 !rename !start_v2 !stop_v1 !cleanup create-second@v2",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3072,
+   "outcome": "complete",
+   "schedule": "create-first@v1 !rename !start_v2 !stop_v1 create-second@v2 !cleanup",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3018,
+   "outcome": "complete",
+   "schedule": "create-first@v1 !rename !start_v2 create-second@v1 !stop_v1 !cleanup",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3002,
+   "outcome": "complete",
+   "schedule": "create-first@v1 !rename !start_v2 create-second@v2 !stop_v1 !cleanup",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2884,
+   "outcome": "complete",
+   "schedule": "create-first@v1 !rename create-second@v1 !start_v2 !stop_v1 !cleanup",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 4344,
+   "outcome": "complete",
+   "schedule": "create-first@v1 create-second@v1 !rename !start_v2 !stop_v1 !cleanup",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "status",
+      "op": "create-first",
+      "origin": null,
+      "path": "status",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "status",
+      "op": "create-second",
+      "origin": null,
+      "path": "status",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "missing",
+      "op": "services-of-first",
+      "origin": null,
+      "path": "status",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "missing",
+      "op": "services-of-second",
+      "origin": null,
+      "path": "status",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 4243,
+   "outcome": "abort",
+   "schedule": "!rename !start_v2 !stop_v1 !cleanup create-first@v1 create-second@v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "status",
+      "op": "create-second",
+      "origin": null,
+      "path": "status",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "missing",
+      "op": "services-of-second",
+      "origin": null,
+      "path": "status",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3167,
+   "outcome": "abort",
+   "schedule": "!rename !start_v2 !stop_v1 create-first@v1 !cleanup create-second@v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3015,
+   "outcome": "abort",
+   "schedule": "!rename !start_v2 !stop_v1 create-first@v1 create-second@v1 !cleanup",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "status",
+      "op": "create-second",
+      "origin": null,
+      "path": "status",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "missing",
+      "op": "services-of-second",
+      "origin": null,
+      "path": "status",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2899,
+   "outcome": "abort",
+   "schedule": "!rename !start_v2 create-first@v1 !stop_v1 !cleanup create-second@v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2721,
+   "outcome": "abort",
+   "schedule": "!rename !start_v2 create-first@v1 !stop_v1 create-second@v1 !cleanup",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3170,
+   "outcome": "abort",
+   "schedule": "!rename !start_v2 create-first@v1 create-second@v1 !stop_v1 !cleanup",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2911,
+   "outcome": "abort",
+   "schedule": "!rename !start_v2 create-first@v1 create-second@v2 !stop_v1 !cleanup",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "status",
+      "op": "create-second",
+      "origin": null,
+      "path": "status",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "missing",
+      "op": "services-of-second",
+      "origin": null,
+      "path": "status",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2691,
+   "outcome": "abort",
+   "schedule": "!rename !start_v2 create-first@v2 !stop_v1 !cleanup create-second@v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "services-of-second",
+      "origin": "create-template",
+      "path": "$.services[*]",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "one-service-each",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2723,
+   "outcome": "abort",
+   "schedule": "!rename !start_v2 create-first@v2 !stop_v1 create-second@v1 !cleanup",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "services-of-second",
+      "origin": "create-template",
+      "path": "$.services[*]",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "one-service-each",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2924,
+   "outcome": "abort",
+   "schedule": "!rename !start_v2 create-first@v2 create-second@v1 !stop_v1 !cleanup",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "services-of-second",
+      "origin": "create-template",
+      "path": "$.services[*]",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "one-service-each",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2587,
+   "outcome": "abort",
+   "schedule": "!rename !start_v2 create-first@v2 create-second@v2 !stop_v1 !cleanup",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "status",
+      "op": "create-second",
+      "origin": null,
+      "path": "status",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "missing",
+      "op": "services-of-second",
+      "origin": null,
+      "path": "status",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3749,
+   "outcome": "abort",
+   "schedule": "!rename create-first@v1 !start_v2 !stop_v1 !cleanup create-second@v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 4765,
+   "outcome": "abort",
+   "schedule": "!rename create-first@v1 !start_v2 !stop_v1 create-second@v1 !cleanup",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3439,
+   "outcome": "abort",
+   "schedule": "!rename create-first@v1 !start_v2 create-second@v1 !stop_v1 !cleanup",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3337,
+   "outcome": "abort",
+   "schedule": "!rename create-first@v1 !start_v2 create-second@v2 !stop_v1 !cleanup",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3370,
+   "outcome": "abort",
+   "schedule": "!rename create-first@v1 create-second@v1 !start_v2 !stop_v1 !cleanup",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "status",
+      "op": "create-second",
+      "origin": null,
+      "path": "status",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "missing",
+      "op": "services-of-second",
+      "origin": null,
+      "path": "status",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2917,
+   "outcome": "abort",
+   "schedule": "create-first@v1 !rename !start_v2 !stop_v1 !cleanup create-second@v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2651,
+   "outcome": "abort",
+   "schedule": "create-first@v1 !rename !start_v2 !stop_v1 create-second@v1 !cleanup",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2778,
+   "outcome": "abort",
+   "schedule": "create-first@v1 !rename !start_v2 create-second@v1 !stop_v1 !cleanup",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2837,
+   "outcome": "abort",
+   "schedule": "create-first@v1 !rename !start_v2 create-second@v2 !stop_v1 !cleanup",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2772,
+   "outcome": "abort",
+   "schedule": "create-first@v1 !rename create-second@v1 !start_v2 !stop_v1 !cleanup",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2683,
+   "outcome": "abort",
+   "schedule": "create-first@v1 create-second@v1 !rename !start_v2 !stop_v1 !cleanup",
+   "valid": true
+  }
+ ],
+ "scenario": "service-templates",
+ "schedules": {
+  "complete": true,
+  "coverage": 1.0,
+  "executed": 44,
+  "inconclusive": 0,
+  "legal": 44,
+  "seed": null,
+  "stopped": null,
+  "valid": 44
+ },
+ "seconds": {
+  "first_finding": 96.108169427,
+  "setup": 56.327913191,
+  "total": 252.996274632
+ },
+ "stages": {
+  "clone": {
+   "max": 1677,
+   "median": 181,
+   "p95": 291,
+   "times": 73,
+   "total": 15397
+  },
+  "drop": {
+   "max": 1480,
+   "median": 150,
+   "p95": 326,
+   "times": 73,
+   "total": 15059
+  },
+  "finish": {
+   "max": 13944,
+   "median": 12713,
+   "p95": 12713,
+   "times": 2,
+   "total": 26657
+  },
+  "migrate": {
+   "max": 2091,
+   "median": 620,
+   "p95": 747,
+   "times": 129,
+   "total": 81266
+  },
+  "ready": {
+   "max": 1053,
+   "median": 413,
+   "p95": 638,
+   "times": 136,
+   "total": 60864
+  },
+  "remove": {
+   "max": 330,
+   "median": 184,
+   "p95": 249,
+   "times": 73,
+   "total": 13797
+  },
+  "request": {
+   "max": 61,
+   "median": 13,
+   "p95": 25,
+   "times": 365,
+   "total": 5070
+  },
+  "session": {
+   "max": 29753,
+   "median": 26231,
+   "p95": 26231,
+   "times": 2,
+   "total": 55984
+  },
+  "start": {
+   "max": 6153,
+   "median": 1,
+   "p95": 7,
+   "times": 136,
+   "total": 23065
+  },
+  "stop": {
+   "max": 334,
+   "median": 176,
+   "p95": 214,
+   "times": 63,
+   "total": 11651
+  },
+  "template": {
+   "max": 8624,
+   "median": 8079,
+   "p95": 8593,
+   "times": 4,
+   "total": 30628
+  }
+ },
+ "tool": "0.1.0",
+ "without_rollout": [],
+ "workers": 2,
+ "fixture": {
+  "scenario": "fixtures/historical/service-templates.yaml",
+  "expected_sha256": "7f8b72a1d3b1e869de0b6091da6533b25bacf9b29f65025db503743c443334e5",
+  "commit": "1cd3fc6",
+  "finished": "2026-12-26T00:55:20+00:00"
+ }
+}

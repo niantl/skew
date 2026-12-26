@@ -1,0 +1,10 @@
+commit 1cd3fc6, 2026-12-26T00:29:14+00:00, cargo test --test docker_slice
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.95s
+     Running tests/docker_slice.rs (target/debug/build/skew/b28bf9ea12408a23/out/docker_slice-b28bf9ea12408a23)
+
+running 1 test
+test the_address_defect_is_found_and_reproduced ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 709.96s
+
+exit code 0

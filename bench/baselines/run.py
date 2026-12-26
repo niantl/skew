@@ -29,6 +29,9 @@ FIXED = {
 HISTORICAL = {"service-templates": ["rename", "cleanup"], "parallel-builds": [], "markdown-cache": []}
 
 
+EXAMPLE = "known-example"  # the tool's own documented example, to check that it works here
+
+
 def config(fixture, fixed):
     """The rollout of the scenario, for the tool. The old release may run in every phase before the last clean-up."""
     if fixture == "address":
@@ -78,7 +81,10 @@ def check(fixture, fixed, out):
     folder = out / f"{fixture}.{kind}"
     folder.mkdir(parents=True, exist_ok=True)
     (folder / "report/report.json").unlink(missing_ok=True)  # of an interrupted attempt; there is no result.json yet
-    (folder / "config.yml").write_text(json.dumps(config(fixture, fixed), indent=1))
+    file = f"/msc/examples/rename-column/{'safe' if fixed else 'unsafe'}.yml"
+    if fixture != EXAMPLE:
+        file = "config.yml"
+        (folder / file).write_text(json.dumps(config(fixture, fixed), indent=1))
     start = time.monotonic()
     try:
         docker("network", "create", "--internal", "--label", LABEL, name, check=True)
@@ -93,7 +99,7 @@ def check(fixture, fixed, out):
             "--volume", f"{REPO}/fixtures:/fixtures:ro", "--volume", f"{folder}:/work",
             "--user", f"{subprocess.getoutput('id -u')}:{subprocess.getoutput('id -g')}",
             "--env", "MIGRATION_SAFETY_CHECKER_ADMIN_URL=postgresql://postgres@db:5432/postgres",
-            IMAGE, "migration-safety-checker", "check", "config.yml", "--out", "report", timeout=1800,
+            IMAGE, "migration-safety-checker", "check", file, "--out", "/work/report", timeout=1800,
         )
         code, text = tool.returncode, tool.stdout + tool.stderr
     except (subprocess.SubprocessError, OSError) as error:
@@ -113,7 +119,7 @@ def main():
     parser.add_argument("--out", type=pathlib.Path, default=REPO / "bench/results/baselines")
     args = parser.parse_args()
     docker("build", "--quiet", "--tag", IMAGE, "--label", LABEL, str(REPO / "bench/baselines"), check=True)
-    for fixture in args.fixtures or ["address", *PLANTED, *HISTORICAL]:
+    for fixture in args.fixtures or [EXAMPLE, "address", *PLANTED, *HISTORICAL]:
         for fixed in (False, True) if fixture not in HISTORICAL else (False,):
             if (args.out / f"{fixture}.{'corrected' if fixed else 'faulty'}/result.json").exists():
                 print(f"{fixture}: done before")

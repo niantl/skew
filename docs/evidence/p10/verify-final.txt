@@ -1,0 +1,15 @@
+commit 1645f4e, 2026-12-28T14:44:11+00:00, scripts/verify.sh --no-docker
+The Docker tests ran on 1cd3fc6 (docs/evidence/p7/engine-b1). Changes since then in src, tests, fixtures and Cargo files:
+(end of changes)
+PASS  governance files
+PASS  no fixture name in src/
+PASS  settings.json is valid JSON
+PASS  shell scripts (shellcheck)
+PASS  cargo fmt
+PASS  cargo clippy
+PASS  cargo test
+SKIP  docker tests: --no-docker
+
+7 passed, 0 failed, 1 skipped
+Skipped checks verified nothing.
+exit code 0

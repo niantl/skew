@@ -1,0 +1,16 @@
+commit b9279c7, 2026-12-28T17:54:23+00:00, scripts/verify.sh --no-docker
+The Docker tests ran separately (suite/). Changes since then in src, tests, fixtures and Cargo.lock:
+(end of changes)
+PASS  governance files
+PASS  no fixture name in src/
+PASS  settings.json is valid JSON
+PASS  shell scripts (shellcheck)
+PASS  scoring scripts
+PASS  cargo fmt
+PASS  cargo clippy
+PASS  cargo test
+SKIP  docker tests: --no-docker
+
+8 passed, 0 failed, 1 skipped
+Skipped checks verified nothing.
+exit code 0

@@ -1,0 +1,276 @@
+{
+ "seed": "101",
+ "rerun": 21,
+ "different": [],
+ "runs": [
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "rename",
+      "origin": "create-customer",
+      "path": "$.email",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": "create-customer",
+      "path": "$.email",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 4168,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 change-email@v2 read-customer@v2 !backfill !stop_v1 rename@v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2846,
+   "outcome": "abort",
+   "schedule": "change-email@v1 read-customer@v1 !expand rename@v1 !start_v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2606,
+   "outcome": "abort",
+   "schedule": "change-email@v1 !expand !start_v2 read-customer@v1 !backfill rename@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2200,
+   "outcome": "abort",
+   "schedule": "!expand change-email@v1 !start_v2 read-customer@v1 !backfill !stop_v1 rename@v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-customer",
+      "origin": "create-customer",
+      "path": "$.email",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2156,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 !backfill change-email@v2 read-customer@v1 rename@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2230,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 change-email@v1 read-customer@v1 rename@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2155,
+   "outcome": "complete",
+   "schedule": "change-email@v1 !expand read-customer@v1 !start_v2 !backfill rename@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2246,
+   "outcome": "abort",
+   "schedule": "change-email@v1 !expand !start_v2 !backfill read-customer@v1 rename@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2246,
+   "outcome": "abort",
+   "schedule": "change-email@v1 !expand !start_v2 read-customer@v2 rename@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2217,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 change-email@v1 !backfill read-customer@v1 rename@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-customer",
+      "origin": "create-customer",
+      "path": "$.email",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2229,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 change-email@v2 read-customer@v1 !backfill !stop_v1 rename@v2",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2117,
+   "outcome": "abort",
+   "schedule": "change-email@v1 !expand !start_v2 !backfill read-customer@v2 !stop_v1 rename@v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2384,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 !backfill change-email@v1 read-customer@v2 rename@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2731,
+   "outcome": "complete",
+   "schedule": "!expand change-email@v1 read-customer@v1 !start_v2 !backfill rename@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3193,
+   "outcome": "abort",
+   "schedule": "change-email@v1 read-customer@v1 rename@v1 !expand !start_v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2133,
+   "outcome": "abort",
+   "schedule": "!expand change-email@v1 !start_v2 read-customer@v1 rename@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-customer",
+      "origin": "create-customer",
+      "path": "$.email",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": "create-customer",
+      "path": "$.email",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2232,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 !backfill change-email@v2 read-customer@v1 rename@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2147,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 change-email@v1 !backfill read-customer@v1 rename@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "rename",
+      "origin": "create-customer",
+      "path": "$.email",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": "create-customer",
+      "path": "$.email",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2457,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 !backfill change-email@v2 read-customer@v2 !stop_v1 rename@v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2331,
+   "outcome": "abort",
+   "schedule": "change-email@v1 !expand !start_v2 !backfill read-customer@v2 rename@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2135,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 !backfill change-email@v1 read-customer@v1 rename@v1 !stop_v1",
+   "valid": true
+  }
+ ]
+}

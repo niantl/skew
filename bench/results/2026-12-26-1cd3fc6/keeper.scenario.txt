@@ -1,0 +1,120 @@
+BEHAVIORAL_DIVERGENCE
+  share-details@v2 $.excludeEventMeetingLink type broke_expected
+  expected: null
+  actual:   true
+  schedule: Schedule(Complete): add-team@v1 !migrate !start_v2 !stop_v1 share-details@v2 read-work@v2
+  evidence: the same failure in 3 of 3 reruns, and in 4 of 42 schedules
+  In this scenario and schedule, changing the position of 'migrate' removed the divergence in 3 of 3 runs.
+  still there after changing: the position of 'stop_v1'
+  not tested: the version of 'add-team' to v2, because v2 isn't running at this point
+  not tested: the version of 'share-details' to v1, because v1 isn't running at this point
+  not tested: the version of 'read-work' to v1, because v1 isn't running at this point
+  not tested: the position of 'start_v2', because the rollout allows no other position
+  kind: version incompatibility, migration or backfill
+  database: 34 rows differ from a run whose rollout ended before the first explored request (shown, not judged)
+    here only  public."user": {"agentFeedbackEnabled":true,"createdAt":"2026-12-28T11:13:56.093+00:00","email":"ada@local","emailVerified":true,"id":"k8oIiRgXr3SZOqg3eqoWCeFBeVxaalle","image":null,"name":"ada","updatedAt":"2026-12...
+    here only  public.account: {"accessToken":"[redacted]","accessTokenExpiresAt":"[redacted]","accountId":"k8oIiRgXr3SZOqg3eqoWCeFBeVxaalle","createdAt":"2026-12-28T11:13:56.096+00:00","id":"Omfj4uOjI1I8uXM7V44PH151cyxADiZm","idTo...
+    here only  public.calendar_accounts: {"accountId":null,"authType":"none","caldavCredentialId":null,"calendarsRefreshAttemptedAt":null,"calendarsRefreshedAt":null,"createdAt":"2026-12-28T11:13:56.174714+00:00","displayName":"http://feed:8...
+    here only  public.calendar_accounts: {"accountId":null,"authType":"none","caldavCredentialId":null,"calendarsRefreshAttemptedAt":null,"calendarsRefreshedAt":null,"createdAt":"2026-12-28T11:13:56.213399+00:00","displayName":"http://feed:8...
+    here only  public.calendar_snapshots: {"calendarId":"89208084-25d4-4e3c-822e-705be2dfdb30","contentHash":"7554f5174e7b4dbf3f0bad347c14ab1e19f2bd13b7375c549e1c66e546caa073","createdAt":"2026-12-28T11:13:56.213779+00:00","ical":"BEGIN:VCALE...
+    here only  public.calendar_snapshots: {"calendarId":"fdc0252c-598d-4a0a-9945-683565427acd","contentHash":"d50245bef1fda7cb442deb44642f36bfdb313dfb4b147b078adb83bb9f5a9438","createdAt":"2026-12-28T11:13:56.238321+00:00","ical":"BEGIN:VCALE...
+BEHAVIORAL_DIVERGENCE (downstream of an earlier divergence)
+  final-team@v2 $.excludeEventMeetingLink value broke_expected
+  expected: false
+  actual:   true
+  schedule: Schedule(Complete): add-team@v1 !migrate !start_v2 !stop_v1 share-details@v2 read-work@v2
+  evidence: the same failure in 3 of 3 reruns, and in 16 of 42 schedules
+  In this scenario and schedule, changing the position of 'migrate' removed the divergence in 3 of 3 runs.
+  still there after changing: the position of 'stop_v1'
+  not tested: the version of 'add-team' to v2, because v2 isn't running at this point
+  not tested: the version of 'share-details' to v1, because v1 isn't running at this point
+  not tested: the version of 'read-work' to v1, because v1 isn't running at this point
+  not tested: the position of 'start_v2', because the rollout allows no other position
+  kind: version incompatibility, migration or backfill
+  database: 34 rows differ from a run whose rollout ended before the first explored request (shown, not judged)
+    here only  public."user": {"agentFeedbackEnabled":true,"createdAt":"2026-12-28T11:14:27.003+00:00","email":"ada@local","emailVerified":true,"id":"vRtY0QXsQqrfQaV7lgp3hYdJRm1ushPr","image":null,"name":"ada","updatedAt":"2026-12...
+    here only  public.account: {"accessToken":"[redacted]","accessTokenExpiresAt":"[redacted]","accountId":"vRtY0QXsQqrfQaV7lgp3hYdJRm1ushPr","createdAt":"2026-12-28T11:14:27.006+00:00","id":"RkMYClqzXG9sI1gf0DpsG1z90Do9Sc7e","idTo...
+    here only  public.calendar_accounts: {"accountId":null,"authType":"none","caldavCredentialId":null,"calendarsRefreshAttemptedAt":null,"calendarsRefreshedAt":null,"createdAt":"2026-12-28T11:14:29.08827+00:00","displayName":"http://feed:80...
+    here only  public.calendar_accounts: {"accountId":null,"authType":"none","caldavCredentialId":null,"calendarsRefreshAttemptedAt":null,"calendarsRefreshedAt":null,"createdAt":"2026-12-28T11:14:29.111832+00:00","displayName":"http://feed:8...
+    here only  public.calendar_snapshots: {"calendarId":"6a96bde2-28e4-4a2e-b1f1-de1df929799e","contentHash":"7554f5174e7b4dbf3f0bad347c14ab1e19f2bd13b7375c549e1c66e546caa073","createdAt":"2026-12-28T11:14:29.133678+00:00","ical":"BEGIN:VCALE...
+    here only  public.calendar_snapshots: {"calendarId":"8c92cec9-eb11-4a6c-b197-d378e7866768","contentHash":"d50245bef1fda7cb442deb44642f36bfdb313dfb4b147b078adb83bb9f5a9438","createdAt":"2026-12-28T11:14:29.13577+00:00","ical":"BEGIN:VCALEN...
+EXPECTED_DIFFERENCE
+  add-work@v1 $.excludeEventMeetingLink missing matches_other
+  expected: null
+  actual:   nothing
+  in 42 of 42 schedules
+EXPECTED_DIFFERENCE
+  add-team@v2 $.excludeEventMeetingLink extra matches_other
+  expected: nothing
+  actual:   null
+  in 8 of 42 schedules
+EXPECTED_DIFFERENCE
+  share-details@v2 $.excludeEventMeetingLink extra matches_other
+  expected: nothing
+  actual:   null
+  in 13 of 42 schedules
+EXPECTED_DIFFERENCE
+  read-work@v2 $.excludeEventMeetingLink extra matches_other
+  expected: nothing
+  actual:   true
+  in 27 of 42 schedules
+EXPECTED_DIFFERENCE
+  final-work@v2 $.excludeEventMeetingLink extra matches_other
+  expected: nothing
+  actual:   true
+  in 42 of 42 schedules
+EXPECTED_DIFFERENCE
+  final-team@v2 $.excludeEventMeetingLink extra matches_other
+  expected: nothing
+  actual:   false
+  in 26 of 42 schedules
+EXPECTED_DIFFERENCE
+  add-team@v1 $.excludeEventMeetingLink missing matches_other
+  expected: null
+  actual:   nothing
+  in 34 of 42 schedules
+EXPECTED_DIFFERENCE
+  share-details@v1 $.excludeEventMeetingLink missing matches_other
+  expected: null
+  actual:   nothing
+  in 25 of 42 schedules
+EXPECTED_DIFFERENCE
+  read-work@v1 $.excludeEventMeetingLink missing matches_other
+  expected: true
+  actual:   nothing
+  in 15 of 42 schedules
+rule timestamp for sign-up $.session.createdAt (The time of the run): used 336 times, hid 336 differences
+rule ignore for sign-up $.session.expiresAt (Seven days after the start of the run): used 336 times, hid 336 differences
+rule identity for sign-up $.session.id (Random): used 336 times, hid 336 differences
+rule identity for sign-up $.session.token (Random): used 336 times, hid 336 differences
+rule timestamp for sign-up $.session.updatedAt (The time of the run): used 336 times, hid 336 differences
+rule identity for sign-up $.session.userId (Random): used 336 times, hid 336 differences
+rule timestamp for sign-up $.user.createdAt (The time of the run): used 336 times, hid 336 differences
+rule identity for sign-up $.user.id (Random): used 336 times, hid 336 differences
+rule timestamp for sign-up $.user.updatedAt (The time of the run): used 336 times, hid 336 differences
+rule identity for * $.accountId (Random): used 1008 times, hid 1008 differences
+rule timestamp for * $.createdAt (The time of the run): used 2016 times, hid 2016 differences
+rule timestamp for * $.updatedAt (The time of the run): used 2016 times, hid 2016 differences
+rule identity for * $.userId (Random): used 1008 times, hid 1008 differences
+rule identity for * $.id (Random): used 2016 times, hid 2016 differences
+rule ignore for * $.ingestWindowStart (A background job fills it in after the calendar is created): used 1008 times, hid 118 differences
+rule ignore for * $.ingestWindowEnd (A background job fills it in after the calendar is created): used 1008 times, hid 118 differences
+rule ignore for * $.ingestWindowRecordedAt (A background job fills it in after the calendar is created): used 1008 times, hid 118 differences
+rule expected for * $.excludeEventMeetingLink (The release adds this field; clients of the old version ignore it): used 736 times, hid 0 differences
+schedules: 42 of 42 legal ones run (100%), 42 valid, 0 inconclusive; 6 extra runs to confirm and explain
+time: 1911 s in total, 30 s of it setup, first finding after 1092 s
+full report: .skew/runs/ad310983/report.json
+run it again with: skew replay .skew/runs/ad310983/finding-1.json
+run it again with: skew replay .skew/runs/ad310983/finding-2.json
+time clone: 59 times, median 188 ms, total 12071 ms
+time drop: 59 times, median 125 ms, total 7712 ms
+time finish: 1 times, median 9348 ms, total 9348 ms
+time migrate: 52 times, median 5177 ms, total 279331 ms
+time ready: 108 times, median 2824 ms, total 330297 ms
+time remove: 59 times, median 3847 ms, total 230840 ms
+time request: 413 times, median 53 ms, total 42666 ms
+time session: 1 times, median 30128 ms, total 30128 ms
+time start: 108 times, median 2745 ms, total 301878 ms
+time stop: 49 times, median 1938 ms, total 98461 ms
+time support: 59 times, median 6609 ms, total 397114 ms
+time template: 2 times, median 9665 ms, total 24683 ms

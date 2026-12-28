@@ -1,0 +1,265 @@
+{
+ "seed": "101",
+ "rerun": 21,
+ "different": [],
+ "runs": [
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3632,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 move@v2 read-customer@v2 !backfill !stop_v1 rename@v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3316,
+   "outcome": "abort",
+   "schedule": "move@v1 read-customer@v1 !expand rename@v1 !start_v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 7526,
+   "outcome": "abort",
+   "schedule": "move@v1 !expand !start_v2 read-customer@v1 !backfill rename@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3034,
+   "outcome": "abort",
+   "schedule": "!expand move@v1 !start_v2 read-customer@v1 !backfill !stop_v1 rename@v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "move",
+      "origin": null,
+      "path": "$.name",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3440,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 !backfill move@v2 read-customer@v1 rename@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3125,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 move@v1 read-customer@v1 rename@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2796,
+   "outcome": "complete",
+   "schedule": "move@v1 !expand read-customer@v1 !start_v2 !backfill rename@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3196,
+   "outcome": "abort",
+   "schedule": "move@v1 !expand !start_v2 !backfill read-customer@v1 rename@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2902,
+   "outcome": "abort",
+   "schedule": "move@v1 !expand !start_v2 read-customer@v2 rename@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2842,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 move@v1 !backfill read-customer@v1 rename@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3443,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 move@v2 read-customer@v1 !backfill !stop_v1 rename@v2",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-customer",
+      "origin": null,
+      "path": "$.name",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3400,
+   "outcome": "abort",
+   "schedule": "move@v1 !expand !start_v2 !backfill read-customer@v2 !stop_v1 rename@v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-customer",
+      "origin": null,
+      "path": "$.name",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3365,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 !backfill move@v1 read-customer@v2 rename@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 4210,
+   "outcome": "complete",
+   "schedule": "!expand move@v1 read-customer@v1 !start_v2 !backfill rename@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3372,
+   "outcome": "abort",
+   "schedule": "move@v1 read-customer@v1 rename@v1 !expand !start_v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3159,
+   "outcome": "abort",
+   "schedule": "!expand move@v1 !start_v2 read-customer@v1 rename@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "move",
+      "origin": null,
+      "path": "$.name",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3282,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 !backfill move@v2 read-customer@v1 rename@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3015,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 move@v1 !backfill read-customer@v1 rename@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "move",
+      "origin": null,
+      "path": "$.name",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "read-customer",
+      "origin": null,
+      "path": "$.name",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2981,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 !backfill move@v2 read-customer@v2 !stop_v1 rename@v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-customer",
+      "origin": null,
+      "path": "$.name",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2772,
+   "outcome": "abort",
+   "schedule": "move@v1 !expand !start_v2 !backfill read-customer@v2 rename@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3126,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 !backfill move@v1 read-customer@v1 rename@v1 !stop_v1",
+   "valid": true
+  }
+ ]
+}

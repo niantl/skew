@@ -1,0 +1,5414 @@
+{
+ "blocked": null,
+ "confirmed": [
+  {
+   "attribution": {
+    "labels": [
+     "version_incompatibility",
+     "migration_or_backfill"
+    ],
+    "necessary_in_this_context": [
+     "In this scenario and schedule, changing the position of 'migrate' removed the divergence in 3 of 3 runs."
+    ],
+    "not_necessary": [
+     "the position of 'stop_v1'"
+    ],
+    "not_tested": [
+     {
+      "change": "the version of 'add-team' to v2",
+      "why": "v2 isn't running at this point"
+     },
+     {
+      "change": "the version of 'share-details' to v1",
+      "why": "v1 isn't running at this point"
+     },
+     {
+      "change": "the version of 'read-work' to v1",
+      "why": "v1 isn't running at this point"
+     },
+     {
+      "change": "the position of 'start_v2'",
+      "why": "the rollout allows no other position"
+     }
+    ],
+    "schedules_without_it": [
+     "!migrate add-team@v1 !start_v2 !stop_v1 share-details@v2 read-work@v2"
+    ]
+   },
+   "database": [
+    {
+     "in_failing_run": true,
+     "row": {
+      "agentFeedbackEnabled": true,
+      "createdAt": "2026-12-28T11:13:56.093+00:00",
+      "email": "ada@local",
+      "emailVerified": true,
+      "id": "k8oIiRgXr3SZOqg3eqoWCeFBeVxaalle",
+      "image": null,
+      "name": "ada",
+      "updatedAt": "2026-12-28T11:13:56.093+00:00",
+      "username": "ada"
+     },
+     "table": "public.\"user\""
+    },
+    {
+     "in_failing_run": true,
+     "row": {
+      "accessToken": "[redacted]",
+      "accessTokenExpiresAt": "[redacted]",
+      "accountId": "k8oIiRgXr3SZOqg3eqoWCeFBeVxaalle",
+      "createdAt": "2026-12-28T11:13:56.096+00:00",
+      "id": "Omfj4uOjI1I8uXM7V44PH151cyxADiZm",
+      "idToken": "[redacted]",
+      "password": "[redacted]",
+      "providerId": "credential",
+      "refreshToken": "[redacted]",
+      "refreshTokenExpiresAt": "[redacted]",
+      "scope": null,
+      "updatedAt": "2026-12-28T11:13:56.096+00:00",
+      "userId": "k8oIiRgXr3SZOqg3eqoWCeFBeVxaalle"
+     },
+     "table": "public.account"
+    },
+    {
+     "in_failing_run": true,
+     "row": {
+      "accountId": null,
+      "authType": "none",
+      "caldavCredentialId": null,
+      "calendarsRefreshAttemptedAt": null,
+      "calendarsRefreshedAt": null,
+      "createdAt": "2026-12-28T11:13:56.174714+00:00",
+      "displayName": "http://feed:8080/work.ics",
+      "email": null,
+      "id": "e5a1cf38-985f-4dab-8f86-ff4932f0901f",
+      "needsReauthentication": false,
+      "oauthCredentialId": null,
+      "provider": "ics",
+      "reauthenticationSource": null,
+      "updatedAt": "2026-12-28T11:13:56.174714+00:00",
+      "userId": "k8oIiRgXr3SZOqg3eqoWCeFBeVxaalle"
+     },
+     "table": "public.calendar_accounts"
+    },
+    {
+     "in_failing_run": true,
+     "row": {
+      "accountId": null,
+      "authType": "none",
+      "caldavCredentialId": null,
+      "calendarsRefreshAttemptedAt": null,
+      "calendarsRefreshedAt": null,
+      "createdAt": "2026-12-28T11:13:56.213399+00:00",
+      "displayName": "http://feed:8080/team.ics",
+      "email": null,
+      "id": "2271cfba-b8da-48ed-b9af-efd082a1a34f",
+      "needsReauthentication": false,
+      "oauthCredentialId": null,
+      "provider": "ics",
+      "reauthenticationSource": null,
+      "updatedAt": "2026-12-28T11:13:56.213399+00:00",
+      "userId": "k8oIiRgXr3SZOqg3eqoWCeFBeVxaalle"
+     },
+     "table": "public.calendar_accounts"
+    },
+    {
+     "in_failing_run": true,
+     "row": {
+      "calendarId": "89208084-25d4-4e3c-822e-705be2dfdb30",
+      "contentHash": "7554f5174e7b4dbf3f0bad347c14ab1e19f2bd13b7375c549e1c66e546caa073",
+      "createdAt": "2026-12-28T11:13:56.213779+00:00",
+      "ical": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//test//EN\r\nX-WR-CALNAME:work\r\nBEGIN:VEVENT\r\nUID:work-1@example.test\r\nDTSTAMP:20261201T090000Z\r\nDTSTART:20270115T090000Z\r\nDTEND:20270115T100000Z\r\nSUMMARY:Planning\r\nDESCRIPTION:Agenda https://meet.google.com/abc-defg-hij\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+      "id": "ca7a8374-5185-41b2-8cd2-8eeb8815d071",
+      "public": false
+     },
+     "table": "public.calendar_snapshots"
+    },
+    {
+     "in_failing_run": true,
+     "row": {
+      "calendarId": "fdc0252c-598d-4a0a-9945-683565427acd",
+      "contentHash": "d50245bef1fda7cb442deb44642f36bfdb313dfb4b147b078adb83bb9f5a9438",
+      "createdAt": "2026-12-28T11:13:56.238321+00:00",
+      "ical": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//test//EN\r\nX-WR-CALNAME:team\r\nBEGIN:VEVENT\r\nUID:team-1@example.test\r\nDTSTAMP:20261201T090000Z\r\nDTSTART:20270115T090000Z\r\nDTEND:20270115T100000Z\r\nSUMMARY:Planning\r\nDESCRIPTION:Agenda https://meet.google.com/abc-defg-hij\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+      "id": "1e25db06-d7b5-4334-87b4-bd0447660a6f",
+      "public": false
+     },
+     "table": "public.calendar_snapshots"
+    },
+    {
+     "in_failing_run": true,
+     "row": {
+      "accountId": "2271cfba-b8da-48ed-b9af-efd082a1a34f",
+      "calendarType": "ical",
+      "calendarUrl": null,
+      "capabilities": [
+       "pull"
+      ],
+      "createdAt": "2026-12-28T11:13:56.213399+00:00",
+      "customEventName": "{{calendar_name}}",
+      "disableEventReminders": false,
+      "disabled": false,
+      "excludeAllDayEvents": false,
+      "excludeAvailabilities": [],
+      "excludeEventDescription": false,
+      "excludeEventLocation": true,
+      "excludeEventMeetingLink": true,
+      "excludeEventName": true,
+      "excludeFocusTime": false,
+      "excludeOutOfOffice": false,
+      "excludeTitleKeywords": "[redacted]",
+      "externalCalendarId": null,
+      "failureCount": 0,
+      "id": "fdc0252c-598d-4a0a-9945-683565427acd",
+      "includeInIcalFeed": true,
+      "ingestFailureCount": 0,
+      "ingestFutureRange": "2_years",
+      "ingestHistoricRange": "1_month",
+      "ingestLastFailureAt": null,
+      "ingestNextAttemptAt": null,
+      "ingestSeq": 0,
+      "ingestWindowEnd": "2028-12-28T00:00:00+00:00",
+      "ingestWindowRecordedAt": "2026-12-28T11:13:56.245+00:00",
+      "ingestWindowStart": "2026-11-28T00:00:00+00:00",
+      "lastFailureAt": null,
+      "markEventsAsPrivate": false,
+      "name": "Team",
+      "nextAttemptAt": null,
+      "originalName": "team",
+      "providerMissingSince": null,
+      "storedEventCount": null,
+      "syncFutureRange": "2_years",
+      "syncHistoricRange": "1_month",
+      "syncToken": "[redacted]",
+      "treatFullDayTimedEventsAsAllDay": false,
+      "unavailableSince": null,
+      "updatedAt": "2026-12-28T11:14:09.144+00:00",
+      "url": "http://feed:8080/team.ics",
+      "userId": "k8oIiRgXr3SZOqg3eqoWCeFBeVxaalle"
+     },
+     "table": "public.calendars"
+    },
+    {
+     "in_failing_run": true,
+     "row": {
+      "accountId": "e5a1cf38-985f-4dab-8f86-ff4932f0901f",
+      "calendarType": "ical",
+      "calendarUrl": null,
+      "capabilities": [
+       "pull"
+      ],
+      "createdAt": "2026-12-28T11:13:56.174714+00:00",
+      "customEventName": "{{calendar_name}}",
+      "disableEventReminders": false,
+      "disabled": false,
+      "excludeAllDayEvents": false,
+      "excludeAvailabilities": [],
+      "excludeEventDescription": true,
+      "excludeEventLocation": true,
+      "excludeEventMeetingLink": true,
+      "excludeEventName": true,
+      "excludeFocusTime": false,
+      "excludeOutOfOffice": false,
+      "excludeTitleKeywords": "[redacted]",
+      "externalCalendarId": null,
+      "failureCount": 0,
+      "id": "89208084-25d4-4e3c-822e-705be2dfdb30",
+      "includeInIcalFeed": true,
+      "ingestFailureCount": 0,
+      "ingestFutureRange": "2_years",
+      "ingestHistoricRange": "1_month",
+      "ingestLastFailureAt": null,
+      "ingestNextAttemptAt": null,
+      "ingestSeq": 0,
+      "ingestWindowEnd": "2028-12-28T00:00:00+00:00",
+      "ingestWindowRecordedAt": "2026-12-28T11:13:56.228+00:00",
+      "ingestWindowStart": "2026-11-28T00:00:00+00:00",
+      "lastFailureAt": null,
+      "markEventsAsPrivate": false,
+      "name": "Work",
+      "nextAttemptAt": null,
+      "originalName": "work",
+      "providerMissingSince": null,
+      "storedEventCount": null,
+      "syncFutureRange": "2_years",
+      "syncHistoricRange": "1_month",
+      "syncToken": "[redacted]",
+      "treatFullDayTimedEventsAsAllDay": false,
+      "unavailableSince": null,
+      "updatedAt": "2026-12-28T11:13:56.228+00:00",
+      "url": "http://feed:8080/work.ics",
+      "userId": "k8oIiRgXr3SZOqg3eqoWCeFBeVxaalle"
+     },
+     "table": "public.calendars"
+    },
+    {
+     "in_failing_run": true,
+     "row": {
+      "availability": null,
+      "calendarId": "89208084-25d4-4e3c-822e-705be2dfdb30",
+      "conference": null,
+      "createdAt": "2026-12-28T11:13:56.213779+00:00",
+      "description": "Agenda https://meet.google.com/abc-defg-hij",
+      "endTime": "2027-01-15T10:00:00+00:00",
+      "exceptionDates": null,
+      "id": "52d80f1d-9d1d-4aba-9013-0a03ff1d485c",
+      "isAllDay": false,
+      "location": null,
+      "meetingLink": null,
+      "recurrenceId": null,
+      "recurrenceRule": null,
+      "sourceEventId": null,
+      "sourceEventType": "default",
+      "sourceEventUid": "work-1@example.test",
+      "startTime": "2027-01-15T09:00:00+00:00",
+      "startTimeZone": null,
+      "title": "Planning"
+     },
+     "table": "public.event_states"
+    },
+    {
+     "in_failing_run": true,
+     "row": {
+      "availability": null,
+      "calendarId": "fdc0252c-598d-4a0a-9945-683565427acd",
+      "conference": null,
+      "createdAt": "2026-12-28T11:13:56.238321+00:00",
+      "description": "Agenda https://meet.google.com/abc-defg-hij",
+      "endTime": "2027-01-15T10:00:00+00:00",
+      "exceptionDates": null,
+      "id": "b38c5765-ac62-4161-96dd-6bcdb3266d08",
+      "isAllDay": false,
+      "location": null,
+      "meetingLink": null,
+      "recurrenceId": null,
+      "recurrenceRule": null,
+      "sourceEventId": null,
+      "sourceEventType": "default",
+      "sourceEventUid": "team-1@example.test",
+      "startTime": "2027-01-15T09:00:00+00:00",
+      "startTimeZone": null,
+      "title": "Planning"
+     },
+     "table": "public.event_states"
+    },
+    {
+     "in_failing_run": true,
+     "row": {
+      "calendarId": "89208084-25d4-4e3c-822e-705be2dfdb30",
+      "createdAt": "2026-12-28T11:13:56.174714+00:00",
+      "feedId": "002d78fc-1c78-424e-b35b-9a8c9d1093c8",
+      "id": "4b901211-fb93-4d9c-885b-822e2512257c"
+     },
+     "table": "public.ical_feed_calendars"
+    },
+    {
+     "in_failing_run": true,
+     "row": {
+      "calendarId": "fdc0252c-598d-4a0a-9945-683565427acd",
+      "createdAt": "2026-12-28T11:13:56.213399+00:00",
+      "feedId": "002d78fc-1c78-424e-b35b-9a8c9d1093c8",
+      "id": "6d6e734c-95a0-4af7-940a-c23b297522b8"
+     },
+     "table": "public.ical_feed_calendars"
+    },
+    {
+     "in_failing_run": true,
+     "row": {
+      "createdAt": "2026-12-28T11:13:56.174714+00:00",
+      "customEventName": "Busy",
+      "excludeAllDayEvents": false,
+      "excludeFocusTime": false,
+      "excludeOutOfOffice": false,
+      "id": "002d78fc-1c78-424e-b35b-9a8c9d1093c8",
+      "includeEventDescription": false,
+      "includeEventLocation": false,
+      "includeEventName": false,
+      "isDefault": true,
+      "legacyAlias": false,
+      "name": "My Calendar",
+      "token": "[redacted]",
+      "updatedAt": "2026-12-28T11:13:56.174714+00:00",
+      "userId": "k8oIiRgXr3SZOqg3eqoWCeFBeVxaalle"
+     },
+     "table": "public.ical_feeds"
+    },
+    {
+     "in_failing_run": true,
+     "row": {
+      "createdAt": "2026-12-28T11:13:56.099+00:00",
+      "expiresAt": "2027-01-04T11:13:56.099+00:00",
+      "id": "61FLz58J2NWvMc6GbjEuzziuAaGXgXad",
+      "ipAddress": "",
+      "token": "[redacted]",
+      "updatedAt": "2026-12-28T11:13:56.099+00:00",
+      "userAgent": "ureq/3.6.0",
+      "userId": "k8oIiRgXr3SZOqg3eqoWCeFBeVxaalle"
+     },
+     "table": "public.session"
+    },
+    {
+     "in_failing_run": true,
+     "row": {
+      "calendarId": "89208084-25d4-4e3c-822e-705be2dfdb30",
+      "createdAt": "2026-12-28T11:13:56.174714+00:00",
+      "dueAt": "2026-12-28T11:13:56.174714+00:00",
+      "failureCount": 0,
+      "lastAttemptAt": null,
+      "lastFailureAt": null,
+      "lastSuccessAt": null,
+      "leaseToken": "[redacted]",
+      "leasedUntil": null,
+      "parkedReason": null,
+      "releaseSeq": 0,
+      "updatedAt": "2026-12-28T11:13:56.174714+00:00",
+      "wakeCorrelationId": null,
+      "wakeDueAt": "2026-12-28T11:13:56.174714+00:00",
+      "wakeReceivedAt": "2026-12-28T11:13:56.174714+00:00",
+      "wakeSeq": 1
+     },
+     "table": "public.source_ingest_schedule"
+    },
+    {
+     "in_failing_run": true,
+     "row": {
+      "calendarId": "fdc0252c-598d-4a0a-9945-683565427acd",
+      "createdAt": "2026-12-28T11:13:56.213399+00:00",
+      "dueAt": "2026-12-28T11:13:56.213399+00:00",
+      "failureCount": 0,
+      "lastAttemptAt": null,
+      "lastFailureAt": null,
+      "lastSuccessAt": null,
+      "leaseToken": "[redacted]",
+      "leasedUntil": null,
+      "parkedReason": null,
+      "releaseSeq": 0,
+      "updatedAt": "2026-12-28T11:13:56.213399+00:00",
+      "wakeCorrelationId": null,
+      "wakeDueAt": "2026-12-28T11:13:56.213399+00:00",
+      "wakeReceivedAt": "2026-12-28T11:13:56.213399+00:00",
+      "wakeSeq": 1
+     },
+     "table": "public.source_ingest_schedule"
+    },
+    {
+     "in_failing_run": true,
+     "row": {
+      "id": "4a7b7230-6695-432d-816e-f21293bdf504",
+      "milestone": "first_calendar_connected",
+      "reachedAt": "2026-12-28T11:13:56.198754+00:00",
+      "userId": "k8oIiRgXr3SZOqg3eqoWCeFBeVxaalle"
+     },
+     "table": "public.user_milestones"
+    },
+    {
+     "in_failing_run": false,
+     "row": {
+      "agentFeedbackEnabled": true,
+      "createdAt": "2026-12-28T11:13:21.704+00:00",
+      "email": "ada@local",
+      "emailVerified": true,
+      "id": "yayArxNjcdYHKUAlNsJubUFbn85uGeJf",
+      "image": null,
+      "name": "ada",
+      "updatedAt": "2026-12-28T11:13:21.704+00:00",
+      "username": "ada"
+     },
+     "table": "public.\"user\""
+    },
+    {
+     "in_failing_run": false,
+     "row": {
+      "accessToken": "[redacted]",
+      "accessTokenExpiresAt": "[redacted]",
+      "accountId": "yayArxNjcdYHKUAlNsJubUFbn85uGeJf",
+      "createdAt": "2026-12-28T11:13:21.708+00:00",
+      "id": "VrFUjsbuLwkPTNTylAxBulUIn8hap1AN",
+      "idToken": "[redacted]",
+      "password": "[redacted]",
+      "providerId": "credential",
+      "refreshToken": "[redacted]",
+      "refreshTokenExpiresAt": "[redacted]",
+      "scope": null,
+      "updatedAt": "2026-12-28T11:13:21.708+00:00",
+      "userId": "yayArxNjcdYHKUAlNsJubUFbn85uGeJf"
+     },
+     "table": "public.account"
+    },
+    {
+     "in_failing_run": false,
+     "row": {
+      "accountId": null,
+      "authType": "none",
+      "caldavCredentialId": null,
+      "calendarsRefreshAttemptedAt": null,
+      "calendarsRefreshedAt": null,
+      "createdAt": "2026-12-28T11:13:21.787297+00:00",
+      "displayName": "http://feed:8080/work.ics",
+      "email": null,
+      "id": "cb890f54-a8c3-49a3-ac1c-bcedd106279c",
+      "needsReauthentication": false,
+      "oauthCredentialId": null,
+      "provider": "ics",
+      "reauthenticationSource": null,
+      "updatedAt": "2026-12-28T11:13:21.787297+00:00",
+      "userId": "yayArxNjcdYHKUAlNsJubUFbn85uGeJf"
+     },
+     "table": "public.calendar_accounts"
+    },
+    {
+     "in_failing_run": false,
+     "row": {
+      "accountId": null,
+      "authType": "none",
+      "caldavCredentialId": null,
+      "calendarsRefreshAttemptedAt": null,
+      "calendarsRefreshedAt": null,
+      "createdAt": "2026-12-28T11:13:34.264112+00:00",
+      "displayName": "http://feed:8080/team.ics",
+      "email": null,
+      "id": "5e9393dc-7d6c-4dd9-89e5-8726da74399f",
+      "needsReauthentication": false,
+      "oauthCredentialId": null,
+      "provider": "ics",
+      "reauthenticationSource": null,
+      "updatedAt": "2026-12-28T11:13:34.264112+00:00",
+      "userId": "yayArxNjcdYHKUAlNsJubUFbn85uGeJf"
+     },
+     "table": "public.calendar_accounts"
+    },
+    {
+     "in_failing_run": false,
+     "row": {
+      "calendarId": "a277e11d-dc7e-4dd8-a266-75bc4979f90d",
+      "contentHash": "7554f5174e7b4dbf3f0bad347c14ab1e19f2bd13b7375c549e1c66e546caa073",
+      "createdAt": "2026-12-28T11:13:21.815443+00:00",
+      "ical": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//test//EN\r\nX-WR-CALNAME:work\r\nBEGIN:VEVENT\r\nUID:work-1@example.test\r\nDTSTAMP:20261201T090000Z\r\nDTSTART:20270115T090000Z\r\nDTEND:20270115T100000Z\r\nSUMMARY:Planning\r\nDESCRIPTION:Agenda https://meet.google.com/abc-defg-hij\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+      "id": "82b54148-1c70-4f26-87a8-dec728a71ae7",
+      "public": false
+     },
+     "table": "public.calendar_snapshots"
+    },
+    {
+     "in_failing_run": false,
+     "row": {
+      "calendarId": "1a817738-dec9-4f05-a9ba-f9aeb18e1116",
+      "contentHash": "d50245bef1fda7cb442deb44642f36bfdb313dfb4b147b078adb83bb9f5a9438",
+      "createdAt": "2026-12-28T11:13:34.352909+00:00",
+      "ical": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//test//EN\r\nX-WR-CALNAME:team\r\nBEGIN:VEVENT\r\nUID:team-1@example.test\r\nDTSTAMP:20261201T090000Z\r\nDTSTART:20270115T090000Z\r\nDTEND:20270115T100000Z\r\nSUMMARY:Planning\r\nDESCRIPTION:Agenda https://meet.google.com/abc-defg-hij\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+      "id": "58d6b527-bb87-4a4f-8c7e-cbe6a0af7a4c",
+      "public": false
+     },
+     "table": "public.calendar_snapshots"
+    },
+    {
+     "in_failing_run": false,
+     "row": {
+      "accountId": "5e9393dc-7d6c-4dd9-89e5-8726da74399f",
+      "calendarType": "ical",
+      "calendarUrl": null,
+      "capabilities": [
+       "pull"
+      ],
+      "createdAt": "2026-12-28T11:13:34.264112+00:00",
+      "customEventName": "{{calendar_name}}",
+      "disableEventReminders": false,
+      "disabled": false,
+      "excludeAllDayEvents": false,
+      "excludeAvailabilities": [],
+      "excludeEventDescription": false,
+      "excludeEventLocation": true,
+      "excludeEventMeetingLink": null,
+      "excludeEventName": true,
+      "excludeFocusTime": false,
+      "excludeOutOfOffice": false,
+      "excludeTitleKeywords": "[redacted]",
+      "externalCalendarId": null,
+      "failureCount": 0,
+      "id": "1a817738-dec9-4f05-a9ba-f9aeb18e1116",
+      "includeInIcalFeed": true,
+      "ingestFailureCount": 0,
+      "ingestFutureRange": "2_years",
+      "ingestHistoricRange": "1_month",
+      "ingestLastFailureAt": null,
+      "ingestNextAttemptAt": null,
+      "ingestSeq": 0,
+      "ingestWindowEnd": "2028-12-28T00:00:00+00:00",
+      "ingestWindowRecordedAt": "2026-12-28T11:13:34.405+00:00",
+      "ingestWindowStart": "2026-11-28T00:00:00+00:00",
+      "lastFailureAt": null,
+      "markEventsAsPrivate": false,
+      "name": "Team",
+      "nextAttemptAt": null,
+      "originalName": "team",
+      "providerMissingSince": null,
+      "storedEventCount": null,
+      "syncFutureRange": "2_years",
+      "syncHistoricRange": "1_month",
+      "syncToken": "[redacted]",
+      "treatFullDayTimedEventsAsAllDay": false,
+      "unavailableSince": null,
+      "updatedAt": "2026-12-28T11:13:34.406+00:00",
+      "url": "http://feed:8080/team.ics",
+      "userId": "yayArxNjcdYHKUAlNsJubUFbn85uGeJf"
+     },
+     "table": "public.calendars"
+    },
+    {
+     "in_failing_run": false,
+     "row": {
+      "accountId": "cb890f54-a8c3-49a3-ac1c-bcedd106279c",
+      "calendarType": "ical",
+      "calendarUrl": null,
+      "capabilities": [
+       "pull"
+      ],
+      "createdAt": "2026-12-28T11:13:21.787297+00:00",
+      "customEventName": "{{calendar_name}}",
+      "disableEventReminders": false,
+      "disabled": false,
+      "excludeAllDayEvents": false,
+      "excludeAvailabilities": [],
+      "excludeEventDescription": true,
+      "excludeEventLocation": true,
+      "excludeEventMeetingLink": true,
+      "excludeEventName": true,
+      "excludeFocusTime": false,
+      "excludeOutOfOffice": false,
+      "excludeTitleKeywords": "[redacted]",
+      "externalCalendarId": null,
+      "failureCount": 0,
+      "id": "a277e11d-dc7e-4dd8-a266-75bc4979f90d",
+      "includeInIcalFeed": true,
+      "ingestFailureCount": 0,
+      "ingestFutureRange": "2_years",
+      "ingestHistoricRange": "1_month",
+      "ingestLastFailureAt": null,
+      "ingestNextAttemptAt": null,
+      "ingestSeq": 0,
+      "ingestWindowEnd": "2028-12-28T00:00:00+00:00",
+      "ingestWindowRecordedAt": "2026-12-28T11:13:21.826+00:00",
+      "ingestWindowStart": "2026-11-28T00:00:00+00:00",
+      "lastFailureAt": null,
+      "markEventsAsPrivate": false,
+      "name": "Work",
+      "nextAttemptAt": null,
+      "originalName": "work",
+      "providerMissingSince": null,
+      "storedEventCount": null,
+      "syncFutureRange": "2_years",
+      "syncHistoricRange": "1_month",
+      "syncToken": "[redacted]",
+      "treatFullDayTimedEventsAsAllDay": false,
+      "unavailableSince": null,
+      "updatedAt": "2026-12-28T11:13:21.827+00:00",
+      "url": "http://feed:8080/work.ics",
+      "userId": "yayArxNjcdYHKUAlNsJubUFbn85uGeJf"
+     },
+     "table": "public.calendars"
+    },
+    {
+     "in_failing_run": false,
+     "row": {
+      "availability": null,
+      "calendarId": "1a817738-dec9-4f05-a9ba-f9aeb18e1116",
+      "conference": null,
+      "createdAt": "2026-12-28T11:13:34.352909+00:00",
+      "description": "Agenda https://meet.google.com/abc-defg-hij",
+      "endTime": "2027-01-15T10:00:00+00:00",
+      "exceptionDates": null,
+      "id": "217e9ee3-49b8-486c-b551-fab8c3c10ba3",
+      "isAllDay": false,
+      "location": null,
+      "meetingLink": "https://meet.google.com/abc-defg-hij",
+      "recurrenceId": null,
+      "recurrenceRule": null,
+      "sourceEventId": null,
+      "sourceEventType": "default",
+      "sourceEventUid": "team-1@example.test",
+      "startTime": "2027-01-15T09:00:00+00:00",
+      "startTimeZone": null,
+      "title": "Planning"
+     },
+     "table": "public.event_states"
+    },
+    {
+     "in_failing_run": false,
+     "row": {
+      "availability": null,
+      "calendarId": "a277e11d-dc7e-4dd8-a266-75bc4979f90d",
+      "conference": null,
+      "createdAt": "2026-12-28T11:13:21.815443+00:00",
+      "description": "Agenda https://meet.google.com/abc-defg-hij",
+      "endTime": "2027-01-15T10:00:00+00:00",
+      "exceptionDates": null,
+      "id": "418b62df-d5ec-4ab9-b394-459178c473f8",
+      "isAllDay": false,
+      "location": null,
+      "meetingLink": null,
+      "recurrenceId": null,
+      "recurrenceRule": null,
+      "sourceEventId": null,
+      "sourceEventType": "default",
+      "sourceEventUid": "work-1@example.test",
+      "startTime": "2027-01-15T09:00:00+00:00",
+      "startTimeZone": null,
+      "title": "Planning"
+     },
+     "table": "public.event_states"
+    },
+    {
+     "in_failing_run": false,
+     "row": {
+      "calendarId": "a277e11d-dc7e-4dd8-a266-75bc4979f90d",
+      "createdAt": "2026-12-28T11:13:21.787297+00:00",
+      "feedId": "e446c75a-739d-43c2-897e-285bb255a5c6",
+      "id": "62025cf5-afc4-4ad0-8936-02f89af3ff44"
+     },
+     "table": "public.ical_feed_calendars"
+    },
+    {
+     "in_failing_run": false,
+     "row": {
+      "calendarId": "1a817738-dec9-4f05-a9ba-f9aeb18e1116",
+      "createdAt": "2026-12-28T11:13:34.264112+00:00",
+      "feedId": "e446c75a-739d-43c2-897e-285bb255a5c6",
+      "id": "ba7fca0f-3825-4731-bbaf-381248e6cb6b"
+     },
+     "table": "public.ical_feed_calendars"
+    },
+    {
+     "in_failing_run": false,
+     "row": {
+      "createdAt": "2026-12-28T11:13:21.787297+00:00",
+      "customEventName": "Busy",
+      "excludeAllDayEvents": false,
+      "excludeFocusTime": false,
+      "excludeOutOfOffice": false,
+      "id": "e446c75a-739d-43c2-897e-285bb255a5c6",
+      "includeEventDescription": false,
+      "includeEventLocation": false,
+      "includeEventName": false,
+      "isDefault": true,
+      "legacyAlias": false,
+      "name": "My Calendar",
+      "token": "[redacted]",
+      "updatedAt": "2026-12-28T11:13:21.787297+00:00",
+      "userId": "yayArxNjcdYHKUAlNsJubUFbn85uGeJf"
+     },
+     "table": "public.ical_feeds"
+    },
+    {
+     "in_failing_run": false,
+     "row": {
+      "createdAt": "2026-12-28T11:13:21.71+00:00",
+      "expiresAt": "2027-01-04T11:13:21.71+00:00",
+      "id": "OSPyIal85OYnSKTM6bDuKDZndXInfPQl",
+      "ipAddress": "",
+      "token": "[redacted]",
+      "updatedAt": "2026-12-28T11:13:21.71+00:00",
+      "userAgent": "ureq/3.6.0",
+      "userId": "yayArxNjcdYHKUAlNsJubUFbn85uGeJf"
+     },
+     "table": "public.session"
+    },
+    {
+     "in_failing_run": false,
+     "row": {
+      "calendarId": "1a817738-dec9-4f05-a9ba-f9aeb18e1116",
+      "createdAt": "2026-12-28T11:13:34.264112+00:00",
+      "dueAt": "2026-12-28T11:13:34.264112+00:00",
+      "failureCount": 0,
+      "lastAttemptAt": null,
+      "lastFailureAt": null,
+      "lastSuccessAt": null,
+      "leaseToken": "[redacted]",
+      "leasedUntil": null,
+      "parkedReason": null,
+      "releaseSeq": 0,
+      "updatedAt": "2026-12-28T11:13:34.264112+00:00",
+      "wakeCorrelationId": null,
+      "wakeDueAt": "2026-12-28T11:13:34.264112+00:00",
+      "wakeReceivedAt": "2026-12-28T11:13:34.264112+00:00",
+      "wakeSeq": 1
+     },
+     "table": "public.source_ingest_schedule"
+    },
+    {
+     "in_failing_run": false,
+     "row": {
+      "calendarId": "a277e11d-dc7e-4dd8-a266-75bc4979f90d",
+      "createdAt": "2026-12-28T11:13:21.787297+00:00",
+      "dueAt": "2026-12-28T11:13:21.787297+00:00",
+      "failureCount": 0,
+      "lastAttemptAt": null,
+      "lastFailureAt": null,
+      "lastSuccessAt": null,
+      "leaseToken": "[redacted]",
+      "leasedUntil": null,
+      "parkedReason": null,
+      "releaseSeq": 0,
+      "updatedAt": "2026-12-28T11:13:21.787297+00:00",
+      "wakeCorrelationId": null,
+      "wakeDueAt": "2026-12-28T11:13:21.787297+00:00",
+      "wakeReceivedAt": "2026-12-28T11:13:21.787297+00:00",
+      "wakeSeq": 1
+     },
+     "table": "public.source_ingest_schedule"
+    },
+    {
+     "in_failing_run": false,
+     "row": {
+      "id": "0afde9cf-3082-48c7-a4bc-8fad6e68a46f",
+      "milestone": "first_calendar_connected",
+      "reachedAt": "2026-12-28T11:13:21.804618+00:00",
+      "userId": "yayArxNjcdYHKUAlNsJubUFbn85uGeJf"
+     },
+     "table": "public.user_milestones"
+    }
+   ],
+   "finding": {
+    "actual": true,
+    "class": "BEHAVIORAL_DIVERGENCE",
+    "downstream": false,
+    "expected": null,
+    "identity": {
+     "kind": "type",
+     "op": "share-details",
+     "origin": null,
+     "path": "$.excludeEventMeetingLink",
+     "pattern": "broke_expected",
+     "version": "v2"
+    },
+    "note": null
+   },
+   "first_schedule": "add-team@v1 !migrate !start_v2 !stop_v1 share-details@v2 read-work@v2",
+   "outcome": "complete",
+   "reruns": {
+    "of": 3,
+    "same": 3
+   },
+   "schedules": 4
+  },
+  {
+   "attribution": {
+    "labels": [
+     "version_incompatibility",
+     "migration_or_backfill"
+    ],
+    "necessary_in_this_context": [
+     "In this scenario and schedule, changing the position of 'migrate' removed the divergence in 3 of 3 runs."
+    ],
+    "not_necessary": [
+     "the position of 'stop_v1'"
+    ],
+    "not_tested": [
+     {
+      "change": "the version of 'add-team' to v2",
+      "why": "v2 isn't running at this point"
+     },
+     {
+      "change": "the version of 'share-details' to v1",
+      "why": "v1 isn't running at this point"
+     },
+     {
+      "change": "the version of 'read-work' to v1",
+      "why": "v1 isn't running at this point"
+     },
+     {
+      "change": "the position of 'start_v2'",
+      "why": "the rollout allows no other position"
+     }
+    ],
+    "schedules_without_it": [
+     "!migrate add-team@v1 !start_v2 !stop_v1 share-details@v2 read-work@v2"
+    ]
+   },
+   "database": [
+    {
+     "in_failing_run": true,
+     "row": {
+      "agentFeedbackEnabled": true,
+      "createdAt": "2026-12-28T11:14:27.003+00:00",
+      "email": "ada@local",
+      "emailVerified": true,
+      "id": "vRtY0QXsQqrfQaV7lgp3hYdJRm1ushPr",
+      "image": null,
+      "name": "ada",
+      "updatedAt": "2026-12-28T11:14:27.003+00:00",
+      "username": "ada"
+     },
+     "table": "public.\"user\""
+    },
+    {
+     "in_failing_run": true,
+     "row": {
+      "accessToken": "[redacted]",
+      "accessTokenExpiresAt": "[redacted]",
+      "accountId": "vRtY0QXsQqrfQaV7lgp3hYdJRm1ushPr",
+      "createdAt": "2026-12-28T11:14:27.006+00:00",
+      "id": "RkMYClqzXG9sI1gf0DpsG1z90Do9Sc7e",
+      "idToken": "[redacted]",
+      "password": "[redacted]",
+      "providerId": "credential",
+      "refreshToken": "[redacted]",
+      "refreshTokenExpiresAt": "[redacted]",
+      "scope": null,
+      "updatedAt": "2026-12-28T11:14:27.006+00:00",
+      "userId": "vRtY0QXsQqrfQaV7lgp3hYdJRm1ushPr"
+     },
+     "table": "public.account"
+    },
+    {
+     "in_failing_run": true,
+     "row": {
+      "accountId": null,
+      "authType": "none",
+      "caldavCredentialId": null,
+      "calendarsRefreshAttemptedAt": null,
+      "calendarsRefreshedAt": null,
+      "createdAt": "2026-12-28T11:14:29.08827+00:00",
+      "displayName": "http://feed:8080/work.ics",
+      "email": null,
+      "id": "6fb5ffef-80e2-4881-b23c-5e5ffba2057b",
+      "needsReauthentication": false,
+      "oauthCredentialId": null,
+      "provider": "ics",
+      "reauthenticationSource": null,
+      "updatedAt": "2026-12-28T11:14:29.08827+00:00",
+      "userId": "vRtY0QXsQqrfQaV7lgp3hYdJRm1ushPr"
+     },
+     "table": "public.calendar_accounts"
+    },
+    {
+     "in_failing_run": true,
+     "row": {
+      "accountId": null,
+      "authType": "none",
+      "caldavCredentialId": null,
+      "calendarsRefreshAttemptedAt": null,
+      "calendarsRefreshedAt": null,
+      "createdAt": "2026-12-28T11:14:29.111832+00:00",
+      "displayName": "http://feed:8080/team.ics",
+      "email": null,
+      "id": "71ebaf70-a155-406d-822c-42325185ea21",
+      "needsReauthentication": false,
+      "oauthCredentialId": null,
+      "provider": "ics",
+      "reauthenticationSource": null,
+      "updatedAt": "2026-12-28T11:14:29.111832+00:00",
+      "userId": "vRtY0QXsQqrfQaV7lgp3hYdJRm1ushPr"
+     },
+     "table": "public.calendar_accounts"
+    },
+    {
+     "in_failing_run": true,
+     "row": {
+      "calendarId": "6a96bde2-28e4-4a2e-b1f1-de1df929799e",
+      "contentHash": "7554f5174e7b4dbf3f0bad347c14ab1e19f2bd13b7375c549e1c66e546caa073",
+      "createdAt": "2026-12-28T11:14:29.133678+00:00",
+      "ical": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//test//EN\r\nX-WR-CALNAME:work\r\nBEGIN:VEVENT\r\nUID:work-1@example.test\r\nDTSTAMP:20261201T090000Z\r\nDTSTART:20270115T090000Z\r\nDTEND:20270115T100000Z\r\nSUMMARY:Planning\r\nDESCRIPTION:Agenda https://meet.google.com/abc-defg-hij\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+      "id": "8a60b3d1-8044-40a5-a63f-7c440ccaa044",
+      "public": false
+     },
+     "table": "public.calendar_snapshots"
+    },
+    {
+     "in_failing_run": true,
+     "row": {
+      "calendarId": "8c92cec9-eb11-4a6c-b197-d378e7866768",
+      "contentHash": "d50245bef1fda7cb442deb44642f36bfdb313dfb4b147b078adb83bb9f5a9438",
+      "createdAt": "2026-12-28T11:14:29.13577+00:00",
+      "ical": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//test//EN\r\nX-WR-CALNAME:team\r\nBEGIN:VEVENT\r\nUID:team-1@example.test\r\nDTSTAMP:20261201T090000Z\r\nDTSTART:20270115T090000Z\r\nDTEND:20270115T100000Z\r\nSUMMARY:Planning\r\nDESCRIPTION:Agenda https://meet.google.com/abc-defg-hij\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+      "id": "236dd0c2-de81-459f-b100-6e2ce2467f2d",
+      "public": false
+     },
+     "table": "public.calendar_snapshots"
+    },
+    {
+     "in_failing_run": true,
+     "row": {
+      "accountId": "6fb5ffef-80e2-4881-b23c-5e5ffba2057b",
+      "calendarType": "ical",
+      "calendarUrl": null,
+      "capabilities": [
+       "pull"
+      ],
+      "createdAt": "2026-12-28T11:14:29.08827+00:00",
+      "customEventName": "{{calendar_name}}",
+      "disableEventReminders": false,
+      "disabled": false,
+      "excludeAllDayEvents": false,
+      "excludeAvailabilities": [],
+      "excludeEventDescription": true,
+      "excludeEventLocation": true,
+      "excludeEventMeetingLink": true,
+      "excludeEventName": true,
+      "excludeFocusTime": false,
+      "excludeOutOfOffice": false,
+      "excludeTitleKeywords": "[redacted]",
+      "externalCalendarId": null,
+      "failureCount": 0,
+      "id": "6a96bde2-28e4-4a2e-b1f1-de1df929799e",
+      "includeInIcalFeed": true,
+      "ingestFailureCount": 0,
+      "ingestFutureRange": "2_years",
+      "ingestHistoricRange": "1_month",
+      "ingestLastFailureAt": null,
+      "ingestNextAttemptAt": null,
+      "ingestSeq": 0,
+      "ingestWindowEnd": "2028-12-28T00:00:00+00:00",
+      "ingestWindowRecordedAt": "2026-12-28T11:14:29.147+00:00",
+      "ingestWindowStart": "2026-11-28T00:00:00+00:00",
+      "lastFailureAt": null,
+      "markEventsAsPrivate": false,
+      "name": "Work",
+      "nextAttemptAt": null,
+      "originalName": "work",
+      "providerMissingSince": null,
+      "storedEventCount": null,
+      "syncFutureRange": "2_years",
+      "syncHistoricRange": "1_month",
+      "syncToken": "[redacted]",
+      "treatFullDayTimedEventsAsAllDay": false,
+      "unavailableSince": null,
+      "updatedAt": "2026-12-28T11:14:29.147+00:00",
+      "url": "http://feed:8080/work.ics",
+      "userId": "vRtY0QXsQqrfQaV7lgp3hYdJRm1ushPr"
+     },
+     "table": "public.calendars"
+    },
+    {
+     "in_failing_run": true,
+     "row": {
+      "accountId": "71ebaf70-a155-406d-822c-42325185ea21",
+      "calendarType": "ical",
+      "calendarUrl": null,
+      "capabilities": [
+       "pull"
+      ],
+      "createdAt": "2026-12-28T11:14:29.111832+00:00",
+      "customEventName": "{{calendar_name}}",
+      "disableEventReminders": false,
+      "disabled": false,
+      "excludeAllDayEvents": false,
+      "excludeAvailabilities": [],
+      "excludeEventDescription": false,
+      "excludeEventLocation": true,
+      "excludeEventMeetingLink": true,
+      "excludeEventName": true,
+      "excludeFocusTime": false,
+      "excludeOutOfOffice": false,
+      "excludeTitleKeywords": "[redacted]",
+      "externalCalendarId": null,
+      "failureCount": 0,
+      "id": "8c92cec9-eb11-4a6c-b197-d378e7866768",
+      "includeInIcalFeed": true,
+      "ingestFailureCount": 0,
+      "ingestFutureRange": "2_years",
+      "ingestHistoricRange": "1_month",
+      "ingestLastFailureAt": null,
+      "ingestNextAttemptAt": null,
+      "ingestSeq": 0,
+      "ingestWindowEnd": "2028-12-28T00:00:00+00:00",
+      "ingestWindowRecordedAt": "2026-12-28T11:14:29.147+00:00",
+      "ingestWindowStart": "2026-11-28T00:00:00+00:00",
+      "lastFailureAt": null,
+      "markEventsAsPrivate": false,
+      "name": "Team",
+      "nextAttemptAt": null,
+      "originalName": "team",
+      "providerMissingSince": null,
+      "storedEventCount": null,
+      "syncFutureRange": "2_years",
+      "syncHistoricRange": "1_month",
+      "syncToken": "[redacted]",
+      "treatFullDayTimedEventsAsAllDay": false,
+      "unavailableSince": null,
+      "updatedAt": "2026-12-28T11:14:41.443+00:00",
+      "url": "http://feed:8080/team.ics",
+      "userId": "vRtY0QXsQqrfQaV7lgp3hYdJRm1ushPr"
+     },
+     "table": "public.calendars"
+    },
+    {
+     "in_failing_run": true,
+     "row": {
+      "availability": null,
+      "calendarId": "6a96bde2-28e4-4a2e-b1f1-de1df929799e",
+      "conference": null,
+      "createdAt": "2026-12-28T11:14:29.133678+00:00",
+      "description": "Agenda https://meet.google.com/abc-defg-hij",
+      "endTime": "2027-01-15T10:00:00+00:00",
+      "exceptionDates": null,
+      "id": "c3b155fb-4040-4293-8be8-fb07805a0053",
+      "isAllDay": false,
+      "location": null,
+      "meetingLink": null,
+      "recurrenceId": null,
+      "recurrenceRule": null,
+      "sourceEventId": null,
+      "sourceEventType": "default",
+      "sourceEventUid": "work-1@example.test",
+      "startTime": "2027-01-15T09:00:00+00:00",
+      "startTimeZone": null,
+      "title": "Planning"
+     },
+     "table": "public.event_states"
+    },
+    {
+     "in_failing_run": true,
+     "row": {
+      "availability": null,
+      "calendarId": "8c92cec9-eb11-4a6c-b197-d378e7866768",
+      "conference": null,
+      "createdAt": "2026-12-28T11:14:29.13577+00:00",
+      "description": "Agenda https://meet.google.com/abc-defg-hij",
+      "endTime": "2027-01-15T10:00:00+00:00",
+      "exceptionDates": null,
+      "id": "c7ed0524-14ee-49a2-8c5f-e81f82ce1f8a",
+      "isAllDay": false,
+      "location": null,
+      "meetingLink": null,
+      "recurrenceId": null,
+      "recurrenceRule": null,
+      "sourceEventId": null,
+      "sourceEventType": "default",
+      "sourceEventUid": "team-1@example.test",
+      "startTime": "2027-01-15T09:00:00+00:00",
+      "startTimeZone": null,
+      "title": "Planning"
+     },
+     "table": "public.event_states"
+    },
+    {
+     "in_failing_run": true,
+     "row": {
+      "calendarId": "6a96bde2-28e4-4a2e-b1f1-de1df929799e",
+      "createdAt": "2026-12-28T11:14:29.08827+00:00",
+      "feedId": "5d4da381-6661-45e4-8fa0-5e9008b44aba",
+      "id": "347d2665-21cd-41e7-9f61-293075294592"
+     },
+     "table": "public.ical_feed_calendars"
+    },
+    {
+     "in_failing_run": true,
+     "row": {
+      "calendarId": "8c92cec9-eb11-4a6c-b197-d378e7866768",
+      "createdAt": "2026-12-28T11:14:29.111832+00:00",
+      "feedId": "5d4da381-6661-45e4-8fa0-5e9008b44aba",
+      "id": "915f4ade-d85a-4a5a-a8c2-02a158589c43"
+     },
+     "table": "public.ical_feed_calendars"
+    },
+    {
+     "in_failing_run": true,
+     "row": {
+      "createdAt": "2026-12-28T11:14:29.08827+00:00",
+      "customEventName": "Busy",
+      "excludeAllDayEvents": false,
+      "excludeFocusTime": false,
+      "excludeOutOfOffice": false,
+      "id": "5d4da381-6661-45e4-8fa0-5e9008b44aba",
+      "includeEventDescription": false,
+      "includeEventLocation": false,
+      "includeEventName": false,
+      "isDefault": true,
+      "legacyAlias": false,
+      "name": "My Calendar",
+      "token": "[redacted]",
+      "updatedAt": "2026-12-28T11:14:29.08827+00:00",
+      "userId": "vRtY0QXsQqrfQaV7lgp3hYdJRm1ushPr"
+     },
+     "table": "public.ical_feeds"
+    },
+    {
+     "in_failing_run": true,
+     "row": {
+      "createdAt": "2026-12-28T11:14:27.009+00:00",
+      "expiresAt": "2027-01-04T11:14:27.009+00:00",
+      "id": "mtjaw9NHy6IMQIBV9TZjjeaZekxnYR89",
+      "ipAddress": "",
+      "token": "[redacted]",
+      "updatedAt": "2026-12-28T11:14:27.009+00:00",
+      "userAgent": "ureq/3.6.0",
+      "userId": "vRtY0QXsQqrfQaV7lgp3hYdJRm1ushPr"
+     },
+     "table": "public.session"
+    },
+    {
+     "in_failing_run": true,
+     "row": {
+      "calendarId": "6a96bde2-28e4-4a2e-b1f1-de1df929799e",
+      "createdAt": "2026-12-28T11:14:29.08827+00:00",
+      "dueAt": "2026-12-28T11:14:29.08827+00:00",
+      "failureCount": 0,
+      "lastAttemptAt": null,
+      "lastFailureAt": null,
+      "lastSuccessAt": null,
+      "leaseToken": "[redacted]",
+      "leasedUntil": null,
+      "parkedReason": null,
+      "releaseSeq": 0,
+      "updatedAt": "2026-12-28T11:14:29.08827+00:00",
+      "wakeCorrelationId": null,
+      "wakeDueAt": "2026-12-28T11:14:29.08827+00:00",
+      "wakeReceivedAt": "2026-12-28T11:14:29.08827+00:00",
+      "wakeSeq": 1
+     },
+     "table": "public.source_ingest_schedule"
+    },
+    {
+     "in_failing_run": true,
+     "row": {
+      "calendarId": "8c92cec9-eb11-4a6c-b197-d378e7866768",
+      "createdAt": "2026-12-28T11:14:29.111832+00:00",
+      "dueAt": "2026-12-28T11:14:29.111832+00:00",
+      "failureCount": 0,
+      "lastAttemptAt": null,
+      "lastFailureAt": null,
+      "lastSuccessAt": null,
+      "leaseToken": "[redacted]",
+      "leasedUntil": null,
+      "parkedReason": null,
+      "releaseSeq": 0,
+      "updatedAt": "2026-12-28T11:14:29.111832+00:00",
+      "wakeCorrelationId": null,
+      "wakeDueAt": "2026-12-28T11:14:29.111832+00:00",
+      "wakeReceivedAt": "2026-12-28T11:14:29.111832+00:00",
+      "wakeSeq": 1
+     },
+     "table": "public.source_ingest_schedule"
+    },
+    {
+     "in_failing_run": true,
+     "row": {
+      "id": "110a9435-f918-48f4-ba18-7ae6cc5162b7",
+      "milestone": "first_calendar_connected",
+      "reachedAt": "2026-12-28T11:14:29.102556+00:00",
+      "userId": "vRtY0QXsQqrfQaV7lgp3hYdJRm1ushPr"
+     },
+     "table": "public.user_milestones"
+    },
+    {
+     "in_failing_run": false,
+     "row": {
+      "agentFeedbackEnabled": true,
+      "createdAt": "2026-12-28T11:13:21.704+00:00",
+      "email": "ada@local",
+      "emailVerified": true,
+      "id": "yayArxNjcdYHKUAlNsJubUFbn85uGeJf",
+      "image": null,
+      "name": "ada",
+      "updatedAt": "2026-12-28T11:13:21.704+00:00",
+      "username": "ada"
+     },
+     "table": "public.\"user\""
+    },
+    {
+     "in_failing_run": false,
+     "row": {
+      "accessToken": "[redacted]",
+      "accessTokenExpiresAt": "[redacted]",
+      "accountId": "yayArxNjcdYHKUAlNsJubUFbn85uGeJf",
+      "createdAt": "2026-12-28T11:13:21.708+00:00",
+      "id": "VrFUjsbuLwkPTNTylAxBulUIn8hap1AN",
+      "idToken": "[redacted]",
+      "password": "[redacted]",
+      "providerId": "credential",
+      "refreshToken": "[redacted]",
+      "refreshTokenExpiresAt": "[redacted]",
+      "scope": null,
+      "updatedAt": "2026-12-28T11:13:21.708+00:00",
+      "userId": "yayArxNjcdYHKUAlNsJubUFbn85uGeJf"
+     },
+     "table": "public.account"
+    },
+    {
+     "in_failing_run": false,
+     "row": {
+      "accountId": null,
+      "authType": "none",
+      "caldavCredentialId": null,
+      "calendarsRefreshAttemptedAt": null,
+      "calendarsRefreshedAt": null,
+      "createdAt": "2026-12-28T11:13:21.787297+00:00",
+      "displayName": "http://feed:8080/work.ics",
+      "email": null,
+      "id": "cb890f54-a8c3-49a3-ac1c-bcedd106279c",
+      "needsReauthentication": false,
+      "oauthCredentialId": null,
+      "provider": "ics",
+      "reauthenticationSource": null,
+      "updatedAt": "2026-12-28T11:13:21.787297+00:00",
+      "userId": "yayArxNjcdYHKUAlNsJubUFbn85uGeJf"
+     },
+     "table": "public.calendar_accounts"
+    },
+    {
+     "in_failing_run": false,
+     "row": {
+      "accountId": null,
+      "authType": "none",
+      "caldavCredentialId": null,
+      "calendarsRefreshAttemptedAt": null,
+      "calendarsRefreshedAt": null,
+      "createdAt": "2026-12-28T11:13:34.264112+00:00",
+      "displayName": "http://feed:8080/team.ics",
+      "email": null,
+      "id": "5e9393dc-7d6c-4dd9-89e5-8726da74399f",
+      "needsReauthentication": false,
+      "oauthCredentialId": null,
+      "provider": "ics",
+      "reauthenticationSource": null,
+      "updatedAt": "2026-12-28T11:13:34.264112+00:00",
+      "userId": "yayArxNjcdYHKUAlNsJubUFbn85uGeJf"
+     },
+     "table": "public.calendar_accounts"
+    },
+    {
+     "in_failing_run": false,
+     "row": {
+      "calendarId": "a277e11d-dc7e-4dd8-a266-75bc4979f90d",
+      "contentHash": "7554f5174e7b4dbf3f0bad347c14ab1e19f2bd13b7375c549e1c66e546caa073",
+      "createdAt": "2026-12-28T11:13:21.815443+00:00",
+      "ical": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//test//EN\r\nX-WR-CALNAME:work\r\nBEGIN:VEVENT\r\nUID:work-1@example.test\r\nDTSTAMP:20261201T090000Z\r\nDTSTART:20270115T090000Z\r\nDTEND:20270115T100000Z\r\nSUMMARY:Planning\r\nDESCRIPTION:Agenda https://meet.google.com/abc-defg-hij\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+      "id": "82b54148-1c70-4f26-87a8-dec728a71ae7",
+      "public": false
+     },
+     "table": "public.calendar_snapshots"
+    },
+    {
+     "in_failing_run": false,
+     "row": {
+      "calendarId": "1a817738-dec9-4f05-a9ba-f9aeb18e1116",
+      "contentHash": "d50245bef1fda7cb442deb44642f36bfdb313dfb4b147b078adb83bb9f5a9438",
+      "createdAt": "2026-12-28T11:13:34.352909+00:00",
+      "ical": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//test//EN\r\nX-WR-CALNAME:team\r\nBEGIN:VEVENT\r\nUID:team-1@example.test\r\nDTSTAMP:20261201T090000Z\r\nDTSTART:20270115T090000Z\r\nDTEND:20270115T100000Z\r\nSUMMARY:Planning\r\nDESCRIPTION:Agenda https://meet.google.com/abc-defg-hij\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+      "id": "58d6b527-bb87-4a4f-8c7e-cbe6a0af7a4c",
+      "public": false
+     },
+     "table": "public.calendar_snapshots"
+    },
+    {
+     "in_failing_run": false,
+     "row": {
+      "accountId": "5e9393dc-7d6c-4dd9-89e5-8726da74399f",
+      "calendarType": "ical",
+      "calendarUrl": null,
+      "capabilities": [
+       "pull"
+      ],
+      "createdAt": "2026-12-28T11:13:34.264112+00:00",
+      "customEventName": "{{calendar_name}}",
+      "disableEventReminders": false,
+      "disabled": false,
+      "excludeAllDayEvents": false,
+      "excludeAvailabilities": [],
+      "excludeEventDescription": false,
+      "excludeEventLocation": true,
+      "excludeEventMeetingLink": null,
+      "excludeEventName": true,
+      "excludeFocusTime": false,
+      "excludeOutOfOffice": false,
+      "excludeTitleKeywords": "[redacted]",
+      "externalCalendarId": null,
+      "failureCount": 0,
+      "id": "1a817738-dec9-4f05-a9ba-f9aeb18e1116",
+      "includeInIcalFeed": true,
+      "ingestFailureCount": 0,
+      "ingestFutureRange": "2_years",
+      "ingestHistoricRange": "1_month",
+      "ingestLastFailureAt": null,
+      "ingestNextAttemptAt": null,
+      "ingestSeq": 0,
+      "ingestWindowEnd": "2028-12-28T00:00:00+00:00",
+      "ingestWindowRecordedAt": "2026-12-28T11:13:34.405+00:00",
+      "ingestWindowStart": "2026-11-28T00:00:00+00:00",
+      "lastFailureAt": null,
+      "markEventsAsPrivate": false,
+      "name": "Team",
+      "nextAttemptAt": null,
+      "originalName": "team",
+      "providerMissingSince": null,
+      "storedEventCount": null,
+      "syncFutureRange": "2_years",
+      "syncHistoricRange": "1_month",
+      "syncToken": "[redacted]",
+      "treatFullDayTimedEventsAsAllDay": false,
+      "unavailableSince": null,
+      "updatedAt": "2026-12-28T11:13:34.406+00:00",
+      "url": "http://feed:8080/team.ics",
+      "userId": "yayArxNjcdYHKUAlNsJubUFbn85uGeJf"
+     },
+     "table": "public.calendars"
+    },
+    {
+     "in_failing_run": false,
+     "row": {
+      "accountId": "cb890f54-a8c3-49a3-ac1c-bcedd106279c",
+      "calendarType": "ical",
+      "calendarUrl": null,
+      "capabilities": [
+       "pull"
+      ],
+      "createdAt": "2026-12-28T11:13:21.787297+00:00",
+      "customEventName": "{{calendar_name}}",
+      "disableEventReminders": false,
+      "disabled": false,
+      "excludeAllDayEvents": false,
+      "excludeAvailabilities": [],
+      "excludeEventDescription": true,
+      "excludeEventLocation": true,
+      "excludeEventMeetingLink": true,
+      "excludeEventName": true,
+      "excludeFocusTime": false,
+      "excludeOutOfOffice": false,
+      "excludeTitleKeywords": "[redacted]",
+      "externalCalendarId": null,
+      "failureCount": 0,
+      "id": "a277e11d-dc7e-4dd8-a266-75bc4979f90d",
+      "includeInIcalFeed": true,
+      "ingestFailureCount": 0,
+      "ingestFutureRange": "2_years",
+      "ingestHistoricRange": "1_month",
+      "ingestLastFailureAt": null,
+      "ingestNextAttemptAt": null,
+      "ingestSeq": 0,
+      "ingestWindowEnd": "2028-12-28T00:00:00+00:00",
+      "ingestWindowRecordedAt": "2026-12-28T11:13:21.826+00:00",
+      "ingestWindowStart": "2026-11-28T00:00:00+00:00",
+      "lastFailureAt": null,
+      "markEventsAsPrivate": false,
+      "name": "Work",
+      "nextAttemptAt": null,
+      "originalName": "work",
+      "providerMissingSince": null,
+      "storedEventCount": null,
+      "syncFutureRange": "2_years",
+      "syncHistoricRange": "1_month",
+      "syncToken": "[redacted]",
+      "treatFullDayTimedEventsAsAllDay": false,
+      "unavailableSince": null,
+      "updatedAt": "2026-12-28T11:13:21.827+00:00",
+      "url": "http://feed:8080/work.ics",
+      "userId": "yayArxNjcdYHKUAlNsJubUFbn85uGeJf"
+     },
+     "table": "public.calendars"
+    },
+    {
+     "in_failing_run": false,
+     "row": {
+      "availability": null,
+      "calendarId": "1a817738-dec9-4f05-a9ba-f9aeb18e1116",
+      "conference": null,
+      "createdAt": "2026-12-28T11:13:34.352909+00:00",
+      "description": "Agenda https://meet.google.com/abc-defg-hij",
+      "endTime": "2027-01-15T10:00:00+00:00",
+      "exceptionDates": null,
+      "id": "217e9ee3-49b8-486c-b551-fab8c3c10ba3",
+      "isAllDay": false,
+      "location": null,
+      "meetingLink": "https://meet.google.com/abc-defg-hij",
+      "recurrenceId": null,
+      "recurrenceRule": null,
+      "sourceEventId": null,
+      "sourceEventType": "default",
+      "sourceEventUid": "team-1@example.test",
+      "startTime": "2027-01-15T09:00:00+00:00",
+      "startTimeZone": null,
+      "title": "Planning"
+     },
+     "table": "public.event_states"
+    },
+    {
+     "in_failing_run": false,
+     "row": {
+      "availability": null,
+      "calendarId": "a277e11d-dc7e-4dd8-a266-75bc4979f90d",
+      "conference": null,
+      "createdAt": "2026-12-28T11:13:21.815443+00:00",
+      "description": "Agenda https://meet.google.com/abc-defg-hij",
+      "endTime": "2027-01-15T10:00:00+00:00",
+      "exceptionDates": null,
+      "id": "418b62df-d5ec-4ab9-b394-459178c473f8",
+      "isAllDay": false,
+      "location": null,
+      "meetingLink": null,
+      "recurrenceId": null,
+      "recurrenceRule": null,
+      "sourceEventId": null,
+      "sourceEventType": "default",
+      "sourceEventUid": "work-1@example.test",
+      "startTime": "2027-01-15T09:00:00+00:00",
+      "startTimeZone": null,
+      "title": "Planning"
+     },
+     "table": "public.event_states"
+    },
+    {
+     "in_failing_run": false,
+     "row": {
+      "calendarId": "a277e11d-dc7e-4dd8-a266-75bc4979f90d",
+      "createdAt": "2026-12-28T11:13:21.787297+00:00",
+      "feedId": "e446c75a-739d-43c2-897e-285bb255a5c6",
+      "id": "62025cf5-afc4-4ad0-8936-02f89af3ff44"
+     },
+     "table": "public.ical_feed_calendars"
+    },
+    {
+     "in_failing_run": false,
+     "row": {
+      "calendarId": "1a817738-dec9-4f05-a9ba-f9aeb18e1116",
+      "createdAt": "2026-12-28T11:13:34.264112+00:00",
+      "feedId": "e446c75a-739d-43c2-897e-285bb255a5c6",
+      "id": "ba7fca0f-3825-4731-bbaf-381248e6cb6b"
+     },
+     "table": "public.ical_feed_calendars"
+    },
+    {
+     "in_failing_run": false,
+     "row": {
+      "createdAt": "2026-12-28T11:13:21.787297+00:00",
+      "customEventName": "Busy",
+      "excludeAllDayEvents": false,
+      "excludeFocusTime": false,
+      "excludeOutOfOffice": false,
+      "id": "e446c75a-739d-43c2-897e-285bb255a5c6",
+      "includeEventDescription": false,
+      "includeEventLocation": false,
+      "includeEventName": false,
+      "isDefault": true,
+      "legacyAlias": false,
+      "name": "My Calendar",
+      "token": "[redacted]",
+      "updatedAt": "2026-12-28T11:13:21.787297+00:00",
+      "userId": "yayArxNjcdYHKUAlNsJubUFbn85uGeJf"
+     },
+     "table": "public.ical_feeds"
+    },
+    {
+     "in_failing_run": false,
+     "row": {
+      "createdAt": "2026-12-28T11:13:21.71+00:00",
+      "expiresAt": "2027-01-04T11:13:21.71+00:00",
+      "id": "OSPyIal85OYnSKTM6bDuKDZndXInfPQl",
+      "ipAddress": "",
+      "token": "[redacted]",
+      "updatedAt": "2026-12-28T11:13:21.71+00:00",
+      "userAgent": "ureq/3.6.0",
+      "userId": "yayArxNjcdYHKUAlNsJubUFbn85uGeJf"
+     },
+     "table": "public.session"
+    },
+    {
+     "in_failing_run": false,
+     "row": {
+      "calendarId": "1a817738-dec9-4f05-a9ba-f9aeb18e1116",
+      "createdAt": "2026-12-28T11:13:34.264112+00:00",
+      "dueAt": "2026-12-28T11:13:34.264112+00:00",
+      "failureCount": 0,
+      "lastAttemptAt": null,
+      "lastFailureAt": null,
+      "lastSuccessAt": null,
+      "leaseToken": "[redacted]",
+      "leasedUntil": null,
+      "parkedReason": null,
+      "releaseSeq": 0,
+      "updatedAt": "2026-12-28T11:13:34.264112+00:00",
+      "wakeCorrelationId": null,
+      "wakeDueAt": "2026-12-28T11:13:34.264112+00:00",
+      "wakeReceivedAt": "2026-12-28T11:13:34.264112+00:00",
+      "wakeSeq": 1
+     },
+     "table": "public.source_ingest_schedule"
+    },
+    {
+     "in_failing_run": false,
+     "row": {
+      "calendarId": "a277e11d-dc7e-4dd8-a266-75bc4979f90d",
+      "createdAt": "2026-12-28T11:13:21.787297+00:00",
+      "dueAt": "2026-12-28T11:13:21.787297+00:00",
+      "failureCount": 0,
+      "lastAttemptAt": null,
+      "lastFailureAt": null,
+      "lastSuccessAt": null,
+      "leaseToken": "[redacted]",
+      "leasedUntil": null,
+      "parkedReason": null,
+      "releaseSeq": 0,
+      "updatedAt": "2026-12-28T11:13:21.787297+00:00",
+      "wakeCorrelationId": null,
+      "wakeDueAt": "2026-12-28T11:13:21.787297+00:00",
+      "wakeReceivedAt": "2026-12-28T11:13:21.787297+00:00",
+      "wakeSeq": 1
+     },
+     "table": "public.source_ingest_schedule"
+    },
+    {
+     "in_failing_run": false,
+     "row": {
+      "id": "0afde9cf-3082-48c7-a4bc-8fad6e68a46f",
+      "milestone": "first_calendar_connected",
+      "reachedAt": "2026-12-28T11:13:21.804618+00:00",
+      "userId": "yayArxNjcdYHKUAlNsJubUFbn85uGeJf"
+     },
+     "table": "public.user_milestones"
+    }
+   ],
+   "finding": {
+    "actual": true,
+    "class": "BEHAVIORAL_DIVERGENCE",
+    "downstream": true,
+    "expected": false,
+    "identity": {
+     "kind": "value",
+     "op": "final-team",
+     "origin": null,
+     "path": "$.excludeEventMeetingLink",
+     "pattern": "broke_expected",
+     "version": "v2"
+    },
+    "note": null
+   },
+   "first_schedule": "add-team@v1 !migrate !start_v2 !stop_v1 share-details@v2 read-work@v2",
+   "outcome": "complete",
+   "reruns": {
+    "of": 3,
+    "same": 3
+   },
+   "schedules": 16
+  }
+ ],
+ "exit_code": 1,
+ "format": 1,
+ "invalid_runs": [],
+ "not_judged": [],
+ "other": [
+  {
+   "finding": {
+    "actual": null,
+    "class": "EXPECTED_DIFFERENCE",
+    "downstream": false,
+    "expected": null,
+    "identity": {
+     "kind": "missing",
+     "op": "add-work",
+     "origin": null,
+     "path": "$.excludeEventMeetingLink",
+     "pattern": "matches_other",
+     "version": "v1"
+    },
+    "note": null
+   },
+   "schedules": 42
+  },
+  {
+   "finding": {
+    "actual": null,
+    "class": "EXPECTED_DIFFERENCE",
+    "downstream": false,
+    "expected": null,
+    "identity": {
+     "kind": "extra",
+     "op": "add-team",
+     "origin": null,
+     "path": "$.excludeEventMeetingLink",
+     "pattern": "matches_other",
+     "version": "v2"
+    },
+    "note": null
+   },
+   "schedules": 8
+  },
+  {
+   "finding": {
+    "actual": null,
+    "class": "EXPECTED_DIFFERENCE",
+    "downstream": false,
+    "expected": null,
+    "identity": {
+     "kind": "extra",
+     "op": "share-details",
+     "origin": null,
+     "path": "$.excludeEventMeetingLink",
+     "pattern": "matches_other",
+     "version": "v2"
+    },
+    "note": null
+   },
+   "schedules": 13
+  },
+  {
+   "finding": {
+    "actual": true,
+    "class": "EXPECTED_DIFFERENCE",
+    "downstream": false,
+    "expected": null,
+    "identity": {
+     "kind": "extra",
+     "op": "read-work",
+     "origin": null,
+     "path": "$.excludeEventMeetingLink",
+     "pattern": "matches_other",
+     "version": "v2"
+    },
+    "note": null
+   },
+   "schedules": 27
+  },
+  {
+   "finding": {
+    "actual": true,
+    "class": "EXPECTED_DIFFERENCE",
+    "downstream": false,
+    "expected": null,
+    "identity": {
+     "kind": "extra",
+     "op": "final-work",
+     "origin": null,
+     "path": "$.excludeEventMeetingLink",
+     "pattern": "matches_other",
+     "version": "v2"
+    },
+    "note": null
+   },
+   "schedules": 42
+  },
+  {
+   "finding": {
+    "actual": false,
+    "class": "EXPECTED_DIFFERENCE",
+    "downstream": false,
+    "expected": null,
+    "identity": {
+     "kind": "extra",
+     "op": "final-team",
+     "origin": null,
+     "path": "$.excludeEventMeetingLink",
+     "pattern": "matches_other",
+     "version": "v2"
+    },
+    "note": null
+   },
+   "schedules": 26
+  },
+  {
+   "finding": {
+    "actual": null,
+    "class": "EXPECTED_DIFFERENCE",
+    "downstream": false,
+    "expected": null,
+    "identity": {
+     "kind": "missing",
+     "op": "add-team",
+     "origin": null,
+     "path": "$.excludeEventMeetingLink",
+     "pattern": "matches_other",
+     "version": "v1"
+    },
+    "note": null
+   },
+   "schedules": 34
+  },
+  {
+   "finding": {
+    "actual": null,
+    "class": "EXPECTED_DIFFERENCE",
+    "downstream": false,
+    "expected": null,
+    "identity": {
+     "kind": "missing",
+     "op": "share-details",
+     "origin": null,
+     "path": "$.excludeEventMeetingLink",
+     "pattern": "matches_other",
+     "version": "v1"
+    },
+    "note": null
+   },
+   "schedules": 25
+  },
+  {
+   "finding": {
+    "actual": null,
+    "class": "EXPECTED_DIFFERENCE",
+    "downstream": false,
+    "expected": true,
+    "identity": {
+     "kind": "missing",
+     "op": "read-work",
+     "origin": null,
+     "path": "$.excludeEventMeetingLink",
+     "pattern": "matches_other",
+     "version": "v1"
+    },
+    "note": null
+   },
+   "schedules": 15
+  }
+ ],
+ "probes_that_change_data": [],
+ "result": null,
+ "rules": [
+  {
+   "hidden": 336,
+   "kind": "timestamp",
+   "op": "sign-up",
+   "path": "$.session.createdAt",
+   "reason": "The time of the run",
+   "used": 336
+  },
+  {
+   "hidden": 336,
+   "kind": "ignore",
+   "op": "sign-up",
+   "path": "$.session.expiresAt",
+   "reason": "Seven days after the start of the run",
+   "used": 336
+  },
+  {
+   "hidden": 336,
+   "kind": "identity",
+   "op": "sign-up",
+   "path": "$.session.id",
+   "reason": "Random",
+   "used": 336
+  },
+  {
+   "hidden": 336,
+   "kind": "identity",
+   "op": "sign-up",
+   "path": "$.session.token",
+   "reason": "Random",
+   "used": 336
+  },
+  {
+   "hidden": 336,
+   "kind": "timestamp",
+   "op": "sign-up",
+   "path": "$.session.updatedAt",
+   "reason": "The time of the run",
+   "used": 336
+  },
+  {
+   "hidden": 336,
+   "kind": "identity",
+   "op": "sign-up",
+   "path": "$.session.userId",
+   "reason": "Random",
+   "used": 336
+  },
+  {
+   "hidden": 336,
+   "kind": "timestamp",
+   "op": "sign-up",
+   "path": "$.user.createdAt",
+   "reason": "The time of the run",
+   "used": 336
+  },
+  {
+   "hidden": 336,
+   "kind": "identity",
+   "op": "sign-up",
+   "path": "$.user.id",
+   "reason": "Random",
+   "used": 336
+  },
+  {
+   "hidden": 336,
+   "kind": "timestamp",
+   "op": "sign-up",
+   "path": "$.user.updatedAt",
+   "reason": "The time of the run",
+   "used": 336
+  },
+  {
+   "hidden": 1008,
+   "kind": "identity",
+   "op": null,
+   "path": "$.accountId",
+   "reason": "Random",
+   "used": 1008
+  },
+  {
+   "hidden": 2016,
+   "kind": "timestamp",
+   "op": null,
+   "path": "$.createdAt",
+   "reason": "The time of the run",
+   "used": 2016
+  },
+  {
+   "hidden": 2016,
+   "kind": "timestamp",
+   "op": null,
+   "path": "$.updatedAt",
+   "reason": "The time of the run",
+   "used": 2016
+  },
+  {
+   "hidden": 1008,
+   "kind": "identity",
+   "op": null,
+   "path": "$.userId",
+   "reason": "Random",
+   "used": 1008
+  },
+  {
+   "hidden": 2016,
+   "kind": "identity",
+   "op": null,
+   "path": "$.id",
+   "reason": "Random",
+   "used": 2016
+  },
+  {
+   "hidden": 118,
+   "kind": "ignore",
+   "op": null,
+   "path": "$.ingestWindowStart",
+   "reason": "A background job fills it in after the calendar is created",
+   "used": 1008
+  },
+  {
+   "hidden": 118,
+   "kind": "ignore",
+   "op": null,
+   "path": "$.ingestWindowEnd",
+   "reason": "A background job fills it in after the calendar is created",
+   "used": 1008
+  },
+  {
+   "hidden": 118,
+   "kind": "ignore",
+   "op": null,
+   "path": "$.ingestWindowRecordedAt",
+   "reason": "A background job fills it in after the calendar is created",
+   "used": 1008
+  },
+  {
+   "hidden": 0,
+   "kind": "expected",
+   "op": null,
+   "path": "$.excludeEventMeetingLink",
+   "reason": "The release adds this field; clients of the old version ignore it",
+   "used": 736
+  }
+ ],
+ "runs": [
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "add-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "add-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "share-details",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "read-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "final-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "final-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 30806,
+   "outcome": "complete",
+   "schedule": "!migrate !start_v2 !stop_v1 add-team@v2 share-details@v2 read-work@v2",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "add-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "add-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "share-details",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "read-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "final-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "final-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 33247,
+   "outcome": "complete",
+   "schedule": "!migrate !start_v2 add-team@v1 !stop_v1 share-details@v2 read-work@v2",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "add-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "add-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "share-details",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "read-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "final-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "final-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 37728,
+   "outcome": "complete",
+   "schedule": "!migrate !start_v2 add-team@v1 share-details@v1 !stop_v1 read-work@v2",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "add-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "add-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "share-details",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "read-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "final-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "final-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 42758,
+   "outcome": "complete",
+   "schedule": "!migrate !start_v2 add-team@v1 share-details@v1 read-work@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "add-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "add-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "share-details",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "read-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "final-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "final-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 38111,
+   "outcome": "complete",
+   "schedule": "!migrate !start_v2 add-team@v1 share-details@v1 read-work@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "add-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "add-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "share-details",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "read-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "final-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "final-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 32164,
+   "outcome": "complete",
+   "schedule": "!migrate !start_v2 add-team@v1 share-details@v2 !stop_v1 read-work@v2",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "add-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "add-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "share-details",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "read-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "final-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "final-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 29039,
+   "outcome": "complete",
+   "schedule": "!migrate !start_v2 add-team@v1 share-details@v2 read-work@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "add-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "add-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "share-details",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "read-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "final-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "final-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 30897,
+   "outcome": "complete",
+   "schedule": "!migrate !start_v2 add-team@v1 share-details@v2 read-work@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "add-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "add-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "share-details",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "read-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "final-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "final-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 28437,
+   "outcome": "complete",
+   "schedule": "!migrate !start_v2 add-team@v2 !stop_v1 share-details@v2 read-work@v2",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "add-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "add-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "share-details",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "read-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "final-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "final-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 30781,
+   "outcome": "complete",
+   "schedule": "!migrate !start_v2 add-team@v2 share-details@v1 !stop_v1 read-work@v2",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "add-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "add-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "share-details",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "read-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "final-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "final-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 29712,
+   "outcome": "complete",
+   "schedule": "!migrate !start_v2 add-team@v2 share-details@v1 read-work@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "add-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "add-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "share-details",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "read-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "final-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "final-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 31260,
+   "outcome": "complete",
+   "schedule": "!migrate !start_v2 add-team@v2 share-details@v1 read-work@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "add-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "add-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "share-details",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "read-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "final-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "final-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 31256,
+   "outcome": "complete",
+   "schedule": "!migrate !start_v2 add-team@v2 share-details@v2 !stop_v1 read-work@v2",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "add-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "add-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "share-details",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "read-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "final-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "final-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 30745,
+   "outcome": "complete",
+   "schedule": "!migrate !start_v2 add-team@v2 share-details@v2 read-work@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "add-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "add-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "share-details",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "read-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "final-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "final-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 24657,
+   "outcome": "complete",
+   "schedule": "!migrate !start_v2 add-team@v2 share-details@v2 read-work@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "add-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "add-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "share-details",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "read-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "final-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "final-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 27433,
+   "outcome": "complete",
+   "schedule": "!migrate add-team@v1 !start_v2 !stop_v1 share-details@v2 read-work@v2",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "add-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "add-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "share-details",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "read-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "final-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "final-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 26459,
+   "outcome": "complete",
+   "schedule": "!migrate add-team@v1 !start_v2 share-details@v1 !stop_v1 read-work@v2",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "add-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "add-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "share-details",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "read-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "final-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "final-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 27341,
+   "outcome": "complete",
+   "schedule": "!migrate add-team@v1 !start_v2 share-details@v1 read-work@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "add-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "add-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "share-details",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "read-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "final-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "final-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 29918,
+   "outcome": "complete",
+   "schedule": "!migrate add-team@v1 !start_v2 share-details@v1 read-work@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "add-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "add-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "share-details",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "read-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "final-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "final-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 27218,
+   "outcome": "complete",
+   "schedule": "!migrate add-team@v1 !start_v2 share-details@v2 !stop_v1 read-work@v2",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "add-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "add-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "share-details",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "read-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "final-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "final-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 26738,
+   "outcome": "complete",
+   "schedule": "!migrate add-team@v1 !start_v2 share-details@v2 read-work@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "add-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "add-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "share-details",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "read-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "final-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "final-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 29627,
+   "outcome": "complete",
+   "schedule": "!migrate add-team@v1 !start_v2 share-details@v2 read-work@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "add-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "add-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "share-details",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "read-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "final-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "final-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 35931,
+   "outcome": "complete",
+   "schedule": "!migrate add-team@v1 share-details@v1 !start_v2 !stop_v1 read-work@v2",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "add-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "add-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "share-details",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "read-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "final-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "final-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 32953,
+   "outcome": "complete",
+   "schedule": "!migrate add-team@v1 share-details@v1 !start_v2 read-work@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "add-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "add-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "share-details",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "read-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "final-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "final-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 27919,
+   "outcome": "complete",
+   "schedule": "!migrate add-team@v1 share-details@v1 !start_v2 read-work@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "add-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "add-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "share-details",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "read-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "final-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "final-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 25722,
+   "outcome": "complete",
+   "schedule": "!migrate add-team@v1 share-details@v1 read-work@v1 !start_v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "add-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "add-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "share-details",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "broke_expected",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "extra",
+      "op": "read-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "extra",
+      "op": "final-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "broke_expected",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 24532,
+   "outcome": "complete",
+   "schedule": "add-team@v1 !migrate !start_v2 !stop_v1 share-details@v2 read-work@v2",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "add-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "add-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "share-details",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "read-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "final-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "broke_expected",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 27500,
+   "outcome": "complete",
+   "schedule": "add-team@v1 !migrate !start_v2 share-details@v1 !stop_v1 read-work@v2",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "add-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "add-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "share-details",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "read-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "final-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "broke_expected",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 25507,
+   "outcome": "complete",
+   "schedule": "add-team@v1 !migrate !start_v2 share-details@v1 read-work@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "add-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "add-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "share-details",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "read-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "final-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "broke_expected",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 31608,
+   "outcome": "complete",
+   "schedule": "add-team@v1 !migrate !start_v2 share-details@v1 read-work@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "add-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "add-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "share-details",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "broke_expected",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "extra",
+      "op": "read-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "extra",
+      "op": "final-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "broke_expected",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 30720,
+   "outcome": "complete",
+   "schedule": "add-team@v1 !migrate !start_v2 share-details@v2 !stop_v1 read-work@v2",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "add-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "add-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "share-details",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "broke_expected",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "missing",
+      "op": "read-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "extra",
+      "op": "final-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "broke_expected",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 32253,
+   "outcome": "complete",
+   "schedule": "add-team@v1 !migrate !start_v2 share-details@v2 read-work@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "add-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "add-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "share-details",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "broke_expected",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "extra",
+      "op": "read-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "extra",
+      "op": "final-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "broke_expected",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 30756,
+   "outcome": "complete",
+   "schedule": "add-team@v1 !migrate !start_v2 share-details@v2 read-work@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "add-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "add-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "share-details",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "read-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "final-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "broke_expected",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 31562,
+   "outcome": "complete",
+   "schedule": "add-team@v1 !migrate share-details@v1 !start_v2 !stop_v1 read-work@v2",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "add-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "add-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "share-details",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "read-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "final-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "broke_expected",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 32298,
+   "outcome": "complete",
+   "schedule": "add-team@v1 !migrate share-details@v1 !start_v2 read-work@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "add-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "add-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "share-details",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "read-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "final-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "broke_expected",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 34083,
+   "outcome": "complete",
+   "schedule": "add-team@v1 !migrate share-details@v1 !start_v2 read-work@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "add-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "add-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "share-details",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "read-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "final-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "broke_expected",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 28381,
+   "outcome": "complete",
+   "schedule": "add-team@v1 !migrate share-details@v1 read-work@v1 !start_v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "add-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "add-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "share-details",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "read-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "final-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "broke_expected",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 30194,
+   "outcome": "complete",
+   "schedule": "add-team@v1 share-details@v1 !migrate !start_v2 !stop_v1 read-work@v2",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "add-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "add-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "share-details",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "read-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "final-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "broke_expected",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 30318,
+   "outcome": "complete",
+   "schedule": "add-team@v1 share-details@v1 !migrate !start_v2 read-work@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "add-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "add-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "share-details",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "read-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "final-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "broke_expected",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 31274,
+   "outcome": "complete",
+   "schedule": "add-team@v1 share-details@v1 !migrate !start_v2 read-work@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "add-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "add-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "share-details",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "read-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "final-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "broke_expected",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 32533,
+   "outcome": "complete",
+   "schedule": "add-team@v1 share-details@v1 !migrate read-work@v1 !start_v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "add-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "add-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "share-details",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "read-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "final-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "broke_expected",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 27161,
+   "outcome": "complete",
+   "schedule": "add-team@v1 share-details@v1 read-work@v1 !migrate !start_v2 !stop_v1",
+   "valid": true
+  }
+ ],
+ "scenario": "pilot-keeper",
+ "schedules": {
+  "complete": true,
+  "coverage": 1.0,
+  "executed": 42,
+  "inconclusive": 0,
+  "legal": 42,
+  "seed": null,
+  "stopped": null,
+  "valid": 42
+ },
+ "seconds": {
+  "first_finding": 1091.947688594,
+  "setup": 30.301387965,
+  "total": 1911.088006267
+ },
+ "stages": {
+  "clone": {
+   "max": 474,
+   "median": 188,
+   "p95": 302,
+   "times": 59,
+   "total": 12071
+  },
+  "drop": {
+   "max": 222,
+   "median": 125,
+   "p95": 190,
+   "times": 59,
+   "total": 7712
+  },
+  "finish": {
+   "max": 9348,
+   "median": 9348,
+   "p95": 9348,
+   "times": 1,
+   "total": 9348
+  },
+  "migrate": {
+   "max": 7603,
+   "median": 5177,
+   "p95": 7101,
+   "times": 52,
+   "total": 279331
+  },
+  "ready": {
+   "max": 9008,
+   "median": 2824,
+   "p95": 5077,
+   "times": 108,
+   "total": 330297
+  },
+  "remove": {
+   "max": 5739,
+   "median": 3847,
+   "p95": 4468,
+   "times": 59,
+   "total": 230840
+  },
+  "request": {
+   "max": 2270,
+   "median": 53,
+   "p95": 326,
+   "times": 413,
+   "total": 42666
+  },
+  "session": {
+   "max": 30128,
+   "median": 30128,
+   "p95": 30128,
+   "times": 1,
+   "total": 30128
+  },
+  "start": {
+   "max": 4343,
+   "median": 2745,
+   "p95": 3283,
+   "times": 108,
+   "total": 301878
+  },
+  "stop": {
+   "max": 4082,
+   "median": 1938,
+   "p95": 2322,
+   "times": 49,
+   "total": 98461
+  },
+  "support": {
+   "max": 12366,
+   "median": 6609,
+   "p95": 7786,
+   "times": 59,
+   "total": 397114
+  },
+  "template": {
+   "max": 15018,
+   "median": 9665,
+   "p95": 9665,
+   "times": 2,
+   "total": 24683
+  }
+ },
+ "tool": "0.1.0",
+ "without_rollout": [],
+ "workers": 1,
+ "fixture": {
+  "scenario": "fixtures/pilot/keeper/scenario.yaml",
+  "expected_sha256": "8d415ab3c76882c0733a1d5d6976d44b8ab6bd2093b0c3f8b510d8e576c54a01",
+  "commit": "1cd3fc6",
+  "finished": "2026-12-28T11:14:57+00:00"
+ }
+}

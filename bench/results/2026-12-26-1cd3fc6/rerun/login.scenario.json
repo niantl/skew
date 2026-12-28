@@ -1,0 +1,15 @@
+{
+ "seed": "101",
+ "rerun": 1,
+ "different": [],
+ "runs": [
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 9210,
+   "outcome": "complete",
+   "schedule": "visit@v1 !start_v2 !stop_v1",
+   "valid": true
+  }
+ ]
+}

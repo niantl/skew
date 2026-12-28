@@ -1,0 +1,61 @@
+EXPECTED_DIFFERENCE
+  create-customer@v1 $.monthly value matches_other
+  expected: 16.67
+  actual:   16.66
+  in 204 of 204 schedules
+EXPECTED_DIFFERENCE
+  change-email@v2 $.monthly value matches_other
+  expected: 16.66
+  actual:   16.67
+  in 49 of 204 schedules
+EXPECTED_DIFFERENCE
+  read-customer@v2 $.monthly value matches_other
+  expected: 16.66
+  actual:   16.67
+  in 83 of 204 schedules
+EXPECTED_DIFFERENCE
+  create-late@v2 $.monthly value matches_other
+  expected: 16.66
+  actual:   16.67
+  in 98 of 204 schedules
+EXPECTED_DIFFERENCE
+  final-read@v2 $.monthly value matches_other
+  expected: 16.66
+  actual:   16.67
+  in 102 of 204 schedules
+EXPECTED_DIFFERENCE
+  change-email@v1 $.monthly value matches_other
+  expected: 16.67
+  actual:   16.66
+  in 155 of 204 schedules
+EXPECTED_DIFFERENCE
+  read-customer@v1 $.monthly value matches_other
+  expected: 16.67
+  actual:   16.66
+  in 121 of 204 schedules
+EXPECTED_DIFFERENCE
+  create-late@v1 $.monthly value matches_other
+  expected: 16.67
+  actual:   16.66
+  in 106 of 204 schedules
+EXPECTED_DIFFERENCE
+  final-read@v1 $.monthly value matches_other
+  expected: 16.67
+  actual:   16.66
+  in 102 of 204 schedules
+rule expected for * $.monthly (V2 rounds to the nearest cent and V1 cuts off; this is announced to clients): used 7140 times, hid 0 differences
+NO_VIOLATION_FOUND
+schedules: 204 of 204 legal ones run (100%), 204 valid, 0 inconclusive; 0 extra runs to confirm and explain
+time: 450 s in total, 74 s of it setup
+full report: .skew/runs/eaa0d601/report.json
+time clone: 212 times, median 177 ms, total 40018 ms
+time drop: 212 times, median 132 ms, total 37208 ms
+time finish: 2 times, median 14551 ms, total 29719 ms
+time migrate: 410 times, median 561 ms, total 244763 ms
+time ready: 417 times, median 413 ms, total 181525 ms
+time remove: 212 times, median 164 ms, total 36335 ms
+time request: 1060 times, median 12 ms, total 14426 ms
+time session: 2 times, median 29986 ms, total 72883 ms
+time start: 417 times, median 1 ms, total 21628 ms
+time stop: 205 times, median 164 ms, total 34089 ms
+time template: 4 times, median 7390 ms, total 42104 ms

@@ -1,0 +1,16 @@
+rule identity for * $.id (The database chooses a random UUID): used 7140 times, hid 7140 differences
+NO_VIOLATION_FOUND
+schedules: 204 of 204 legal ones run (100%), 204 valid, 0 inconclusive; 0 extra runs to confirm and explain
+time: 914 s in total, 119 s of it setup
+full report: .skew/runs/9cfe092f/report.json
+time clone: 212 times, median 387 ms, total 107576 ms
+time drop: 212 times, median 237 ms, total 73854 ms
+time finish: 2 times, median 43229 ms, total 107258 ms
+time migrate: 410 times, median 838 ms, total 495460 ms
+time ready: 417 times, median 619 ms, total 326204 ms
+time remove: 212 times, median 224 ms, total 71009 ms
+time request: 1060 times, median 16 ms, total 23537 ms
+time session: 2 times, median 49347 ms, total 118619 ms
+time start: 417 times, median 2 ms, total 61381 ms
+time stop: 205 times, median 221 ms, total 71504 ms
+time template: 4 times, median 8155 ms, total 56268 ms

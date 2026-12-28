@@ -1,0 +1,426 @@
+BEHAVIORAL_DIVERGENCE
+  read-status@v2 $.data.expectedSigners[*].email value matches_neither
+  expected: "sam.hill@example.test"
+  actual:   "Sam.Hill@example.test"
+  this value was sent by: expect-sam
+  schedule: Schedule(Complete): !migrate !start_v2 expect-sam@v1 !stop_v1 expect-dana-again@v2 sam-signs@v2 read-status@v2
+  evidence: the same failure in 3 of 3 reruns, and in 29 of 99 schedules
+  In this scenario and schedule, changing the version of 'expect-sam' to v2 removed the divergence in 3 of 3 runs.
+  still there after changing: the position of 'start_v2'; the position of 'stop_v1'
+  not tested: the version of 'expect-dana-again' to v1, because v1 isn't running at this point
+  not tested: the version of 'sam-signs' to v1, because v1 isn't running at this point
+  not tested: the version of 'read-status' to v1, because v1 isn't running at this point
+  not tested: the position of 'migrate', because the rollout allows no other position
+  kind: version incompatibility
+  database: 20 rows differ from a run whose rollout ended before the first explored request (shown, not judged)
+    here only  public.documents: {"allow_download":true,"checksum":"","checksum_algorithm":"SHA-256","created_at":"2026-12-28T05:16:05.37118+00:00","created_by":"owner@example.test","deleted_at":null,"description":"","doc_id":"policy...
+    here only  public.expected_signers: {"added_at":"2026-12-28T05:16:05.378003+00:00","added_by":"owner@example.test","doc_id":"policy-2026","email":"dana.reed@example.test","id":1,"name":"Dana Reed","notes":null,"tenant_id":"4e90b526-4ff2...
+    here only  public.expected_signers: {"added_at":"2026-12-28T05:16:06.36375+00:00","added_by":"owner@example.test","doc_id":"policy-2026","email":"Sam.Hill@example.test","id":2,"name":"Sam Hill","notes":null,"tenant_id":"4e90b526-4ff2-4f...
+    here only  public.instance_metadata: {"config_seeded_at":"2026-12-28T05:16:05.315744+00:00","created_at":"2026-12-28T05:08:30.359538+00:00","id":"4e90b526-4ff2-4fee-97af-d89108edd337"}
+    here only  public.signatures: {"created_at":"2026-12-28T05:16:06.512805+00:00","doc_checksum":null,"doc_deleted_at":null,"doc_id":"policy-2026","hash_version":1,"id":1,"nonce":"OInQVm0IoKfSdtis6rQzpQ","payload_hash":"A6E8TyNLQlnHs...
+    here only  public.tenant_config: {"category":"general","config":{"allowed_domains":null,"only_admin_can_create":false,"organisation":"Test","organisation_domain":""},"created_at":"2026-12-28T05:16:05.303905+00:00","id":1,"secrets_enc...
+BEHAVIORAL_DIVERGENCE (downstream of an earlier divergence)
+  final-status@v2 $.data.expectedSigners[*].email value matches_neither
+  expected: "sam.hill@example.test"
+  actual:   "Sam.Hill@example.test"
+  this value was sent by: expect-sam
+  schedule: Schedule(Complete): !migrate !start_v2 expect-sam@v1 !stop_v1 expect-dana-again@v2 sam-signs@v2 read-status@v2
+  evidence: the same failure in 3 of 3 reruns, and in 41 of 99 schedules
+  In this scenario and schedule, changing the version of 'expect-sam' to v2 removed the divergence in 3 of 3 runs.
+  still there after changing: the position of 'start_v2'; the position of 'stop_v1'
+  not tested: the version of 'expect-dana-again' to v1, because v1 isn't running at this point
+  not tested: the version of 'sam-signs' to v1, because v1 isn't running at this point
+  not tested: the version of 'read-status' to v1, because v1 isn't running at this point
+  not tested: the position of 'migrate', because the rollout allows no other position
+  kind: version incompatibility
+  database: 20 rows differ from a run whose rollout ended before the first explored request (shown, not judged)
+    here only  public.documents: {"allow_download":true,"checksum":"","checksum_algorithm":"SHA-256","created_at":"2026-12-28T05:16:09.271514+00:00","created_by":"owner@example.test","deleted_at":null,"description":"","doc_id":"polic...
+    here only  public.expected_signers: {"added_at":"2026-12-28T05:16:09.279089+00:00","added_by":"owner@example.test","doc_id":"policy-2026","email":"dana.reed@example.test","id":1,"name":"Dana Reed","notes":null,"tenant_id":"4e90b526-4ff2...
+    here only  public.expected_signers: {"added_at":"2026-12-28T05:16:10.218835+00:00","added_by":"owner@example.test","doc_id":"policy-2026","email":"Sam.Hill@example.test","id":2,"name":"Sam Hill","notes":null,"tenant_id":"4e90b526-4ff2-4...
+    here only  public.instance_metadata: {"config_seeded_at":"2026-12-28T05:16:09.222721+00:00","created_at":"2026-12-28T05:08:30.359538+00:00","id":"4e90b526-4ff2-4fee-97af-d89108edd337"}
+    here only  public.signatures: {"created_at":"2026-12-28T05:16:20.105644+00:00","doc_checksum":null,"doc_deleted_at":null,"doc_id":"policy-2026","hash_version":1,"id":1,"nonce":"nAQLDxm27hvNWtRz6ZTp8w","payload_hash":"lHvI6JYpl0EFu...
+    here only  public.tenant_config: {"category":"general","config":{"allowed_domains":null,"only_admin_can_create":false,"organisation":"Test","organisation_domain":""},"created_at":"2026-12-28T05:16:09.214042+00:00","id":1,"secrets_enc...
+BEHAVIORAL_DIVERGENCE
+  read-status@v1 $.data.expectedSigners[*].email value matches_neither
+  expected: "Dana.Reed@example.test"
+  actual:   "dana.reed@example.test"
+  this value was sent by: expect-dana-again
+  schedule: Schedule(Complete): !migrate !start_v2 expect-sam@v1 expect-dana-again@v1 sam-signs@v1 read-status@v1 !stop_v1
+  evidence: the same failure in 3 of 3 reruns, and in 12 of 99 schedules
+  no single change removed it, so its cause is only suspected
+  still there after changing: the version of 'expect-sam' to v2; the version of 'expect-dana-again' to v2; the version of 'sam-signs' to v2; the version of 'read-status' to v2; the position of 'start_v2'
+  not tested: the position of 'migrate', because the rollout allows no other position
+  not tested: the position of 'stop_v1', because the rollout allows no other position
+  kind: version incompatibility
+  database: 20 rows differ from a run whose rollout ended before the first explored request (shown, not judged)
+    here only  public.documents: {"allow_download":true,"checksum":"","checksum_algorithm":"SHA-256","created_at":"2026-12-28T05:16:37.836721+00:00","created_by":"owner@example.test","deleted_at":null,"description":"","doc_id":"polic...
+    here only  public.expected_signers: {"added_at":"2026-12-28T05:16:37.846679+00:00","added_by":"owner@example.test","doc_id":"policy-2026","email":"dana.reed@example.test","id":1,"name":"Dana Reed","notes":null,"tenant_id":"4e90b526-4ff2...
+    here only  public.expected_signers: {"added_at":"2026-12-28T05:16:38.861365+00:00","added_by":"owner@example.test","doc_id":"policy-2026","email":"Sam.Hill@example.test","id":2,"name":"Sam Hill","notes":null,"tenant_id":"4e90b526-4ff2-4...
+    here only  public.instance_metadata: {"config_seeded_at":"2026-12-28T05:16:37.763737+00:00","created_at":"2026-12-28T05:08:30.359538+00:00","id":"4e90b526-4ff2-4fee-97af-d89108edd337"}
+    here only  public.signatures: {"created_at":"2026-12-28T05:16:38.877185+00:00","doc_checksum":null,"doc_deleted_at":null,"doc_id":"policy-2026","hash_version":1,"id":1,"nonce":"ZBaEK1hPATrLJuszlkUPCA","payload_hash":"c4Al75l1NwrNj...
+    here only  public.tenant_config: {"category":"general","config":{"allowed_domains":null,"only_admin_can_create":false,"organisation":"Test","organisation_domain":""},"created_at":"2026-12-28T05:16:37.751864+00:00","id":1,"secrets_enc...
+BEHAVIORAL_DIVERGENCE
+  read-status@v1 $.data.expectedSigners[*] missing matches_other
+  expected: {"addedAt":"2026-12-28T05:08:56Z","addedBy":"owner@example.test","daysSinceAdded":0,"docId":"policy-2026","email":"dana.reed@example.test","hasSigned":false,"id":3,"name":"Dana Reed","reminderCount":0...
+  actual:   nothing
+  schedule: Schedule(Complete): !migrate !start_v2 expect-sam@v1 expect-dana-again@v1 sam-signs@v1 read-status@v1 !stop_v1
+  evidence: the same failure in 3 of 3 reruns, and in 30 of 99 schedules
+  no single change removed it, so its cause is only suspected
+  still there after changing: the version of 'expect-sam' to v2; the version of 'expect-dana-again' to v2; the version of 'sam-signs' to v2; the version of 'read-status' to v2; the position of 'start_v2'
+  not tested: the position of 'migrate', because the rollout allows no other position
+  not tested: the position of 'stop_v1', because the rollout allows no other position
+  kind: version incompatibility
+  database: 20 rows differ from a run whose rollout ended before the first explored request (shown, not judged)
+    here only  public.documents: {"allow_download":true,"checksum":"","checksum_algorithm":"SHA-256","created_at":"2026-12-28T05:16:41.725098+00:00","created_by":"owner@example.test","deleted_at":null,"description":"","doc_id":"polic...
+    here only  public.expected_signers: {"added_at":"2026-12-28T05:16:41.73338+00:00","added_by":"owner@example.test","doc_id":"policy-2026","email":"dana.reed@example.test","id":1,"name":"Dana Reed","notes":null,"tenant_id":"4e90b526-4ff2-...
+    here only  public.expected_signers: {"added_at":"2026-12-28T05:16:42.81494+00:00","added_by":"owner@example.test","doc_id":"policy-2026","email":"Sam.Hill@example.test","id":2,"name":"Sam Hill","notes":null,"tenant_id":"4e90b526-4ff2-4f...
+    here only  public.instance_metadata: {"config_seeded_at":"2026-12-28T05:16:41.614507+00:00","created_at":"2026-12-28T05:08:30.359538+00:00","id":"4e90b526-4ff2-4fee-97af-d89108edd337"}
+    here only  public.signatures: {"created_at":"2026-12-28T05:16:42.827334+00:00","doc_checksum":null,"doc_deleted_at":null,"doc_id":"policy-2026","hash_version":1,"id":1,"nonce":"cqUBcqbNYXjAHslFlJ842g","payload_hash":"q9yjakmhjvqqn...
+    here only  public.tenant_config: {"category":"general","config":{"allowed_domains":null,"only_admin_can_create":false,"organisation":"Test","organisation_domain":""},"created_at":"2026-12-28T05:16:41.604819+00:00","id":1,"secrets_enc...
+BEHAVIORAL_DIVERGENCE
+  read-status@v1 $.data.stats.expectedCount value matches_other
+  expected: 3
+  actual:   2
+  schedule: Schedule(Complete): !migrate !start_v2 expect-sam@v1 expect-dana-again@v1 sam-signs@v1 read-status@v1 !stop_v1
+  evidence: the same failure in 3 of 3 reruns, and in 30 of 99 schedules
+  In this scenario and schedule, changing the version of 'read-status' to v2 removed the divergence in 3 of 3 runs.
+  still there after changing: the version of 'expect-sam' to v2; the version of 'expect-dana-again' to v2; the version of 'sam-signs' to v2; the position of 'start_v2'
+  not tested: the position of 'migrate', because the rollout allows no other position
+  not tested: the position of 'stop_v1', because the rollout allows no other position
+  kind: version incompatibility
+  database: 20 rows differ from a run whose rollout ended before the first explored request (shown, not judged)
+    here only  public.documents: {"allow_download":true,"checksum":"","checksum_algorithm":"SHA-256","created_at":"2026-12-28T05:17:01.486214+00:00","created_by":"owner@example.test","deleted_at":null,"description":"","doc_id":"polic...
+    here only  public.expected_signers: {"added_at":"2026-12-28T05:17:01.49449+00:00","added_by":"owner@example.test","doc_id":"policy-2026","email":"dana.reed@example.test","id":1,"name":"Dana Reed","notes":null,"tenant_id":"4e90b526-4ff2-...
+    here only  public.expected_signers: {"added_at":"2026-12-28T05:17:15.504562+00:00","added_by":"owner@example.test","doc_id":"policy-2026","email":"Sam.Hill@example.test","id":2,"name":"Sam Hill","notes":null,"tenant_id":"4e90b526-4ff2-4...
+    here only  public.instance_metadata: {"config_seeded_at":"2026-12-28T05:17:01.353807+00:00","created_at":"2026-12-28T05:08:30.359538+00:00","id":"4e90b526-4ff2-4fee-97af-d89108edd337"}
+    here only  public.signatures: {"created_at":"2026-12-28T05:17:15.519692+00:00","doc_checksum":null,"doc_deleted_at":null,"doc_id":"policy-2026","hash_version":1,"id":1,"nonce":"1zLMN71eywWa2h52q6pYWw","payload_hash":"OYpI4c1IpDwiI...
+    here only  public.tenant_config: {"category":"general","config":{"allowed_domains":null,"only_admin_can_create":false,"organisation":"Test","organisation_domain":""},"created_at":"2026-12-28T05:17:01.342889+00:00","id":1,"secrets_enc...
+BEHAVIORAL_DIVERGENCE
+  read-status@v1 $.data.stats.pendingCount value matches_neither
+  expected: 3
+  actual:   2
+  schedule: Schedule(Complete): !migrate !start_v2 expect-sam@v1 expect-dana-again@v1 sam-signs@v1 read-status@v1 !stop_v1
+  evidence: the same failure in 3 of 3 reruns, and in 12 of 99 schedules
+BEHAVIORAL_DIVERGENCE
+  read-status@v1 $.data.expectedSigners[*].email value matches_other
+  expected: "Dana.Reed@example.test"
+  actual:   "sam.hill@example.test"
+  schedule: Schedule(Complete): !migrate !start_v2 expect-sam@v2 expect-dana-again@v1 sam-signs@v1 read-status@v1 !stop_v1
+  evidence: the same failure in 3 of 3 reruns, and in 18 of 99 schedules
+BEHAVIORAL_DIVERGENCE
+  read-status@v1 $.data.expectedSigners[*].hasSigned value matches_other
+  expected: false
+  actual:   true
+  schedule: Schedule(Complete): !migrate !start_v2 expect-sam@v2 expect-dana-again@v1 sam-signs@v1 read-status@v1 !stop_v1
+  evidence: the same failure in 3 of 3 reruns, and in 18 of 99 schedules
+BEHAVIORAL_DIVERGENCE
+  read-status@v1 $.data.expectedSigners[*].id value matches_other
+  expected: 1
+  actual:   2
+  schedule: Schedule(Complete): !migrate !start_v2 expect-sam@v2 expect-dana-again@v1 sam-signs@v1 read-status@v1 !stop_v1
+  evidence: the same failure in 3 of 3 reruns, and in 18 of 99 schedules
+BEHAVIORAL_DIVERGENCE
+  read-status@v1 $.data.expectedSigners[*].name value matches_other
+  expected: "Dana Reed"
+  actual:   "Sam Hill"
+  this value was sent by: expect-sam
+  schedule: Schedule(Complete): !migrate !start_v2 expect-sam@v2 expect-dana-again@v1 sam-signs@v1 read-status@v1 !stop_v1
+  evidence: the same failure in 3 of 3 reruns, and in 18 of 99 schedules
+BEHAVIORAL_DIVERGENCE
+  read-status@v1 $.data.expectedSigners[*].signedAt extra matches_other
+  expected: nothing
+  actual:   "2026-12-28T05:11:36Z"
+  schedule: Schedule(Complete): !migrate !start_v2 expect-sam@v2 expect-dana-again@v1 sam-signs@v1 read-status@v1 !stop_v1
+  evidence: the same failure in 3 of 3 reruns, and in 18 of 99 schedules
+BEHAVIORAL_DIVERGENCE
+  read-status@v1 $.data.expectedSigners[*].userName extra matches_other
+  expected: nothing
+  actual:   "sam.hill"
+  schedule: Schedule(Complete): !migrate !start_v2 expect-sam@v2 expect-dana-again@v1 sam-signs@v1 read-status@v1 !stop_v1
+  evidence: the same failure in 3 of 3 reruns, and in 18 of 99 schedules
+BEHAVIORAL_DIVERGENCE
+  read-status@v1 $.data.expectedSigners[*].email value matches_other
+  expected: "Sam.Hill@example.test"
+  actual:   "dana.reed@example.test"
+  this value was sent by: expect-dana-again
+  schedule: Schedule(Complete): !migrate !start_v2 expect-sam@v2 expect-dana-again@v1 sam-signs@v1 read-status@v1 !stop_v1
+  evidence: the same failure in 3 of 3 reruns, and in 18 of 99 schedules
+BEHAVIORAL_DIVERGENCE
+  read-status@v1 $.data.expectedSigners[*].name value matches_other
+  expected: "Sam Hill"
+  actual:   "Dana Reed"
+  note: several operations send the value that came back; use different ones to see its origin
+  schedule: Schedule(Complete): !migrate !start_v2 expect-sam@v2 expect-dana-again@v1 sam-signs@v1 read-status@v1 !stop_v1
+  evidence: the same failure in 3 of 3 reruns, and in 18 of 99 schedules
+BEHAVIORAL_DIVERGENCE
+  read-status@v1 $.data.stats.completionRate value matches_other
+  expected: 0
+  actual:   50
+  schedule: Schedule(Complete): !migrate !start_v2 expect-sam@v2 expect-dana-again@v1 sam-signs@v1 read-status@v1 !stop_v1
+  evidence: the same failure in 3 of 3 reruns, and in 18 of 99 schedules
+BEHAVIORAL_DIVERGENCE
+  read-status@v1 $.data.stats.pendingCount value matches_other
+  expected: 3
+  actual:   1
+  schedule: Schedule(Complete): !migrate !start_v2 expect-sam@v2 expect-dana-again@v1 sam-signs@v1 read-status@v1 !stop_v1
+  evidence: the same failure in 3 of 3 reruns, and in 18 of 99 schedules
+BEHAVIORAL_DIVERGENCE
+  read-status@v1 $.data.stats.signedCount value matches_other
+  expected: 0
+  actual:   1
+  schedule: Schedule(Complete): !migrate !start_v2 expect-sam@v2 expect-dana-again@v1 sam-signs@v1 read-status@v1 !stop_v1
+  evidence: the same failure in 3 of 3 reruns, and in 18 of 99 schedules
+VERSION_DIFFERENCE
+  read-status@v2 $.data.expectedSigners[*].email value matches_other
+  expected: "Dana.Reed@example.test"
+  actual:   "sam.hill@example.test"
+  in 39 of 99 schedules
+VERSION_DIFFERENCE
+  read-status@v2 $.data.expectedSigners[*].hasSigned value matches_other
+  expected: false
+  actual:   true
+  in 68 of 99 schedules
+VERSION_DIFFERENCE
+  read-status@v2 $.data.expectedSigners[*].id value matches_other
+  expected: 1
+  actual:   2
+  in 136 of 99 schedules
+VERSION_DIFFERENCE
+  read-status@v2 $.data.expectedSigners[*].name value matches_other
+  expected: "Dana Reed"
+  actual:   "Sam Hill"
+  this value was sent by: expect-sam
+  in 68 of 99 schedules
+VERSION_DIFFERENCE
+  read-status@v2 $.data.expectedSigners[*].signedAt extra matches_other
+  expected: nothing
+  actual:   "2026-12-28T05:10:49Z"
+  in 68 of 99 schedules
+VERSION_DIFFERENCE
+  read-status@v2 $.data.expectedSigners[*].userName extra matches_other
+  expected: nothing
+  actual:   "sam.hill"
+  in 68 of 99 schedules
+VERSION_DIFFERENCE
+  read-status@v2 $.data.expectedSigners[*].email value matches_other
+  expected: "Sam.Hill@example.test"
+  actual:   "dana.reed@example.test"
+  this value was sent by: expect-dana-again
+  in 68 of 99 schedules
+VERSION_DIFFERENCE
+  read-status@v2 $.data.expectedSigners[*].name value matches_other
+  expected: "Sam Hill"
+  actual:   "Dana Reed"
+  note: several operations send the value that came back; use different ones to see its origin
+  in 68 of 99 schedules
+VERSION_DIFFERENCE
+  read-status@v2 $.data.expectedSigners[*] missing matches_other
+  expected: {"addedAt":"2026-12-28T05:08:56Z","addedBy":"owner@example.test","daysSinceAdded":0,"docId":"policy-2026","email":"dana.reed@example.test","hasSigned":false,"id":3,"name":"Dana Reed","reminderCount":0...
+  actual:   nothing
+  in 68 of 99 schedules
+VERSION_DIFFERENCE
+  read-status@v2 $.data.stats.completionRate value matches_other
+  expected: 0
+  actual:   50
+  in 68 of 99 schedules
+VERSION_DIFFERENCE
+  read-status@v2 $.data.stats.expectedCount value matches_other
+  expected: 3
+  actual:   2
+  in 68 of 99 schedules
+VERSION_DIFFERENCE
+  read-status@v2 $.data.stats.pendingCount value matches_other
+  expected: 3
+  actual:   1
+  in 68 of 99 schedules
+VERSION_DIFFERENCE
+  read-status@v2 $.data.stats.signedCount value matches_other
+  expected: 0
+  actual:   1
+  in 68 of 99 schedules
+VERSION_DIFFERENCE
+  final-status@v2 $.data.expectedSigners[*].email value matches_other
+  expected: "Dana.Reed@example.test"
+  actual:   "sam.hill@example.test"
+  in 58 of 99 schedules
+VERSION_DIFFERENCE
+  final-status@v2 $.data.expectedSigners[*].hasSigned value matches_other
+  expected: false
+  actual:   true
+  in 99 of 99 schedules
+VERSION_DIFFERENCE
+  final-status@v2 $.data.expectedSigners[*].id value matches_other
+  expected: 1
+  actual:   2
+  in 198 of 99 schedules
+VERSION_DIFFERENCE
+  final-status@v2 $.data.expectedSigners[*].name value matches_other
+  expected: "Dana Reed"
+  actual:   "Sam Hill"
+  this value was sent by: expect-sam
+  in 99 of 99 schedules
+VERSION_DIFFERENCE
+  final-status@v2 $.data.expectedSigners[*].signedAt extra matches_other
+  expected: nothing
+  actual:   "2026-12-28T05:10:49Z"
+  in 99 of 99 schedules
+VERSION_DIFFERENCE
+  final-status@v2 $.data.expectedSigners[*].userName extra matches_other
+  expected: nothing
+  actual:   "sam.hill"
+  in 99 of 99 schedules
+VERSION_DIFFERENCE
+  final-status@v2 $.data.expectedSigners[*].email value matches_other
+  expected: "Sam.Hill@example.test"
+  actual:   "dana.reed@example.test"
+  this value was sent by: expect-dana-again
+  in 99 of 99 schedules
+VERSION_DIFFERENCE
+  final-status@v2 $.data.expectedSigners[*].name value matches_other
+  expected: "Sam Hill"
+  actual:   "Dana Reed"
+  note: several operations send the value that came back; use different ones to see its origin
+  in 99 of 99 schedules
+VERSION_DIFFERENCE
+  final-status@v2 $.data.expectedSigners[*] missing matches_other
+  expected: {"addedAt":"2026-12-28T05:08:56Z","addedBy":"owner@example.test","daysSinceAdded":0,"docId":"policy-2026","email":"dana.reed@example.test","hasSigned":false,"id":3,"name":"Dana Reed","reminderCount":0...
+  actual:   nothing
+  in 99 of 99 schedules
+VERSION_DIFFERENCE
+  final-status@v2 $.data.stats.completionRate value matches_other
+  expected: 0
+  actual:   50
+  in 99 of 99 schedules
+VERSION_DIFFERENCE
+  final-status@v2 $.data.stats.expectedCount value matches_other
+  expected: 3
+  actual:   2
+  in 99 of 99 schedules
+VERSION_DIFFERENCE
+  final-status@v2 $.data.stats.pendingCount value matches_other
+  expected: 3
+  actual:   1
+  in 99 of 99 schedules
+VERSION_DIFFERENCE
+  final-status@v2 $.data.stats.signedCount value matches_other
+  expected: 0
+  actual:   1
+  in 99 of 99 schedules
+VERSION_DIFFERENCE
+  read-status@v1 $.data.expectedSigners[*].hasSigned value matches_other
+  expected: true
+  actual:   false
+  in 13 of 99 schedules
+VERSION_DIFFERENCE
+  read-status@v1 $.data.expectedSigners[*].id value matches_other
+  expected: 2
+  actual:   1
+  in 26 of 99 schedules
+VERSION_DIFFERENCE
+  read-status@v1 $.data.expectedSigners[*].name value matches_other
+  expected: "Sam Hill"
+  actual:   "Dana Reed"
+  note: several operations send the value that came back; use different ones to see its origin
+  in 13 of 99 schedules
+VERSION_DIFFERENCE
+  read-status@v1 $.data.expectedSigners[*].signedAt missing matches_other
+  expected: "2026-12-28T05:10:17Z"
+  actual:   nothing
+  in 13 of 99 schedules
+VERSION_DIFFERENCE
+  read-status@v1 $.data.expectedSigners[*].userName missing matches_other
+  expected: "sam.hill"
+  actual:   nothing
+  in 13 of 99 schedules
+VERSION_DIFFERENCE
+  read-status@v1 $.data.expectedSigners[*].email value matches_other
+  expected: "dana.reed@example.test"
+  actual:   "Sam.Hill@example.test"
+  this value was sent by: expect-sam
+  in 13 of 99 schedules
+VERSION_DIFFERENCE
+  read-status@v1 $.data.expectedSigners[*].name value matches_other
+  expected: "Dana Reed"
+  actual:   "Sam Hill"
+  this value was sent by: expect-sam
+  in 13 of 99 schedules
+VERSION_DIFFERENCE
+  read-status@v1 $.data.stats.completionRate value matches_other
+  expected: 50
+  actual:   0
+  in 13 of 99 schedules
+VERSION_DIFFERENCE
+  read-status@v1 $.data.stats.signedCount value matches_other
+  expected: 1
+  actual:   0
+  in 13 of 99 schedules
+INCONCLUSIVE
+  read-status@v1 $.data.unexpectedSignatures[*] extra refs_agree
+  note: identical reference runs disagree here
+  in 13 of 99 schedules
+INCONCLUSIVE
+  read-status@v1 $.data.unexpectedSignatures[*] missing refs_agree
+  note: identical reference runs disagree here
+  in 18 of 99 schedules
+VERSION_DIFFERENCE
+  read-status@v1 $.data.expectedSigners[*].email value matches_other
+  expected: "sam.hill@example.test"
+  actual:   "Dana.Reed@example.test"
+  this value was sent by: expect-dana
+  in 1 of 99 schedules
+VERSION_DIFFERENCE
+  read-status@v1 $.data.expectedSigners[*] extra matches_other
+  expected: nothing
+  actual:   {"addedAt":"2026-12-28T05:15:08Z","addedBy":"owner@example.test","daysSinceAdded":0,"docId":"policy-2026","email":"dana.reed@example.test","hasSigned":false,"id":3,"name":"Dana Reed","reminderCount":0...
+  in 1 of 99 schedules
+VERSION_DIFFERENCE
+  read-status@v1 $.data.stats.expectedCount value matches_other
+  expected: 2
+  actual:   3
+  in 1 of 99 schedules
+VERSION_DIFFERENCE
+  read-status@v1 $.data.stats.pendingCount value matches_other
+  expected: 1
+  actual:   3
+  in 1 of 99 schedules
+rule timestamp for create-document $.data.createdAt (The time of the run): used 798 times, hid 570 differences
+rule timestamp for sam-signs $.data.createdAt (The time of the run): used 798 times, hid 570 differences
+rule timestamp for sam-signs $.data.signedAt (The time of the run): used 798 times, hid 570 differences
+rule identity for sam-signs $.data.nonce (New for every signature): used 798 times, hid 798 differences
+rule identity for sam-signs $.data.payloadHash (New for every signature): used 798 times, hid 798 differences
+rule identity for sam-signs $.data.signature (New for every signature): used 798 times, hid 798 differences
+rule timestamp for * $.data.document.createdAt (The time of the run): used 1596 times, hid 1140 differences
+rule timestamp for * $.data.document.updatedAt (The time of the run): used 1596 times, hid 1140 differences
+rule timestamp for * $.data.expectedSigners[*].addedAt (The time of the run): used 3649 times, hid 2509 differences
+rule timestamp for * $.data.expectedSigners[*].signedAt (The time of the run): used 668 times, hid 440 differences
+schedules: 99 of 99 legal ones run (100%), 99 valid, 31 inconclusive; 15 extra runs to confirm and explain
+time: 969 s in total, 277 s of it setup, first finding after 454 s
+full report: .skew/runs/c83cf924/report.json
+run it again with: skew replay .skew/runs/c83cf924/finding-1.json
+run it again with: skew replay .skew/runs/c83cf924/finding-2.json
+run it again with: skew replay .skew/runs/c83cf924/finding-3.json
+run it again with: skew replay .skew/runs/c83cf924/finding-4.json
+run it again with: skew replay .skew/runs/c83cf924/finding-5.json
+run it again with: skew replay .skew/runs/c83cf924/finding-6.json
+run it again with: skew replay .skew/runs/c83cf924/finding-7.json
+run it again with: skew replay .skew/runs/c83cf924/finding-8.json
+run it again with: skew replay .skew/runs/c83cf924/finding-9.json
+run it again with: skew replay .skew/runs/c83cf924/finding-10.json
+run it again with: skew replay .skew/runs/c83cf924/finding-11.json
+run it again with: skew replay .skew/runs/c83cf924/finding-12.json
+run it again with: skew replay .skew/runs/c83cf924/finding-13.json
+run it again with: skew replay .skew/runs/c83cf924/finding-14.json
+run it again with: skew replay .skew/runs/c83cf924/finding-15.json
+run it again with: skew replay .skew/runs/c83cf924/finding-16.json
+run it again with: skew replay .skew/runs/c83cf924/finding-17.json
+time clone: 125 times, median 451 ms, total 84411 ms
+time drop: 125 times, median 319 ms, total 56209 ms
+time finish: 2 times, median 49824 ms, total 113675 ms
+time migrate: 118 times, median 834 ms, total 145765 ms
+time ready: 240 times, median 646 ms, total 251114 ms
+time remove: 125 times, median 207 ms, total 62513 ms
+time request: 875 times, median 11 ms, total 20082 ms
+time session: 2 times, median 93865 ms, total 271832 ms
+time start: 240 times, median 2 ms, total 75248 ms
+time stop: 115 times, median 241 ms, total 63408 ms
+time template: 4 times, median 35472 ms, total 138190 ms

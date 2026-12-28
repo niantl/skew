@@ -1,0 +1,85 @@
+{
+ "seed": "101",
+ "rerun": 6,
+ "different": [
+  "!expand !start_v2 change-email@v2 read-customer@v2 !backfill !stop_v1 rename@v1",
+  "!expand change-email@v1 !start_v2 read-customer@v1 !backfill !stop_v1 rename@v1",
+  "!expand !start_v2 !backfill change-email@v2 read-customer@v1 rename@v2 !stop_v1",
+  "!expand !start_v2 change-email@v1 read-customer@v1 rename@v2 !backfill !stop_v1"
+ ],
+ "runs": [
+  {
+   "findings": [
+    {
+     "class": "INCONCLUSIVE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "rename",
+      "origin": "create-customer",
+      "path": "$.email",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "INCONCLUSIVE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": "create-customer",
+      "path": "$.email",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": true,
+   "ms": 2786,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 change-email@v2 read-customer@v2 !backfill !stop_v1 rename@v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 5628,
+   "outcome": "abort",
+   "schedule": "change-email@v1 read-customer@v1 !expand rename@v1 !start_v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 30714,
+   "outcome": "abort",
+   "schedule": "change-email@v1 !expand !start_v2 read-customer@v1 !backfill rename@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": true,
+   "ms": 22366,
+   "outcome": "abort",
+   "schedule": "!expand change-email@v1 !start_v2 read-customer@v1 !backfill !stop_v1 rename@v1",
+   "valid": false
+  },
+  {
+   "findings": [],
+   "inconclusive": true,
+   "ms": 454,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 !backfill change-email@v2 read-customer@v1 rename@v2 !stop_v1",
+   "valid": false
+  },
+  {
+   "findings": [],
+   "inconclusive": true,
+   "ms": 421,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 change-email@v1 read-customer@v1 rename@v2 !backfill !stop_v1",
+   "valid": false
+  }
+ ]
+}

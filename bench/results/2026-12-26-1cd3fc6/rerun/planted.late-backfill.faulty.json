@@ -1,0 +1,225 @@
+{
+ "seed": "101",
+ "rerun": 21,
+ "different": [],
+ "runs": [
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "change-item",
+      "origin": "create-order",
+      "path": "$.note",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": "create-order",
+      "path": "$.note",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2978,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 change-note@v2 read-order@v2 !backfill !stop_v1 change-item@v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3723,
+   "outcome": "abort",
+   "schedule": "change-note@v1 read-order@v1 !expand change-item@v1 !start_v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3273,
+   "outcome": "abort",
+   "schedule": "change-note@v1 !expand !start_v2 read-order@v1 !backfill change-item@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3439,
+   "outcome": "abort",
+   "schedule": "!expand change-note@v1 !start_v2 read-order@v1 !backfill !stop_v1 change-item@v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 4728,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 !backfill change-note@v2 read-order@v1 change-item@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 5270,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 change-note@v1 read-order@v1 change-item@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 7496,
+   "outcome": "complete",
+   "schedule": "change-note@v1 !expand read-order@v1 !start_v2 !backfill change-item@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3341,
+   "outcome": "abort",
+   "schedule": "change-note@v1 !expand !start_v2 !backfill read-order@v1 change-item@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3129,
+   "outcome": "abort",
+   "schedule": "change-note@v1 !expand !start_v2 read-order@v2 change-item@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3466,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 change-note@v1 !backfill read-order@v1 change-item@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "change-item",
+      "origin": "create-order",
+      "path": "$.note",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-read",
+      "origin": "create-order",
+      "path": "$.note",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 4640,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 change-note@v2 read-order@v1 !backfill !stop_v1 change-item@v2",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 5137,
+   "outcome": "abort",
+   "schedule": "change-note@v1 !expand !start_v2 !backfill read-order@v2 !stop_v1 change-item@v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 4754,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 !backfill change-note@v1 read-order@v2 change-item@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3550,
+   "outcome": "complete",
+   "schedule": "!expand change-note@v1 read-order@v1 !start_v2 !backfill change-item@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3456,
+   "outcome": "abort",
+   "schedule": "change-note@v1 read-order@v1 change-item@v1 !expand !start_v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3405,
+   "outcome": "abort",
+   "schedule": "!expand change-note@v1 !start_v2 read-order@v1 change-item@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3696,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 !backfill change-note@v2 read-order@v1 change-item@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 4039,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 change-note@v1 !backfill read-order@v1 change-item@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3767,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 !backfill change-note@v2 read-order@v2 !stop_v1 change-item@v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3461,
+   "outcome": "abort",
+   "schedule": "change-note@v1 !expand !start_v2 !backfill read-order@v2 change-item@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 4142,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 !backfill change-note@v1 read-order@v1 change-item@v1 !stop_v1",
+   "valid": true
+  }
+ ]
+}

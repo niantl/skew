@@ -1,0 +1,31 @@
+{
+ "seed": "101",
+ "rerun": 3,
+ "different": [],
+ "runs": [
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 1563,
+   "outcome": "complete",
+   "schedule": "!start_v2 push-commit@v1 runner-requests-job@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 1524,
+   "outcome": "complete",
+   "schedule": "!start_v2 push-commit@v2 runner-requests-job@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2210,
+   "outcome": "complete",
+   "schedule": "push-commit@v1 !start_v2 !stop_v1 runner-requests-job@v2",
+   "valid": true
+  }
+ ]
+}

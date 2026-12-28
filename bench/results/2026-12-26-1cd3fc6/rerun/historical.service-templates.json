@@ -1,0 +1,97 @@
+{
+ "seed": "101",
+ "rerun": 5,
+ "different": [],
+ "runs": [
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 20127,
+   "outcome": "abort",
+   "schedule": "create-first@v1 !rename !start_v2 create-second@v2 !stop_v1 !cleanup",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 4775,
+   "outcome": "abort",
+   "schedule": "!rename create-first@v1 !start_v2 !stop_v1 create-second@v1 !cleanup",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3576,
+   "outcome": "complete",
+   "schedule": "create-first@v1 !rename !start_v2 create-second@v1 !stop_v1 !cleanup",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "services-of-second",
+      "origin": "create-template",
+      "path": "$.services[*]",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "one-service-each",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3402,
+   "outcome": "complete",
+   "schedule": "!rename !start_v2 !stop_v1 create-first@v2 create-second@v2 !cleanup",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "services-of-second",
+      "origin": "create-template",
+      "path": "$.services[*]",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "one-service-each",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 17270,
+   "outcome": "abort",
+   "schedule": "!rename !start_v2 create-first@v2 !stop_v1 create-second@v1 !cleanup",
+   "valid": true
+  }
+ ]
+}

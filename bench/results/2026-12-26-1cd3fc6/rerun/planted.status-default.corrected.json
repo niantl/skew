@@ -1,0 +1,175 @@
+{
+ "seed": "101",
+ "rerun": 21,
+ "different": [],
+ "runs": [
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2843,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 create-second@v2 read-first@v2 !backfill !stop_v1 ship-first@v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3286,
+   "outcome": "abort",
+   "schedule": "create-second@v1 read-first@v1 !expand ship-first@v1 !start_v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3673,
+   "outcome": "abort",
+   "schedule": "create-second@v1 !expand !start_v2 read-first@v1 !backfill ship-first@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2971,
+   "outcome": "abort",
+   "schedule": "!expand create-second@v1 !start_v2 read-first@v1 !backfill !stop_v1 ship-first@v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2929,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 !backfill create-second@v2 read-first@v1 ship-first@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 4248,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 create-second@v1 read-first@v1 ship-first@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2849,
+   "outcome": "complete",
+   "schedule": "create-second@v1 !expand read-first@v1 !start_v2 !backfill ship-first@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3154,
+   "outcome": "abort",
+   "schedule": "create-second@v1 !expand !start_v2 !backfill read-first@v1 ship-first@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2814,
+   "outcome": "abort",
+   "schedule": "create-second@v1 !expand !start_v2 read-first@v2 ship-first@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2810,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 create-second@v1 !backfill read-first@v1 ship-first@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2825,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 create-second@v2 read-first@v1 !backfill !stop_v1 ship-first@v2",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2803,
+   "outcome": "abort",
+   "schedule": "create-second@v1 !expand !start_v2 !backfill read-first@v2 !stop_v1 ship-first@v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2686,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 !backfill create-second@v1 read-first@v2 ship-first@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2619,
+   "outcome": "complete",
+   "schedule": "!expand create-second@v1 read-first@v1 !start_v2 !backfill ship-first@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2674,
+   "outcome": "abort",
+   "schedule": "create-second@v1 read-first@v1 ship-first@v1 !expand !start_v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3033,
+   "outcome": "abort",
+   "schedule": "!expand create-second@v1 !start_v2 read-first@v1 ship-first@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3410,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 !backfill create-second@v2 read-first@v1 ship-first@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2726,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 create-second@v1 !backfill read-first@v1 ship-first@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2419,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 !backfill create-second@v2 read-first@v2 !stop_v1 ship-first@v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2369,
+   "outcome": "abort",
+   "schedule": "create-second@v1 !expand !start_v2 !backfill read-first@v2 ship-first@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3378,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 !backfill create-second@v1 read-first@v1 ship-first@v1 !stop_v1",
+   "valid": true
+  }
+ ]
+}

@@ -1,0 +1,3469 @@
+{
+ "seed": "101",
+ "rerun": 10,
+ "different": [],
+ "runs": [
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": "expect-sam",
+      "path": "$.data.expectedSigners[*].email",
+      "pattern": "matches_neither",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].hasSigned",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].id",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": "expect-sam",
+      "path": "$.data.expectedSigners[*].name",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].signedAt",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].userName",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": "expect-dana-again",
+      "path": "$.data.expectedSigners[*].email",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].id",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].name",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*]",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.stats.completionRate",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.stats.expectedCount",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.stats.pendingCount",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.stats.signedCount",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": "expect-sam",
+      "path": "$.data.expectedSigners[*].email",
+      "pattern": "matches_neither",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].hasSigned",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].id",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": "expect-sam",
+      "path": "$.data.expectedSigners[*].name",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "extra",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].signedAt",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "extra",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].userName",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": "expect-dana-again",
+      "path": "$.data.expectedSigners[*].email",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].id",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].name",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "missing",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*]",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.stats.completionRate",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.stats.expectedCount",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.stats.pendingCount",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.stats.signedCount",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 9219,
+   "outcome": "complete",
+   "schedule": "!migrate !start_v2 expect-sam@v1 expect-dana-again@v1 sam-signs@v1 read-status@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": "expect-sam",
+      "path": "$.data.expectedSigners[*].email",
+      "pattern": "matches_neither",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].hasSigned",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].id",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": "expect-sam",
+      "path": "$.data.expectedSigners[*].name",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].signedAt",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].userName",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": "expect-dana-again",
+      "path": "$.data.expectedSigners[*].email",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].id",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].name",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*]",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.stats.completionRate",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.stats.expectedCount",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.stats.pendingCount",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.stats.signedCount",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": "expect-sam",
+      "path": "$.data.expectedSigners[*].email",
+      "pattern": "matches_neither",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].hasSigned",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].id",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": "expect-sam",
+      "path": "$.data.expectedSigners[*].name",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "extra",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].signedAt",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "extra",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].userName",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": "expect-dana-again",
+      "path": "$.data.expectedSigners[*].email",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].id",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].name",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "missing",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*]",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.stats.completionRate",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.stats.expectedCount",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.stats.pendingCount",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.stats.signedCount",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 8340,
+   "outcome": "complete",
+   "schedule": "!migrate !start_v2 expect-sam@v1 expect-dana-again@v2 sam-signs@v1 !stop_v1 read-status@v2",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].email",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].hasSigned",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].id",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": "expect-sam",
+      "path": "$.data.expectedSigners[*].name",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].signedAt",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].userName",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": "expect-dana-again",
+      "path": "$.data.expectedSigners[*].email",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].id",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].name",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*]",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.stats.completionRate",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.stats.expectedCount",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.stats.pendingCount",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.stats.signedCount",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].email",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].hasSigned",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].id",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": "expect-sam",
+      "path": "$.data.expectedSigners[*].name",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].signedAt",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].userName",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": "expect-dana-again",
+      "path": "$.data.expectedSigners[*].email",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].id",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].name",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*]",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.stats.completionRate",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.stats.expectedCount",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.stats.pendingCount",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.stats.signedCount",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 9290,
+   "outcome": "complete",
+   "schedule": "expect-sam@v1 !migrate !start_v2 expect-dana-again@v2 sam-signs@v2 !stop_v1 read-status@v2",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].email",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].hasSigned",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].id",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": "expect-sam",
+      "path": "$.data.expectedSigners[*].name",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].signedAt",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].userName",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": "expect-dana-again",
+      "path": "$.data.expectedSigners[*].email",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].id",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].name",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*]",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.stats.completionRate",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.stats.expectedCount",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.stats.pendingCount",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.stats.signedCount",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].email",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].hasSigned",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].id",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": "expect-sam",
+      "path": "$.data.expectedSigners[*].name",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].signedAt",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].userName",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": "expect-dana-again",
+      "path": "$.data.expectedSigners[*].email",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].id",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].name",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*]",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.stats.completionRate",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.stats.expectedCount",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.stats.pendingCount",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.stats.signedCount",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 4868,
+   "outcome": "complete",
+   "schedule": "expect-sam@v1 !migrate expect-dana-again@v1 !start_v2 !stop_v1 sam-signs@v2 read-status@v2",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].email",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].hasSigned",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].id",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": "expect-sam",
+      "path": "$.data.expectedSigners[*].name",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].signedAt",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].userName",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": "expect-dana-again",
+      "path": "$.data.expectedSigners[*].email",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].id",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].name",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*]",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.stats.completionRate",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.stats.expectedCount",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.stats.pendingCount",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.stats.signedCount",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].email",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].hasSigned",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].id",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": "expect-sam",
+      "path": "$.data.expectedSigners[*].name",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].signedAt",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].userName",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": "expect-dana-again",
+      "path": "$.data.expectedSigners[*].email",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].id",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].name",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*]",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.stats.completionRate",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.stats.expectedCount",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.stats.pendingCount",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.stats.signedCount",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3365,
+   "outcome": "complete",
+   "schedule": "expect-sam@v1 expect-dana-again@v1 !migrate !start_v2 sam-signs@v2 read-status@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": "expect-dana-again",
+      "path": "$.data.expectedSigners[*].email",
+      "pattern": "matches_neither",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*]",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.stats.expectedCount",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.stats.pendingCount",
+      "pattern": "matches_neither",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].hasSigned",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].id",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].name",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].signedAt",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].userName",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": "expect-sam",
+      "path": "$.data.expectedSigners[*].email",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].id",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": "expect-sam",
+      "path": "$.data.expectedSigners[*].name",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.stats.completionRate",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.stats.signedCount",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "INCONCLUSIVE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.unexpectedSignatures[*]",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": "expect-sam",
+      "path": "$.data.expectedSigners[*].email",
+      "pattern": "matches_neither",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].hasSigned",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].id",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": "expect-sam",
+      "path": "$.data.expectedSigners[*].name",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "extra",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].signedAt",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "extra",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].userName",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": "expect-dana-again",
+      "path": "$.data.expectedSigners[*].email",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].id",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].name",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "missing",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*]",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.stats.completionRate",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.stats.expectedCount",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.stats.pendingCount",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.stats.signedCount",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": true,
+   "ms": 2652,
+   "outcome": "complete",
+   "schedule": "!migrate !start_v2 expect-sam@v1 expect-dana-again@v1 sam-signs@v2 read-status@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].email",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].hasSigned",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].id",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": "expect-sam",
+      "path": "$.data.expectedSigners[*].name",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].signedAt",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].userName",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": "expect-dana-again",
+      "path": "$.data.expectedSigners[*].email",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].id",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].name",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*]",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.stats.completionRate",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.stats.expectedCount",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.stats.pendingCount",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.stats.signedCount",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].email",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].hasSigned",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].id",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": "expect-sam",
+      "path": "$.data.expectedSigners[*].name",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].signedAt",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].userName",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": "expect-dana-again",
+      "path": "$.data.expectedSigners[*].email",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].id",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].name",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*]",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.stats.completionRate",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.stats.expectedCount",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.stats.pendingCount",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.stats.signedCount",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 4158,
+   "outcome": "complete",
+   "schedule": "!migrate !start_v2 expect-sam@v2 !stop_v1 expect-dana-again@v2 sam-signs@v2 read-status@v2",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": "expect-sam",
+      "path": "$.data.expectedSigners[*].email",
+      "pattern": "matches_neither",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].hasSigned",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].id",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": "expect-sam",
+      "path": "$.data.expectedSigners[*].name",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].signedAt",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].userName",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": "expect-dana-again",
+      "path": "$.data.expectedSigners[*].email",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].id",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].name",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*]",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.stats.completionRate",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.stats.expectedCount",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.stats.pendingCount",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.stats.signedCount",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": "expect-sam",
+      "path": "$.data.expectedSigners[*].email",
+      "pattern": "matches_neither",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].hasSigned",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].id",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": "expect-sam",
+      "path": "$.data.expectedSigners[*].name",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "extra",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].signedAt",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "extra",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].userName",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": "expect-dana-again",
+      "path": "$.data.expectedSigners[*].email",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].id",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].name",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "missing",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*]",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.stats.completionRate",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.stats.expectedCount",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.stats.pendingCount",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.stats.signedCount",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2402,
+   "outcome": "complete",
+   "schedule": "!migrate expect-sam@v1 !start_v2 expect-dana-again@v1 sam-signs@v1 !stop_v1 read-status@v2",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].email",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].hasSigned",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].id",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": "expect-sam",
+      "path": "$.data.expectedSigners[*].name",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].signedAt",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].userName",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": "expect-dana-again",
+      "path": "$.data.expectedSigners[*].email",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].id",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].name",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*]",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.stats.completionRate",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.stats.expectedCount",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.stats.pendingCount",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.stats.signedCount",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].email",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].hasSigned",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].id",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": "expect-sam",
+      "path": "$.data.expectedSigners[*].name",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].signedAt",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].userName",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": "expect-dana-again",
+      "path": "$.data.expectedSigners[*].email",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].id",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].name",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*]",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.stats.completionRate",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.stats.expectedCount",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.stats.pendingCount",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.stats.signedCount",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2615,
+   "outcome": "complete",
+   "schedule": "expect-sam@v1 expect-dana-again@v1 !migrate !start_v2 sam-signs@v1 !stop_v1 read-status@v2",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].email",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].hasSigned",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].id",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": "expect-sam",
+      "path": "$.data.expectedSigners[*].name",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].signedAt",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].userName",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": "expect-dana-again",
+      "path": "$.data.expectedSigners[*].email",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].id",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].name",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*]",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.stats.completionRate",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.stats.expectedCount",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.stats.pendingCount",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-status",
+      "origin": null,
+      "path": "$.data.stats.signedCount",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].email",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].hasSigned",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].id",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": "expect-sam",
+      "path": "$.data.expectedSigners[*].name",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].signedAt",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].userName",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": "expect-dana-again",
+      "path": "$.data.expectedSigners[*].email",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].id",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*].name",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.expectedSigners[*]",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.stats.completionRate",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.stats.expectedCount",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.stats.pendingCount",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-status",
+      "origin": null,
+      "path": "$.data.stats.signedCount",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 8510,
+   "outcome": "complete",
+   "schedule": "!migrate !start_v2 expect-sam@v2 expect-dana-again@v2 sam-signs@v1 !stop_v1 read-status@v2",
+   "valid": true
+  }
+ ]
+}

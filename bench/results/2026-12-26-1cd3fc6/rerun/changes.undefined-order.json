@@ -1,0 +1,952 @@
+{
+ "seed": "101",
+ "rerun": 21,
+ "different": [],
+ "runs": [
+  {
+   "findings": [
+    {
+     "class": "INCONCLUSIVE",
+     "downstream": false,
+     "identity": {
+      "kind": "order",
+      "op": "list",
+      "origin": null,
+      "path": "$.items",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INCONCLUSIVE",
+     "downstream": false,
+     "identity": {
+      "kind": "order",
+      "op": "list-again",
+      "origin": null,
+      "path": "$.items",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "INCONCLUSIVE",
+     "downstream": false,
+     "identity": {
+      "kind": "order",
+      "op": "final-list",
+      "origin": null,
+      "path": "$.items",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": true,
+   "ms": 3619,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 list@v2 create-late@v2 !backfill !stop_v1 list-again@v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "INCONCLUSIVE",
+     "downstream": false,
+     "identity": {
+      "kind": "order",
+      "op": "list",
+      "origin": null,
+      "path": "$.items",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "INCONCLUSIVE",
+     "downstream": false,
+     "identity": {
+      "kind": "order",
+      "op": "list-again",
+      "origin": null,
+      "path": "$.items",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "INCONCLUSIVE",
+     "downstream": false,
+     "identity": {
+      "kind": "order",
+      "op": "final-list",
+      "origin": null,
+      "path": "$.items",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": true,
+   "ms": 3266,
+   "outcome": "abort",
+   "schedule": "list@v1 create-late@v1 !expand list-again@v1 !start_v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "INCONCLUSIVE",
+     "downstream": false,
+     "identity": {
+      "kind": "order",
+      "op": "list",
+      "origin": null,
+      "path": "$.items",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "INCONCLUSIVE",
+     "downstream": false,
+     "identity": {
+      "kind": "order",
+      "op": "list-again",
+      "origin": null,
+      "path": "$.items",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INCONCLUSIVE",
+     "downstream": false,
+     "identity": {
+      "kind": "order",
+      "op": "final-list",
+      "origin": null,
+      "path": "$.items",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": true,
+   "ms": 4206,
+   "outcome": "abort",
+   "schedule": "list@v1 !expand !start_v2 create-late@v1 !backfill list-again@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "INCONCLUSIVE",
+     "downstream": false,
+     "identity": {
+      "kind": "order",
+      "op": "list",
+      "origin": null,
+      "path": "$.items",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "INCONCLUSIVE",
+     "downstream": false,
+     "identity": {
+      "kind": "order",
+      "op": "list-again",
+      "origin": null,
+      "path": "$.items",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "INCONCLUSIVE",
+     "downstream": false,
+     "identity": {
+      "kind": "order",
+      "op": "final-list",
+      "origin": null,
+      "path": "$.items",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": true,
+   "ms": 7132,
+   "outcome": "abort",
+   "schedule": "!expand list@v1 !start_v2 create-late@v1 !backfill !stop_v1 list-again@v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "INCONCLUSIVE",
+     "downstream": false,
+     "identity": {
+      "kind": "order",
+      "op": "list",
+      "origin": null,
+      "path": "$.items",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INCONCLUSIVE",
+     "downstream": false,
+     "identity": {
+      "kind": "order",
+      "op": "list-again",
+      "origin": null,
+      "path": "$.items",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INCONCLUSIVE",
+     "downstream": false,
+     "identity": {
+      "kind": "order",
+      "op": "final-list",
+      "origin": null,
+      "path": "$.items",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": true,
+   "ms": 13001,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 !backfill list@v2 create-late@v1 list-again@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "INCONCLUSIVE",
+     "downstream": false,
+     "identity": {
+      "kind": "order",
+      "op": "list",
+      "origin": null,
+      "path": "$.items",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "INCONCLUSIVE",
+     "downstream": false,
+     "identity": {
+      "kind": "order",
+      "op": "list-again",
+      "origin": null,
+      "path": "$.items",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INCONCLUSIVE",
+     "downstream": false,
+     "identity": {
+      "kind": "order",
+      "op": "final-list",
+      "origin": null,
+      "path": "$.items",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": true,
+   "ms": 7481,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 list@v1 create-late@v1 list-again@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "INCONCLUSIVE",
+     "downstream": false,
+     "identity": {
+      "kind": "order",
+      "op": "list",
+      "origin": null,
+      "path": "$.items",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "INCONCLUSIVE",
+     "downstream": false,
+     "identity": {
+      "kind": "order",
+      "op": "list-again",
+      "origin": null,
+      "path": "$.items",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INCONCLUSIVE",
+     "downstream": false,
+     "identity": {
+      "kind": "order",
+      "op": "final-list",
+      "origin": null,
+      "path": "$.items",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": true,
+   "ms": 4601,
+   "outcome": "complete",
+   "schedule": "list@v1 !expand create-late@v1 !start_v2 !backfill list-again@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "INCONCLUSIVE",
+     "downstream": false,
+     "identity": {
+      "kind": "order",
+      "op": "list",
+      "origin": null,
+      "path": "$.items",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "INCONCLUSIVE",
+     "downstream": false,
+     "identity": {
+      "kind": "order",
+      "op": "list-again",
+      "origin": null,
+      "path": "$.items",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INCONCLUSIVE",
+     "downstream": false,
+     "identity": {
+      "kind": "order",
+      "op": "final-list",
+      "origin": null,
+      "path": "$.items",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": true,
+   "ms": 4111,
+   "outcome": "abort",
+   "schedule": "list@v1 !expand !start_v2 !backfill create-late@v1 list-again@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "INCONCLUSIVE",
+     "downstream": false,
+     "identity": {
+      "kind": "order",
+      "op": "list",
+      "origin": null,
+      "path": "$.items",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "INCONCLUSIVE",
+     "downstream": false,
+     "identity": {
+      "kind": "order",
+      "op": "list-again",
+      "origin": null,
+      "path": "$.items",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INCONCLUSIVE",
+     "downstream": false,
+     "identity": {
+      "kind": "order",
+      "op": "final-list",
+      "origin": null,
+      "path": "$.items",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": true,
+   "ms": 3634,
+   "outcome": "abort",
+   "schedule": "list@v1 !expand !start_v2 create-late@v2 list-again@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "INCONCLUSIVE",
+     "downstream": false,
+     "identity": {
+      "kind": "order",
+      "op": "list",
+      "origin": null,
+      "path": "$.items",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "INCONCLUSIVE",
+     "downstream": false,
+     "identity": {
+      "kind": "order",
+      "op": "list-again",
+      "origin": null,
+      "path": "$.items",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "INCONCLUSIVE",
+     "downstream": false,
+     "identity": {
+      "kind": "order",
+      "op": "final-list",
+      "origin": null,
+      "path": "$.items",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": true,
+   "ms": 3931,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 list@v1 !backfill create-late@v1 list-again@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "INCONCLUSIVE",
+     "downstream": false,
+     "identity": {
+      "kind": "order",
+      "op": "list",
+      "origin": null,
+      "path": "$.items",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INCONCLUSIVE",
+     "downstream": false,
+     "identity": {
+      "kind": "order",
+      "op": "list-again",
+      "origin": null,
+      "path": "$.items",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INCONCLUSIVE",
+     "downstream": false,
+     "identity": {
+      "kind": "order",
+      "op": "final-list",
+      "origin": null,
+      "path": "$.items",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": true,
+   "ms": 2880,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 list@v2 create-late@v1 !backfill !stop_v1 list-again@v2",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "INCONCLUSIVE",
+     "downstream": false,
+     "identity": {
+      "kind": "order",
+      "op": "list",
+      "origin": null,
+      "path": "$.items",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "INCONCLUSIVE",
+     "downstream": false,
+     "identity": {
+      "kind": "order",
+      "op": "list-again",
+      "origin": null,
+      "path": "$.items",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "INCONCLUSIVE",
+     "downstream": false,
+     "identity": {
+      "kind": "order",
+      "op": "final-list",
+      "origin": null,
+      "path": "$.items",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": true,
+   "ms": 5567,
+   "outcome": "abort",
+   "schedule": "list@v1 !expand !start_v2 !backfill create-late@v2 !stop_v1 list-again@v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "INCONCLUSIVE",
+     "downstream": false,
+     "identity": {
+      "kind": "order",
+      "op": "list",
+      "origin": null,
+      "path": "$.items",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "INCONCLUSIVE",
+     "downstream": false,
+     "identity": {
+      "kind": "order",
+      "op": "list-again",
+      "origin": null,
+      "path": "$.items",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "INCONCLUSIVE",
+     "downstream": false,
+     "identity": {
+      "kind": "order",
+      "op": "final-list",
+      "origin": null,
+      "path": "$.items",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": true,
+   "ms": 10195,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 !backfill list@v1 create-late@v2 list-again@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "INCONCLUSIVE",
+     "downstream": false,
+     "identity": {
+      "kind": "order",
+      "op": "list",
+      "origin": null,
+      "path": "$.items",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "INCONCLUSIVE",
+     "downstream": false,
+     "identity": {
+      "kind": "order",
+      "op": "list-again",
+      "origin": null,
+      "path": "$.items",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "INCONCLUSIVE",
+     "downstream": false,
+     "identity": {
+      "kind": "order",
+      "op": "final-list",
+      "origin": null,
+      "path": "$.items",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": true,
+   "ms": 4386,
+   "outcome": "complete",
+   "schedule": "!expand list@v1 create-late@v1 !start_v2 !backfill list-again@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "INCONCLUSIVE",
+     "downstream": false,
+     "identity": {
+      "kind": "order",
+      "op": "list",
+      "origin": null,
+      "path": "$.items",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "INCONCLUSIVE",
+     "downstream": false,
+     "identity": {
+      "kind": "order",
+      "op": "list-again",
+      "origin": null,
+      "path": "$.items",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "INCONCLUSIVE",
+     "downstream": false,
+     "identity": {
+      "kind": "order",
+      "op": "final-list",
+      "origin": null,
+      "path": "$.items",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": true,
+   "ms": 3244,
+   "outcome": "abort",
+   "schedule": "list@v1 create-late@v1 list-again@v1 !expand !start_v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "INCONCLUSIVE",
+     "downstream": false,
+     "identity": {
+      "kind": "order",
+      "op": "list",
+      "origin": null,
+      "path": "$.items",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "INCONCLUSIVE",
+     "downstream": false,
+     "identity": {
+      "kind": "order",
+      "op": "list-again",
+      "origin": null,
+      "path": "$.items",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INCONCLUSIVE",
+     "downstream": false,
+     "identity": {
+      "kind": "order",
+      "op": "final-list",
+      "origin": null,
+      "path": "$.items",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": true,
+   "ms": 3480,
+   "outcome": "abort",
+   "schedule": "!expand list@v1 !start_v2 create-late@v1 list-again@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "INCONCLUSIVE",
+     "downstream": false,
+     "identity": {
+      "kind": "order",
+      "op": "list",
+      "origin": null,
+      "path": "$.items",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INCONCLUSIVE",
+     "downstream": false,
+     "identity": {
+      "kind": "order",
+      "op": "list-again",
+      "origin": null,
+      "path": "$.items",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INCONCLUSIVE",
+     "downstream": false,
+     "identity": {
+      "kind": "order",
+      "op": "final-list",
+      "origin": null,
+      "path": "$.items",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": true,
+   "ms": 2817,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 !backfill list@v2 create-late@v1 list-again@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "INCONCLUSIVE",
+     "downstream": false,
+     "identity": {
+      "kind": "order",
+      "op": "list",
+      "origin": null,
+      "path": "$.items",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "INCONCLUSIVE",
+     "downstream": false,
+     "identity": {
+      "kind": "order",
+      "op": "list-again",
+      "origin": null,
+      "path": "$.items",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INCONCLUSIVE",
+     "downstream": false,
+     "identity": {
+      "kind": "order",
+      "op": "final-list",
+      "origin": null,
+      "path": "$.items",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": true,
+   "ms": 5320,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 list@v1 !backfill create-late@v1 list-again@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "INCONCLUSIVE",
+     "downstream": false,
+     "identity": {
+      "kind": "order",
+      "op": "list",
+      "origin": null,
+      "path": "$.items",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INCONCLUSIVE",
+     "downstream": false,
+     "identity": {
+      "kind": "order",
+      "op": "list-again",
+      "origin": null,
+      "path": "$.items",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "INCONCLUSIVE",
+     "downstream": false,
+     "identity": {
+      "kind": "order",
+      "op": "final-list",
+      "origin": null,
+      "path": "$.items",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": true,
+   "ms": 3117,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 !backfill list@v2 create-late@v2 !stop_v1 list-again@v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "INCONCLUSIVE",
+     "downstream": false,
+     "identity": {
+      "kind": "order",
+      "op": "list",
+      "origin": null,
+      "path": "$.items",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "INCONCLUSIVE",
+     "downstream": false,
+     "identity": {
+      "kind": "order",
+      "op": "list-again",
+      "origin": null,
+      "path": "$.items",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "INCONCLUSIVE",
+     "downstream": false,
+     "identity": {
+      "kind": "order",
+      "op": "final-list",
+      "origin": null,
+      "path": "$.items",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": true,
+   "ms": 2909,
+   "outcome": "abort",
+   "schedule": "list@v1 !expand !start_v2 !backfill create-late@v2 list-again@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "INCONCLUSIVE",
+     "downstream": false,
+     "identity": {
+      "kind": "order",
+      "op": "list",
+      "origin": null,
+      "path": "$.items",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "INCONCLUSIVE",
+     "downstream": false,
+     "identity": {
+      "kind": "order",
+      "op": "list-again",
+      "origin": null,
+      "path": "$.items",
+      "pattern": "refs_agree",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "INCONCLUSIVE",
+     "downstream": false,
+     "identity": {
+      "kind": "order",
+      "op": "final-list",
+      "origin": null,
+      "path": "$.items",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": true,
+   "ms": 3053,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 !backfill list@v1 create-late@v1 list-again@v1 !stop_v1",
+   "valid": true
+  }
+ ]
+}

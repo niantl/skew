@@ -1,0 +1,175 @@
+{
+ "seed": "101",
+ "rerun": 21,
+ "different": [],
+ "runs": [
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2577,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 change-price@v2 read-order@v2 !backfill !stop_v1 change-item@v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2560,
+   "outcome": "abort",
+   "schedule": "change-price@v1 read-order@v1 !expand change-item@v1 !start_v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2684,
+   "outcome": "abort",
+   "schedule": "change-price@v1 !expand !start_v2 read-order@v1 !backfill change-item@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3114,
+   "outcome": "abort",
+   "schedule": "!expand change-price@v1 !start_v2 read-order@v1 !backfill !stop_v1 change-item@v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3356,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 !backfill change-price@v2 read-order@v1 change-item@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2645,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 change-price@v1 read-order@v1 change-item@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 4672,
+   "outcome": "complete",
+   "schedule": "change-price@v1 !expand read-order@v1 !start_v2 !backfill change-item@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2807,
+   "outcome": "abort",
+   "schedule": "change-price@v1 !expand !start_v2 !backfill read-order@v1 change-item@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 5600,
+   "outcome": "abort",
+   "schedule": "change-price@v1 !expand !start_v2 read-order@v2 change-item@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2824,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 change-price@v1 !backfill read-order@v1 change-item@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2515,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 change-price@v2 read-order@v1 !backfill !stop_v1 change-item@v2",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2594,
+   "outcome": "abort",
+   "schedule": "change-price@v1 !expand !start_v2 !backfill read-order@v2 !stop_v1 change-item@v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3161,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 !backfill change-price@v1 read-order@v2 change-item@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3186,
+   "outcome": "complete",
+   "schedule": "!expand change-price@v1 read-order@v1 !start_v2 !backfill change-item@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2629,
+   "outcome": "abort",
+   "schedule": "change-price@v1 read-order@v1 change-item@v1 !expand !start_v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3753,
+   "outcome": "abort",
+   "schedule": "!expand change-price@v1 !start_v2 read-order@v1 change-item@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3082,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 !backfill change-price@v2 read-order@v1 change-item@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3098,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 change-price@v1 !backfill read-order@v1 change-item@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3954,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 !backfill change-price@v2 read-order@v2 !stop_v1 change-item@v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 12214,
+   "outcome": "abort",
+   "schedule": "change-price@v1 !expand !start_v2 !backfill read-order@v2 change-item@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 20885,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 !backfill change-price@v1 read-order@v1 change-item@v1 !stop_v1",
+   "valid": true
+  }
+ ]
+}

@@ -1,0 +1,1456 @@
+{
+ "seed": "101",
+ "rerun": 21,
+ "different": [],
+ "runs": [
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "create-customer",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "change-email",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "read-customer",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "create-late",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2752,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 change-email@v2 read-customer@v2 !backfill !stop_v1 create-late@v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "create-customer",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "change-email",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "read-customer",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "create-late",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3151,
+   "outcome": "abort",
+   "schedule": "change-email@v1 read-customer@v1 !expand create-late@v1 !start_v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "create-customer",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "change-email",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "read-customer",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "create-late",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3887,
+   "outcome": "abort",
+   "schedule": "change-email@v1 !expand !start_v2 read-customer@v1 !backfill create-late@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "create-customer",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "change-email",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "read-customer",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "create-late",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3018,
+   "outcome": "abort",
+   "schedule": "!expand change-email@v1 !start_v2 read-customer@v1 !backfill !stop_v1 create-late@v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "create-customer",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "change-email",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "read-customer",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "create-late",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2651,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 !backfill change-email@v2 read-customer@v1 create-late@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "create-customer",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "change-email",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "read-customer",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "create-late",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2561,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 change-email@v1 read-customer@v1 create-late@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "create-customer",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "change-email",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "read-customer",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "create-late",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2756,
+   "outcome": "complete",
+   "schedule": "change-email@v1 !expand read-customer@v1 !start_v2 !backfill create-late@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "create-customer",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "change-email",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "read-customer",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "create-late",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2627,
+   "outcome": "abort",
+   "schedule": "change-email@v1 !expand !start_v2 !backfill read-customer@v1 create-late@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "create-customer",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "change-email",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "read-customer",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "create-late",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2645,
+   "outcome": "abort",
+   "schedule": "change-email@v1 !expand !start_v2 read-customer@v2 create-late@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "create-customer",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "change-email",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "read-customer",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "create-late",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2862,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 change-email@v1 !backfill read-customer@v1 create-late@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "create-customer",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "change-email",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "read-customer",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "create-late",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2672,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 change-email@v2 read-customer@v1 !backfill !stop_v1 create-late@v2",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "create-customer",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "change-email",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "read-customer",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "create-late",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3545,
+   "outcome": "abort",
+   "schedule": "change-email@v1 !expand !start_v2 !backfill read-customer@v2 !stop_v1 create-late@v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "create-customer",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "change-email",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "read-customer",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "create-late",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2865,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 !backfill change-email@v1 read-customer@v2 create-late@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "create-customer",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "change-email",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "read-customer",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "create-late",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2913,
+   "outcome": "complete",
+   "schedule": "!expand change-email@v1 read-customer@v1 !start_v2 !backfill create-late@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "create-customer",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "change-email",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "read-customer",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "create-late",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3034,
+   "outcome": "abort",
+   "schedule": "change-email@v1 read-customer@v1 create-late@v1 !expand !start_v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "create-customer",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "change-email",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "read-customer",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "create-late",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2585,
+   "outcome": "abort",
+   "schedule": "!expand change-email@v1 !start_v2 read-customer@v1 create-late@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "create-customer",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "change-email",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "read-customer",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "create-late",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2595,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 !backfill change-email@v2 read-customer@v1 create-late@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "create-customer",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "change-email",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "read-customer",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "create-late",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2584,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 change-email@v1 !backfill read-customer@v1 create-late@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "create-customer",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "change-email",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "read-customer",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "create-late",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 5536,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 !backfill change-email@v2 read-customer@v2 !stop_v1 create-late@v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "create-customer",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "change-email",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "read-customer",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "create-late",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3091,
+   "outcome": "abort",
+   "schedule": "change-email@v1 !expand !start_v2 !backfill read-customer@v2 create-late@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "create-customer",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "change-email",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "read-customer",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "create-late",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.domain",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2724,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 !backfill change-email@v1 read-customer@v1 create-late@v1 !stop_v1",
+   "valid": true
+  }
+ ]
+}

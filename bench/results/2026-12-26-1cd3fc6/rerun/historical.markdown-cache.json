@@ -1,0 +1,190 @@
+{
+ "seed": "101",
+ "rerun": 3,
+ "different": [],
+ "runs": [
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "create-issue",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "edit",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "view",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-view",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 1623,
+   "outcome": "complete",
+   "schedule": "!start_v2 edit@v1 view@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "create-issue",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "edit",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "broke_expected",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "view",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "broke_expected",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-view",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "broke_expected",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "html-shows-text",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 1767,
+   "outcome": "complete",
+   "schedule": "!start_v2 edit@v2 view@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "create-issue",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "edit",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "view",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-view",
+      "origin": null,
+      "path": "$.description_html",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 1585,
+   "outcome": "complete",
+   "schedule": "edit@v1 !start_v2 !stop_v1 view@v2",
+   "valid": true
+  }
+ ]
+}

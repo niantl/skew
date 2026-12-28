@@ -1,0 +1,1456 @@
+{
+ "seed": "101",
+ "rerun": 21,
+ "different": [],
+ "runs": [
+  {
+   "findings": [
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "create-customer",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "change-email",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "read-customer",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "create-late",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2947,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 change-email@v2 read-customer@v2 !backfill !stop_v1 create-late@v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "create-customer",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "change-email",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "read-customer",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "create-late",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3340,
+   "outcome": "abort",
+   "schedule": "change-email@v1 read-customer@v1 !expand create-late@v1 !start_v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "create-customer",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "change-email",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "read-customer",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "create-late",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 10871,
+   "outcome": "abort",
+   "schedule": "change-email@v1 !expand !start_v2 read-customer@v1 !backfill create-late@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "create-customer",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "change-email",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "read-customer",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "create-late",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 6086,
+   "outcome": "abort",
+   "schedule": "!expand change-email@v1 !start_v2 read-customer@v1 !backfill !stop_v1 create-late@v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "create-customer",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "change-email",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "read-customer",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "create-late",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2501,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 !backfill change-email@v2 read-customer@v1 create-late@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "create-customer",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "change-email",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "read-customer",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "create-late",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2755,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 change-email@v1 read-customer@v1 create-late@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "create-customer",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "change-email",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "read-customer",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "create-late",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2560,
+   "outcome": "complete",
+   "schedule": "change-email@v1 !expand read-customer@v1 !start_v2 !backfill create-late@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "create-customer",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "change-email",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "read-customer",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "create-late",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 6914,
+   "outcome": "abort",
+   "schedule": "change-email@v1 !expand !start_v2 !backfill read-customer@v1 create-late@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "create-customer",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "change-email",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "read-customer",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "create-late",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2761,
+   "outcome": "abort",
+   "schedule": "change-email@v1 !expand !start_v2 read-customer@v2 create-late@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "create-customer",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "change-email",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "read-customer",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "create-late",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2816,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 change-email@v1 !backfill read-customer@v1 create-late@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "create-customer",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "change-email",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "read-customer",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "create-late",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3138,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 change-email@v2 read-customer@v1 !backfill !stop_v1 create-late@v2",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "create-customer",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "change-email",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "read-customer",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "create-late",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 4039,
+   "outcome": "abort",
+   "schedule": "change-email@v1 !expand !start_v2 !backfill read-customer@v2 !stop_v1 create-late@v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "create-customer",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "change-email",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "read-customer",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "create-late",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3361,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 !backfill change-email@v1 read-customer@v2 create-late@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "create-customer",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "change-email",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "read-customer",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "create-late",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2919,
+   "outcome": "complete",
+   "schedule": "!expand change-email@v1 read-customer@v1 !start_v2 !backfill create-late@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "create-customer",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "change-email",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "read-customer",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "create-late",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2748,
+   "outcome": "abort",
+   "schedule": "change-email@v1 read-customer@v1 create-late@v1 !expand !start_v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "create-customer",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "change-email",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "read-customer",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "create-late",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3126,
+   "outcome": "abort",
+   "schedule": "!expand change-email@v1 !start_v2 read-customer@v1 create-late@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "create-customer",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "change-email",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "read-customer",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "create-late",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2976,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 !backfill change-email@v2 read-customer@v1 create-late@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "create-customer",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "change-email",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "read-customer",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "create-late",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2474,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 change-email@v1 !backfill read-customer@v1 create-late@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "create-customer",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "change-email",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "read-customer",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "create-late",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2553,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 !backfill change-email@v2 read-customer@v2 !stop_v1 create-late@v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "create-customer",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "change-email",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "read-customer",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "create-late",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2705,
+   "outcome": "abort",
+   "schedule": "change-email@v1 !expand !start_v2 !backfill read-customer@v2 create-late@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "create-customer",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "change-email",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "read-customer",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "create-late",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "VERSION_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "type",
+      "op": "final-read",
+      "origin": null,
+      "path": "$.manager_id",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2539,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 !backfill change-email@v1 read-customer@v1 create-late@v1 !stop_v1",
+   "valid": true
+  }
+ ]
+}

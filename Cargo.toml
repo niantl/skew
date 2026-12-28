@@ -2,6 +2,9 @@
 name = "skew"
 version = "0.1.0"
 edition = "2024"
+description = "Tests rolling deployments: finds wrong answers while two versions of an app share one database"
+repository = "https://github.com/niantl/skew"
+readme = "README.md"
 publish = false
 
 [features]

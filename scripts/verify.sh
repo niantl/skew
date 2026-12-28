@@ -23,6 +23,7 @@ run_tests() { # an ignored test counts as a failure
   cargo test "$@" 2>&1 | tee "$logs/tests" || return 1
   ! grep -E '^test result:.* [1-9][0-9]* ignored' "$logs/tests"
 }
+scoring() { python3 bench/analysis/test_score.py && python3 bench/test_rerun_sample.py && python3 bench/baselines/test_run.py; }
 governance() {
   local f missing=0
   for f in CLAUDE.md README.md .gitignore .claude/settings.json .claude/skills/skew-{phase,fixture,evidence}/SKILL.md \
@@ -51,7 +52,8 @@ fixture_names() { # rule 6 of CLAUDE.md: Skew must not know what it is tested wi
 check "governance files" governance
 check "no fixture name in src/" fixture_names
 check "settings.json is valid JSON" python3 -m json.tool .claude/settings.json
-check "shell scripts (shellcheck)" shellcheck -S warning scripts/*.sh docs/evidence/*/*.sh
+check "shell scripts (shellcheck)" shellcheck -S warning scripts/*.sh bench/*.sh docs/evidence/*/*.sh
+check "scoring scripts" scoring
 
 if [ ! -f Cargo.toml ]; then
   for name in "cargo fmt" "cargo clippy" "cargo test" "docker tests"; do skip "$name" "no Rust package before P1"; done

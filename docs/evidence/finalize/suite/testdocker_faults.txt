@@ -1,0 +1,8 @@
+source of commit 8c41442, 2026-12-28T16:14:49+00:00, cargo test --test docker_faults
+   Compiling skew v0.1.0 (/home/user/skew/.skew/mutate)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 16.14s
+     Running tests/docker_faults.rs (/home/user/skew/target/debug/build/skew/5e77228f10f03e1c/out/docker_faults-5e77228f10f03e1c)
+
+running 12 tests
+test app_killed_from_outside_during_a_request ... ok
+test app_over_its_memory_limit ... 

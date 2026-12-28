@@ -55,8 +55,7 @@ Docker tests of P6: the complete run on 1a80677 had 2 failures (`docker-all-two-
 3. NOT VERIFIED: IPv6 isolation, native Linux, and the CI workflow on GitHub.
 4. Closed: cloning is slower than assumed, but the 15-minute target is met (9.5 and 9.8 min).
 5. WSL2 has 3.7 GiB of memory. That may limit parallel workers in P7.
-6. A session takes about a minute on this computer, most of it Docker starting containers. This puts the 15-minute target
-   at risk.
+6. Closed: a session still takes about a minute to start, which the measured 15-minute target includes.
 7. The development computer often shuts down without warning. Long measurements must therefore be able to continue after a restart.
 8. P4 to P6 are one commit instead of one per task, because they were written together and share types.
 9. Nobody but their author has reviewed P2 to P6.

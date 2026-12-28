@@ -1,3 +1,5 @@
+#!/usr/bin/env bash
+# shellcheck disable=SC2046,SC2086,SC2155
 # Times ways to start one short-lived process. All containers carry this probe's own label.
 L="--label dev.skew.owner=skew-profile"; I=$(docker images -q --filter label=dev.skew.owner=skew | head -1); I=python:3.13-slim-bookworm@sha256:e7eb637a371cde6969075753238611dfda78dc9eeea4b5790708ebf4f1addee7
 t() { local n=$1; shift; local out=""; for i in 1 2 3 4 5; do s=$(date +%s%N); "$@" >/dev/null 2>&1 || out+="!"; e=$(date +%s%N); out+="$(( (e-s)/1000000 )) "; done; echo "$n: $out"; }

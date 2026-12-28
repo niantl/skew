@@ -1,0 +1,43 @@
+commit 85cec96, engine 1cd3fc6, 2026-12-28T14:31:49+00:00, scripts/verify.sh
+PASS  governance files
+PASS  no fixture name in src/
+PASS  settings.json is valid JSON
+FAIL  shell scripts (shellcheck)
+      
+      In docs/evidence/p7/docker-costs-1.sh line 1:
+      # Times ways to start one short-lived process. All containers carry this probe's own label.
+      ^-- SC2148 (error): Tips depend on target shell and yours is unknown. Add a shebang or a 'shell' directive.
+      
+      
+      In docs/evidence/p7/docker-costs-1.sh line 20:
+      s=$(date +%s%N); docker rm -f $(docker ps -aq --filter label=dev.skew.owner=skew-profile) >/dev/null; e=$(date +%s%N); echo "rm all: $(( (e-s)/1000000 ))"
+                                    ^-- SC2046 (warning): Quote this to prevent word splitting.
+      
+      
+      In docs/evidence/p7/docker-costs-2.sh line 1:
+      # Does Docker get faster in parallel, and what would a read-only, reusable container cost?
+      ^-- SC2148 (error): Tips depend on target shell and yours is unknown. Add a shebang or a 'shell' directive.
+      
+      
+      In docs/evidence/p7/docker-costs-2.sh line 3:
+      ms() { local s=$(date +%s%N); "$@" >/dev/null 2>&1; echo $(( ($(date +%s%N)-s)/1000000 )); }
+                   ^-- SC2155 (warning): Declare and assign separately to avoid masking return values.
+      
+      
+      In docs/evidence/p7/docker-costs-2.sh line 11:
+      for i in 1 2 3 4; do echo "wipe: $(ms docker exec --user 0 skewprof-r sh -c "$W") ms"; done
+      ^-^ SC2034 (warning): i appears unused. Verify use (or export if used externally).
+      
+      
+      In docs/evidence/p7/docker-costs-2.sh line 14:
+      docker rm -f $(docker ps -aq --filter label=dev.skew.owner=skew-profile) >/dev/null; docker network rm skewprof >/dev/null
+                   ^-- SC2046 (warning): Quote this to prevent word splitting.
+      
+      For more information:
+        https://www.shellcheck.net/wiki/SC2148 -- Tips depend on target shell and y...
+        https://www.shellcheck.net/wiki/SC2034 -- i appears unused. Verify use (or ...
+        https://www.shellcheck.net/wiki/SC2046 -- Quote this to prevent word splitt...
+PASS  cargo fmt
+PASS  cargo clippy
+PASS  cargo test
+exit code 124

@@ -1,3 +1,5 @@
+#!/usr/bin/env bash
+# shellcheck disable=SC2046,SC2086,SC2155
 # Does Docker get faster in parallel, and what would a read-only, reusable container cost?
 L="--label dev.skew.owner=skew-profile"; I=python:3.13-slim-bookworm@sha256:e7eb637a371cde6969075753238611dfda78dc9eeea4b5790708ebf4f1addee7
 ms() { local s=$(date +%s%N); "$@" >/dev/null 2>&1; echo $(( ($(date +%s%N)-s)/1000000 )); }

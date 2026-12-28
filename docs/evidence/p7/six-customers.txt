@@ -1,0 +1,17 @@
+time clone: 526 times, median 146 ms, total 94705 ms
+time drop: 526 times, median 144 ms, total 101181 ms
+time finish: 2 times, median 13422 ms, total 27218 ms
+time migrate: 1038 times, median 561 ms, total 622861 ms
+time ready: 1045 times, median 412 ms, total 452231 ms
+time remove: 526 times, median 164 ms, total 91020 ms
+time request: 5786 times, median 12 ms, total 78815 ms
+time session: 2 times, median 28807 ms, total 58204 ms
+time start: 1045 times, median 2 ms, total 23421 ms
+time stop: 519 times, median 164 ms, total 87793 ms
+time template: 4 times, median 8061 ms, total 38581 ms
+NO_VIOLATION_FOUND in 518 of 2116 schedules
+schedules: 518 of 2116 legal ones run (24%), 518 valid, 0 inconclusive; 0 extra runs to confirm and explain
+stopped early: the time limit was reached
+time: 931 s in total, 58 s of it setup
+full report: .skew/runs/5bf20a1f/report.json
+exit code 0

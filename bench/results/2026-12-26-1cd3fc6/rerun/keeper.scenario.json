@@ -1,0 +1,412 @@
+{
+ "seed": "101",
+ "rerun": 5,
+ "different": [],
+ "runs": [
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "add-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "add-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "share-details",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "read-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "final-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "broke_expected",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 55597,
+   "outcome": "complete",
+   "schedule": "add-team@v1 share-details@v1 !migrate !start_v2 !stop_v1 read-work@v2",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "add-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "add-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "share-details",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "read-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "final-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "final-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 38021,
+   "outcome": "complete",
+   "schedule": "!migrate add-team@v1 share-details@v1 read-work@v1 !start_v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "add-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "add-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "share-details",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "read-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "final-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "final-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 38038,
+   "outcome": "complete",
+   "schedule": "!migrate !start_v2 add-team@v2 share-details@v2 read-work@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "add-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "add-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "share-details",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "read-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "final-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "final-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 36105,
+   "outcome": "complete",
+   "schedule": "!migrate !start_v2 add-team@v1 share-details@v1 read-work@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "add-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "add-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "missing",
+      "op": "share-details",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v1"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "read-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "final-work",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "EXPECTED_DIFFERENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "extra",
+      "op": "final-team",
+      "origin": null,
+      "path": "$.excludeEventMeetingLink",
+      "pattern": "matches_other",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 35588,
+   "outcome": "complete",
+   "schedule": "!migrate add-team@v1 share-details@v1 !start_v2 read-work@v2 !stop_v1",
+   "valid": true
+  }
+ ]
+}

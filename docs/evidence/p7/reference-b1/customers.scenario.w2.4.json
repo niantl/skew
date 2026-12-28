@@ -1,0 +1,111 @@
+{
+ "wall_seconds": 715.2304562889999,
+ "seconds": {
+  "first_finding": null,
+  "setup": 53.476121112,
+  "total": 715.084314677
+ },
+ "scenario": "customers-reference",
+ "exit_code": 0,
+ "result": "NO_VIOLATION_FOUND",
+ "schedules": {
+  "complete": true,
+  "coverage": 1.0,
+  "executed": 303,
+  "inconclusive": 0,
+  "legal": 303,
+  "seed": null,
+  "stopped": null,
+  "valid": 303
+ },
+ "stages": {
+  "clone": {
+   "max": 1471,
+   "median": 157,
+   "p95": 334,
+   "times": 311,
+   "total": 59943
+  },
+  "drop": {
+   "max": 1637,
+   "median": 145,
+   "p95": 270,
+   "times": 311,
+   "total": 55619
+  },
+  "finish": {
+   "max": 15233,
+   "median": 13945,
+   "p95": 13945,
+   "times": 2,
+   "total": 29178
+  },
+  "migrate": {
+   "max": 6074,
+   "median": 727,
+   "p95": 1555,
+   "times": 608,
+   "total": 500118
+  },
+  "ready": {
+   "max": 5206,
+   "median": 514,
+   "p95": 857,
+   "times": 615,
+   "total": 345238
+  },
+  "remove": {
+   "max": 1702,
+   "median": 187,
+   "p95": 408,
+   "times": 311,
+   "total": 69233
+  },
+  "request": {
+   "max": 1280,
+   "median": 14,
+   "p95": 34,
+   "times": 2799,
+   "total": 49475
+  },
+  "session": {
+   "max": 27277,
+   "median": 26090,
+   "p95": 26090,
+   "times": 2,
+   "total": 53367
+  },
+  "start": {
+   "max": 5517,
+   "median": 2,
+   "p95": 11,
+   "times": 615,
+   "total": 23596
+  },
+  "stop": {
+   "max": 1014,
+   "median": 186,
+   "p95": 372,
+   "times": 304,
+   "total": 65953
+  },
+  "template": {
+   "max": 9107,
+   "median": 7562,
+   "p95": 7576,
+   "times": 4,
+   "total": 31742
+  }
+ },
+ "workers": 2,
+ "blocked": null,
+ "machine": {
+  "cpus": 4,
+  "load": 3.85400390625,
+  "MemTotal": 3833,
+  "MemAvailable": 1372,
+  "SwapFree": 876,
+  "docker": "29.9.3",
+  "commit": "85cec96"
+ }
+}

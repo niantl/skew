@@ -1,0 +1,18 @@
+The conflict clause alone, in SQL (2026-12-28T16:07:54+00:00)
+CREATE TABLE expected_signers (id serial PRIMARY KEY, doc_id text, email text, UNIQUE (doc_id, email));
+CREATE UNIQUE INDEX idx_expected_signers_doc_lower_email ON expected_signers (doc_id, LOWER(email));
+INSERT INTO expected_signers (doc_id, email) VALUES ('d', 'Sam.Hill@example.test');
+INSERT INTO expected_signers (doc_id, email) VALUES ('d', 'sam.hill@example.test') ON CONFLICT (doc_id, email) DO NOTHING;
+INSERT INTO expected_signers (doc_id, email) VALUES ('d', 'sam.hill@example.test') ON CONFLICT (doc_id, LOWER(email)) DO NOTHING RETURNING id;
+ERROR:  duplicate key value violates unique constraint "idx_expected_signers_doc_lower_email"
+DETAIL:  Key (doc_id, lower(email))=(d, sam.hill@example.test) already exists.
+ id 
+----
+(0 rows)
+
+INSERT INTO expected_signers (doc_id, email) VALUES ('d', 'new@example.test') ON CONFLICT (doc_id, LOWER(email)) DO NOTHING RETURNING id;
+ id 
+----
+  4
+(1 row)
+

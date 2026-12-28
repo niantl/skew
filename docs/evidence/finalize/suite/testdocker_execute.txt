@@ -1,0 +1,15 @@
+source of commit 8c41442, 2026-12-28T16:35:44+00:00, cargo test --test docker_execute
+   Compiling skew v0.1.0 (/home/user/skew/.skew/mutate)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 16.18s
+     Running tests/docker_execute.rs (/home/user/skew/target/debug/build/skew/4ffaa82ec58a9191/out/docker_execute-4ffaa82ec58a9191)
+
+running 5 tests
+test a_probe_that_changes_data_must_be_declared ... ok
+test app_that_migrates_on_startup_is_rejected ... ok
+test invariants_never_pass_by_accident ... ok
+test plans_are_repeatable_and_leave_nothing_running ... ok
+test support_services_are_new_in_every_schedule ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 451.50s
+
+exit code 0

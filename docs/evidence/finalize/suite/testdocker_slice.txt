@@ -1,0 +1,11 @@
+source of commit 8c41442, 2026-12-28T16:44:09+00:00, cargo test --test docker_slice
+   Compiling skew v0.1.0 (/home/user/skew/.skew/mutate)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.91s
+     Running tests/docker_slice.rs (/home/user/skew/target/debug/build/skew/b28bf9ea12408a23/out/docker_slice-b28bf9ea12408a23)
+
+running 1 test
+test the_address_defect_is_found_and_reproduced ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 725.91s
+
+exit code 0

@@ -1,0 +1,45 @@
+source of commit 8c41442, 2026-12-28T17:07:10+00:00, cargo test --test cli --test saved_traces --test schedule_oracle --test docker_clean
+   Compiling skew v0.1.0 (/home/user/skew/.skew/mutate)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.00s
+     Running tests/cli.rs (/home/user/skew/target/debug/build/skew/b77693ab98c586a3/out/cli-b77693ab98c586a3)
+
+running 10 tests
+test a_missing_file_is_explained_once ... ok
+test a_reader_that_stops_early_is_no_crash ... ok
+test clean_without_runs_has_nothing_to_do ... ok
+test forbidden_compose_setting_exits_with_3 ... ok
+test help_exits_with_0 ... ok
+test invalid_scenario_exits_with_3 ... ok
+test loading_creates_no_resources ... ok
+test missing_or_stopped_docker_comes_with_a_hint ... ok
+test no_source_file_contains_the_forbidden_word ... ok
+test unknown_command_exits_with_3 ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.33s
+
+     Running tests/docker_clean.rs (/home/user/skew/target/debug/build/skew/f0d7cb4b94f98f5a/out/docker_clean-f0d7cb4b94f98f5a)
+
+running 3 tests
+test a_run_killed_while_docker_is_creating_is_cleaned ... ok
+test a_running_run_is_skipped_and_a_killed_one_is_cleaned ... ok
+test one_interrupt_cleans_up ... stopping and cleaning up; press Ctrl+C again to exit at once
+ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 119.56s
+
+     Running tests/saved_traces.rs (/home/user/skew/target/debug/build/skew/4effe47aae8fe5b0/out/saved_traces-4effe47aae8fe5b0)
+
+running 1 test
+test checkpoint_a_traces_give_the_same_findings ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+     Running tests/schedule_oracle.rs (/home/user/skew/target/debug/build/skew/dc574587f64d8ef0/out/schedule_oracle-dc574587f64d8ef0)
+
+running 2 tests
+test counts_match_the_plan ... ok
+test the_generator_finds_exactly_the_legal_schedules ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.78s
+
+exit code 0

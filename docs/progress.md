@@ -38,6 +38,11 @@ messages, quick start, README, demonstration, CI and licensing, checks before pu
 | P9-T4 Baselines | partially: migration-safety-checker executed (8 of 9 detected); static verifier and app tests not executed | - | `../bench/results/baselines/` | not measured | 9 min |
 | P9-T5 Pilot apps | executed: ackify and keeper.sh in full; giga_agent blocked by memory | - | `../bench/results/2026-12-26-1cd3fc6/`, `../bench/protocol/pilot-log.md` | see pilot log | 48 min |
 | P10 Checkpoint B | executed; the rule gives **STOP** on the available evidence; accepted by the owner on 2026-12-28 | - | `evidence/checkpoint-b/decision.md` | - | - |
+| F-T1 Decision and test approval recorded | verified | 2c6a3b7, 6714237 | `evidence/checkpoint-b/decision.md`, `evidence/finalize/mutant-wipe.txt` | not measured | 3 min |
+| F-T2 ackify investigated, report drafted | verified by hand; not sent | - | `evidence/ackify/` | not measured | 5 min |
+| F-T3 CLI messages, progress, estimate | verified: 214 of 214 tests, with Docker | 8c41442 | `evidence/finalize/suite/` | not measured | 72 min |
+| F-T4 to F-T6 Quick start, README, demonstration | verified on this computer: install from a fresh clone, demonstration | - | `evidence/finalize/demo.txt` | not measured | 7 min |
+| F-T7 CI, licence, release preparation | partially verified: the workflow passes a linter but never ran on GitHub; no licence chosen | - | `RELEASE.md` | not measured | - |
 
 P1 acceptance: 20 sessions in a row left the computer's Docker resources unchanged (`evidence/p1/sessions-in-a-row.txt`).
 An earlier attempt stopped after 19, when WSL restarted (`sessions-in-a-row-interrupted.txt`).
@@ -61,3 +66,5 @@ Docker tests of P6: the complete run on 1a80677 had 2 failures (`docker-all-two-
 7. The development computer often shuts down without warning. Long measurements must therefore be able to continue after a restart.
 8. P4 to P6 are one commit instead of one per task, because they were written together and share types.
 9. Nobody but their author has reviewed P2 to P6.
+10. The finalization isn't published. Open: the licence, and whether to send the ackify report (`RELEASE.md`).
+11. The evaluated engine is `engine-b1` (1cd3fc6). Later changes touch messages, progress output and the time estimate, not how schedules run or are compared.

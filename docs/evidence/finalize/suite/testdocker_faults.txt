@@ -5,4 +5,19 @@ source of commit 8c41442, 2026-12-28T16:14:49+00:00, cargo test --test docker_fa
 
 running 12 tests
 test app_killed_from_outside_during_a_request ... ok
-test app_over_its_memory_limit ... 
+test app_over_its_memory_limit ... ok
+test cleanup_fails_after_a_clean_result ... 665fdad2: removed 11
+ok
+test control_without_a_fault_is_clean ... ok
+test docker_unavailable_at_the_start ... ok
+test forwarder_stopped ... ok
+test migration_hangs ... ok
+test migration_that_always_fails_is_the_scenarios_fault ... ok
+test postgres_stopped_during_a_schedule ... ok
+test readiness_never_reached ... ok
+test request_timeout_is_inconclusive ... ok
+test trace_folder_not_writable ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1153.21s
+
+exit code 0

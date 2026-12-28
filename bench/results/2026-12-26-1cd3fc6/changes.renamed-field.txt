@@ -1,0 +1,16 @@
+rule view for * $.name (V2 renames the field; this is announced to clients): used 6784 times, hid 6784 differences
+NO_VIOLATION_FOUND
+schedules: 204 of 204 legal ones run (100%), 204 valid, 0 inconclusive; 0 extra runs to confirm and explain
+time: 1031 s in total, 163 s of it setup
+full report: .skew/runs/6108d4a9/report.json
+time clone: 212 times, median 403 ms, total 118203 ms
+time drop: 212 times, median 222 ms, total 65557 ms
+time finish: 2 times, median 24383 ms, total 69794 ms
+time migrate: 410 times, median 942 ms, total 560327 ms
+time ready: 417 times, median 634 ms, total 370520 ms
+time remove: 212 times, median 234 ms, total 79999 ms
+time request: 1060 times, median 18 ms, total 36828 ms
+time session: 2 times, median 57715 ms, total 158477 ms
+time start: 417 times, median 2 ms, total 78285 ms
+time stop: 205 times, median 252 ms, total 87102 ms
+time template: 4 times, median 26384 ms, total 112417 ms

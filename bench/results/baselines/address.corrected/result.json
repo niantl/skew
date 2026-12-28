@@ -1,0 +1,7 @@
+{
+ "fixture": "address",
+ "twin": "corrected",
+ "outcome": "not_detected",
+ "exit_code": 0,
+ "seconds": 36
+}

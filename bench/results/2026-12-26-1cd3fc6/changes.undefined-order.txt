@@ -1,0 +1,38 @@
+INCONCLUSIVE
+  list@v2 $.items order refs_agree
+  note: identical reference runs disagree here; if the API allows that, declare the rule: unordered: {key: <path>}
+  in 49 of 204 schedules
+INCONCLUSIVE
+  list-again@v2 $.items order refs_agree
+  note: identical reference runs disagree here; if the API allows that, declare the rule: unordered: {key: <path>}
+  in 98 of 204 schedules
+INCONCLUSIVE
+  final-list@v2 $.items order refs_agree
+  note: identical reference runs disagree here; if the API allows that, declare the rule: unordered: {key: <path>}
+  in 102 of 204 schedules
+INCONCLUSIVE
+  list@v1 $.items order refs_agree
+  note: identical reference runs disagree here; if the API allows that, declare the rule: unordered: {key: <path>}
+  in 155 of 204 schedules
+INCONCLUSIVE
+  list-again@v1 $.items order refs_agree
+  note: identical reference runs disagree here; if the API allows that, declare the rule: unordered: {key: <path>}
+  in 106 of 204 schedules
+INCONCLUSIVE
+  final-list@v1 $.items order refs_agree
+  note: identical reference runs disagree here; if the API allows that, declare the rule: unordered: {key: <path>}
+  in 102 of 204 schedules
+schedules: 204 of 204 legal ones run (100%), 204 valid, 204 inconclusive; 0 extra runs to confirm and explain
+time: 616 s in total, 71 s of it setup
+full report: .skew/runs/8f0dbe88/report.json
+time clone: 212 times, median 205 ms, total 61054 ms
+time drop: 212 times, median 158 ms, total 45066 ms
+time finish: 2 times, median 14538 ms, total 29331 ms
+time migrate: 410 times, median 683 ms, total 397593 ms
+time ready: 417 times, median 514 ms, total 256341 ms
+time remove: 212 times, median 197 ms, total 68163 ms
+time request: 1060 times, median 14 ms, total 22189 ms
+time session: 2 times, median 30830 ms, total 70374 ms
+time start: 417 times, median 10 ms, total 27488 ms
+time stop: 205 times, median 200 ms, total 58902 ms
+time template: 4 times, median 9787 ms, total 40795 ms

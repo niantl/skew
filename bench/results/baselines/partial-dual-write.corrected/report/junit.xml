@@ -1,0 +1,22 @@
+<testsuite name="migration-safety-checker:partial-dual-write" tests="14" failures="0" skipped="3">
+  <testcase classname="baseline" name="old@baseline" time="0.430" />
+  <testcase classname="baseline" name="new@baseline" time="0.000">
+    <skipped message="new version is not deployed in this state" />
+  </testcase>
+  <testcase classname="baseline" name="forward@baseline" time="0.000">
+    <skipped message="old and new versions do not overlap in this state" />
+  </testcase>
+  <testcase classname="baseline" name="rollback@baseline" time="0.000">
+    <skipped message="rollback is not possible in this state" />
+  </testcase>
+  <testcase classname="before:expand" name="live@before:expand" time="1.038" />
+  <testcase classname="after:expand" name="old@after:expand" time="0.644" />
+  <testcase classname="after:expand" name="new@after:expand" time="0.725" />
+  <testcase classname="after:expand" name="forward@after:expand" time="1.064" />
+  <testcase classname="after:expand" name="rollback@after:expand" time="0.933" />
+  <testcase classname="before:backfill" name="live@before:backfill" time="1.759" />
+  <testcase classname="after:backfill" name="old@after:backfill" time="0.894" />
+  <testcase classname="after:backfill" name="new@after:backfill" time="0.906" />
+  <testcase classname="after:backfill" name="forward@after:backfill" time="1.250" />
+  <testcase classname="after:backfill" name="rollback@after:backfill" time="1.209" />
+</testsuite>

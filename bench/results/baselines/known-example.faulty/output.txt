@@ -1,0 +1,11 @@
+pass  old@baseline  
+pass  live@before:rename  
+FAIL  old@after:rename  old test exited with code 1  
+pass  new@after:rename  
+FAIL  forward@after:rename  old write exited with code 1  
+FAIL  rollback@after:rename  old read after new write exited with code 1  
+reports written to /work/report
+
+verdict: UNSAFE (3 of 6 required checks failed)
+failures by cause: schema 3
+first failing state: after:rename

@@ -1,0 +1,22 @@
+<testsuite name="migration-safety-checker:status-default" tests="14" failures="0" skipped="3">
+  <testcase classname="baseline" name="old@baseline" time="0.360" />
+  <testcase classname="baseline" name="new@baseline" time="0.000">
+    <skipped message="new version is not deployed in this state" />
+  </testcase>
+  <testcase classname="baseline" name="forward@baseline" time="0.000">
+    <skipped message="old and new versions do not overlap in this state" />
+  </testcase>
+  <testcase classname="baseline" name="rollback@baseline" time="0.000">
+    <skipped message="rollback is not possible in this state" />
+  </testcase>
+  <testcase classname="before:expand-fixed" name="live@before:expand-fixed" time="0.896" />
+  <testcase classname="after:expand-fixed" name="old@after:expand-fixed" time="0.603" />
+  <testcase classname="after:expand-fixed" name="new@after:expand-fixed" time="0.592" />
+  <testcase classname="after:expand-fixed" name="forward@after:expand-fixed" time="0.887" />
+  <testcase classname="after:expand-fixed" name="rollback@after:expand-fixed" time="0.878" />
+  <testcase classname="before:backfill" name="live@before:backfill" time="1.780" />
+  <testcase classname="after:backfill" name="old@after:backfill" time="0.910" />
+  <testcase classname="after:backfill" name="new@after:backfill" time="0.846" />
+  <testcase classname="after:backfill" name="forward@after:backfill" time="1.147" />
+  <testcase classname="after:backfill" name="rollback@after:backfill" time="1.294" />
+</testsuite>

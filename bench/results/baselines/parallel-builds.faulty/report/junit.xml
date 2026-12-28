@@ -1,0 +1,30 @@
+<testsuite name="migration-safety-checker:parallel-builds" tests="9" failures="1" skipped="3">
+  <testcase classname="baseline" name="old@baseline" time="0.506" />
+  <testcase classname="baseline" name="new@baseline" time="0.000">
+    <skipped message="new version is not deployed in this state" />
+  </testcase>
+  <testcase classname="baseline" name="forward@baseline" time="0.000">
+    <skipped message="old and new versions do not overlap in this state" />
+  </testcase>
+  <testcase classname="baseline" name="rollback@baseline" time="0.000">
+    <skipped message="rollback is not possible in this state" />
+  </testcase>
+  <testcase classname="before:start-new-release" name="live@before:start-new-release" time="0.942" />
+  <testcase classname="after:start-new-release" name="old@after:start-new-release" time="0.583" />
+  <testcase classname="after:start-new-release" name="new@after:start-new-release" time="0.560" />
+  <testcase classname="after:start-new-release" name="forward@after:start-new-release" time="1.376" />
+  <testcase classname="after:start-new-release" name="rollback@after:start-new-release" time="1.049">
+    <failure message="old read after new write exited with code 1">[old read after new write]
+Traceback (most recent call last):
+  File "/bench/drive.py", line 133, in &lt;module&gt;
+    main()
+    ~~~~^^
+  File "/bench/drive.py", line 127, in main
+    expect(f"GET {path}", call("GET", path), wanted)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/bench/drive.py", line 103, in expect
+    assert fine, f"{what}: {field} is {got!r}, not {value!r}"
+           ^^^^
+AssertionError: GET /builds/2/variables: CI_NODE_TOTAL is '{"total": 9, "number": 9}', not '9'</failure>
+  </testcase>
+</testsuite>

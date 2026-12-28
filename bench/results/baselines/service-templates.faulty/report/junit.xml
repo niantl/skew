@@ -1,0 +1,54 @@
+<testsuite name="migration-safety-checker:service-templates" tests="14" failures="2" skipped="6">
+  <testcase classname="baseline" name="old@baseline" time="0.590" />
+  <testcase classname="baseline" name="new@baseline" time="0.000">
+    <skipped message="new version is not deployed in this state" />
+  </testcase>
+  <testcase classname="baseline" name="forward@baseline" time="0.000">
+    <skipped message="old and new versions do not overlap in this state" />
+  </testcase>
+  <testcase classname="baseline" name="rollback@baseline" time="0.000">
+    <skipped message="rollback is not possible in this state" />
+  </testcase>
+  <testcase classname="before:rename" name="live@before:rename" time="1.440" />
+  <testcase classname="after:rename" name="old@after:rename" time="1.009" />
+  <testcase classname="after:rename" name="new@after:rename" time="0.935">
+    <failure message="new test exited with code 1">[new test]
+Traceback (most recent call last):
+  File "/bench/drive.py", line 133, in &lt;module&gt;
+    main()
+    ~~~~^^
+  File "/bench/drive.py", line 127, in main
+    expect(f"GET {path}", call("GET", path), wanted)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/bench/drive.py", line 103, in expect
+    assert fine, f"{what}: {field} is {got!r}, not {value!r}"
+           ^^^^
+AssertionError: GET /projects/2/services: services is ['slack', 'slack'], not ['slack']</failure>
+  </testcase>
+  <testcase classname="after:rename" name="forward@after:rename" time="1.347" />
+  <testcase classname="after:rename" name="rollback@after:rename" time="1.212">
+    <failure message="old read after new write exited with code 1">[old read after new write]
+Traceback (most recent call last):
+  File "/bench/drive.py", line 133, in &lt;module&gt;
+    main()
+    ~~~~^^
+  File "/bench/drive.py", line 127, in main
+    expect(f"GET {path}", call("GET", path), wanted)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/bench/drive.py", line 103, in expect
+    assert fine, f"{what}: {field} is {got!r}, not {value!r}"
+           ^^^^
+AssertionError: GET /projects/2/services: services is ['slack', 'slack'], not ['slack']</failure>
+  </testcase>
+  <testcase classname="before:cleanup" name="live@before:cleanup" time="2.972" />
+  <testcase classname="after:cleanup" name="old@after:cleanup" time="0.000">
+    <skipped message="old version is retired in this state" />
+  </testcase>
+  <testcase classname="after:cleanup" name="new@after:cleanup" time="1.197" />
+  <testcase classname="after:cleanup" name="forward@after:cleanup" time="0.000">
+    <skipped message="old and new versions do not overlap in this state" />
+  </testcase>
+  <testcase classname="after:cleanup" name="rollback@after:cleanup" time="0.000">
+    <skipped message="rollback is not possible in this state" />
+  </testcase>
+</testsuite>

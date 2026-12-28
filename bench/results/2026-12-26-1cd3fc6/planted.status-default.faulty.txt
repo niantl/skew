@@ -1,0 +1,84 @@
+BEHAVIORAL_DIVERGENCE
+  read-first@v2 $.status value refs_agree
+  expected: "pending"
+  actual:   "active"
+  schedule: Schedule(Complete): !expand !start_v2 !backfill !stop_v1 create-second@v2 read-first@v2 ship-first@v2
+  evidence: the same failure in 3 of 3 reruns, and in 83 of 204 schedules
+  no single change removed it, so its cause is only suspected
+  still there after changing: the position of 'stop_v1'
+  not tested: the version of 'create-second' to v1, because v1 isn't running at this point
+  not tested: the version of 'read-first' to v1, because v1 isn't running at this point
+  not tested: the version of 'ship-first' to v1, because v1 isn't running at this point
+  not tested: the position of 'expand', because the rollout allows no other position
+  not tested: the position of 'start_v2', because the rollout allows no other position
+  not tested: the position of 'backfill', because the rollout allows no other position
+  kind: migration or backfill
+  database: 0 rows differ from a run whose rollout ended before the first explored request (shown, not judged)
+BEHAVIORAL_DIVERGENCE (downstream of an earlier divergence)
+  final-second@v2 $.status value refs_agree
+  expected: "pending"
+  actual:   "active"
+  schedule: Schedule(Complete): !expand !start_v2 !backfill create-second@v1 !stop_v1 read-first@v2 ship-first@v2
+  evidence: the same failure in 3 of 3 reruns, and in 77 of 204 schedules
+  In this scenario and schedule, changing the version of 'create-second' to v2 removed the divergence in 3 of 3 runs.
+  still there after changing: the position of 'backfill'; the position of 'stop_v1'
+  not tested: the version of 'read-first' to v1, because v1 isn't running at this point
+  not tested: the version of 'ship-first' to v1, because v1 isn't running at this point
+  not tested: the position of 'expand', because the rollout allows no other position
+  not tested: the position of 'start_v2', because the rollout allows no other position
+  database: 2 rows differ from a run whose rollout ended before the first explored request (shown, not judged)
+    here only  public.orders: {"id":2,"item":"desk-9","state":"active","status":null}
+    there only public.orders: {"id":2,"item":"desk-9","state":"pending","status":null}
+INVARIANT_VIOLATION
+  state-known@v2 invariant invariant no_reference
+  expected: nothing
+  actual:   [{"id":2}]
+  note: after step 10 of 10
+  schedule: Schedule(Complete): !expand !start_v2 !backfill create-second@v1 !stop_v1 read-first@v2 ship-first@v2
+  evidence: the same failure in 3 of 3 reruns, and in 77 of 204 schedules
+  In this scenario and schedule, changing the version of 'create-second' to v2 removed the divergence in 3 of 3 runs.
+  still there after changing: the position of 'backfill'; the position of 'stop_v1'
+  not tested: the version of 'read-first' to v1, because v1 isn't running at this point
+  not tested: the version of 'ship-first' to v1, because v1 isn't running at this point
+  not tested: the position of 'expand', because the rollout allows no other position
+  not tested: the position of 'start_v2', because the rollout allows no other position
+  database: 2 rows differ from a run whose rollout ended before the first explored request (shown, not judged)
+    here only  public.orders: {"id":2,"item":"desk-9","state":"active","status":null}
+    there only public.orders: {"id":2,"item":"desk-9","state":"pending","status":null}
+INVARIANT_VIOLATION
+  state-known@v1 invariant invariant no_reference
+  expected: nothing
+  actual:   [{"id":2}]
+  note: after step 10 of 10
+  schedule: Schedule(Abort): !expand !start_v2 !backfill !stop_v1 create-second@v1 read-first@v1 ship-first@v1
+  evidence: the same failure in 3 of 3 reruns, and in 78 of 204 schedules
+  no single change removed it, so its cause is only suspected
+  still there after changing: the position of 'stop_v1'
+  not tested: the version of 'create-second' to v2, because v2 isn't running at this point
+  not tested: the version of 'read-first' to v2, because v2 isn't running at this point
+  not tested: the version of 'ship-first' to v2, because v2 isn't running at this point
+  not tested: the position of 'expand', because the rollout allows no other position
+  not tested: the position of 'start_v2', because the rollout allows no other position
+  not tested: the position of 'backfill', because the rollout allows no other position
+  not tested: the outcome from abort to complete, because v1 can't serve the last operations if the rollout completes
+  database: 2 rows differ from a run whose rollout ended before the first explored request (shown, not judged)
+    here only  public.orders: {"id":2,"item":"desk-9","state":"active","status":null}
+    there only public.orders: {"id":2,"item":"desk-9","state":"pending","status":null}
+schedules: 204 of 204 legal ones run (100%), 204 valid, 0 inconclusive; 12 extra runs to confirm and explain
+time: 782 s in total, 82 s of it setup, first finding after 173 s
+full report: .skew/runs/bd1a402c/report.json
+run it again with: skew replay .skew/runs/bd1a402c/finding-1.json
+run it again with: skew replay .skew/runs/bd1a402c/finding-2.json
+run it again with: skew replay .skew/runs/bd1a402c/finding-3.json
+run it again with: skew replay .skew/runs/bd1a402c/finding-4.json
+time clone: 227 times, median 233 ms, total 61354 ms
+time drop: 227 times, median 158 ms, total 43163 ms
+time finish: 2 times, median 14829 ms, total 32673 ms
+time migrate: 440 times, median 756 ms, total 531608 ms
+time ready: 444 times, median 520 ms, total 305388 ms
+time remove: 227 times, median 205 ms, total 67889 ms
+time request: 1362 times, median 15 ms, total 28543 ms
+time session: 2 times, median 29700 ms, total 81117 ms
+time start: 444 times, median 2 ms, total 30205 ms
+time stop: 217 times, median 203 ms, total 59986 ms
+time template: 4 times, median 8389 ms, total 43508 ms

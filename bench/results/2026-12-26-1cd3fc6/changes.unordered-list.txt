@@ -1,0 +1,16 @@
+warning: the rule unordered for list $.items (The API promises no order for this list) was never used
+NO_VIOLATION_FOUND
+schedules: 204 of 204 legal ones run (100%), 204 valid, 0 inconclusive; 0 extra runs to confirm and explain
+time: 672 s in total, 66 s of it setup
+full report: .skew/runs/7bd86b84/report.json
+time clone: 212 times, median 255 ms, total 70386 ms
+time drop: 212 times, median 158 ms, total 47158 ms
+time finish: 2 times, median 19863 ms, total 45225 ms
+time migrate: 410 times, median 748 ms, total 449846 ms
+time ready: 417 times, median 522 ms, total 269230 ms
+time remove: 212 times, median 216 ms, total 71284 ms
+time request: 1272 times, median 15 ms, total 28145 ms
+time session: 2 times, median 31949 ms, total 65354 ms
+time start: 417 times, median 2 ms, total 27121 ms
+time stop: 205 times, median 212 ms, total 72742 ms
+time template: 4 times, median 7697 ms, total 30200 ms

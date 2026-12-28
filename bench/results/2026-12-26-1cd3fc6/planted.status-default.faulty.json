@@ -1,0 +1,6018 @@
+{
+ "blocked": null,
+ "confirmed": [
+  {
+   "attribution": {
+    "labels": [
+     "migration_or_backfill"
+    ],
+    "necessary_in_this_context": [],
+    "not_necessary": [
+     "the position of 'stop_v1'"
+    ],
+    "not_tested": [
+     {
+      "change": "the version of 'create-second' to v1",
+      "why": "v1 isn't running at this point"
+     },
+     {
+      "change": "the version of 'read-first' to v1",
+      "why": "v1 isn't running at this point"
+     },
+     {
+      "change": "the version of 'ship-first' to v1",
+      "why": "v1 isn't running at this point"
+     },
+     {
+      "change": "the position of 'expand'",
+      "why": "the rollout allows no other position"
+     },
+     {
+      "change": "the position of 'start_v2'",
+      "why": "the rollout allows no other position"
+     },
+     {
+      "change": "the position of 'backfill'",
+      "why": "the rollout allows no other position"
+     }
+    ],
+    "schedules_without_it": []
+   },
+   "database": [],
+   "finding": {
+    "actual": "active",
+    "class": "BEHAVIORAL_DIVERGENCE",
+    "downstream": false,
+    "expected": "pending",
+    "identity": {
+     "kind": "value",
+     "op": "read-first",
+     "origin": null,
+     "path": "$.status",
+     "pattern": "refs_agree",
+     "version": "v2"
+    },
+    "note": null
+   },
+   "first_schedule": "!expand !start_v2 !backfill !stop_v1 create-second@v2 read-first@v2 ship-first@v2",
+   "outcome": "complete",
+   "reruns": {
+    "of": 3,
+    "same": 3
+   },
+   "schedules": 83
+  },
+  {
+   "attribution": {
+    "labels": [],
+    "necessary_in_this_context": [
+     "In this scenario and schedule, changing the version of 'create-second' to v2 removed the divergence in 3 of 3 runs."
+    ],
+    "not_necessary": [
+     "the position of 'backfill'",
+     "the position of 'stop_v1'"
+    ],
+    "not_tested": [
+     {
+      "change": "the version of 'read-first' to v1",
+      "why": "v1 isn't running at this point"
+     },
+     {
+      "change": "the version of 'ship-first' to v1",
+      "why": "v1 isn't running at this point"
+     },
+     {
+      "change": "the position of 'expand'",
+      "why": "the rollout allows no other position"
+     },
+     {
+      "change": "the position of 'start_v2'",
+      "why": "the rollout allows no other position"
+     }
+    ],
+    "schedules_without_it": [
+     "!expand !start_v2 !backfill create-second@v2 !stop_v1 read-first@v2 ship-first@v2"
+    ]
+   },
+   "database": [
+    {
+     "in_failing_run": true,
+     "row": {
+      "id": 2,
+      "item": "desk-9",
+      "state": "active",
+      "status": null
+     },
+     "table": "public.orders"
+    },
+    {
+     "in_failing_run": false,
+     "row": {
+      "id": 2,
+      "item": "desk-9",
+      "state": "pending",
+      "status": null
+     },
+     "table": "public.orders"
+    }
+   ],
+   "finding": {
+    "actual": "active",
+    "class": "BEHAVIORAL_DIVERGENCE",
+    "downstream": true,
+    "expected": "pending",
+    "identity": {
+     "kind": "value",
+     "op": "final-second",
+     "origin": null,
+     "path": "$.status",
+     "pattern": "refs_agree",
+     "version": "v2"
+    },
+    "note": null
+   },
+   "first_schedule": "!expand !start_v2 !backfill create-second@v1 !stop_v1 read-first@v2 ship-first@v2",
+   "outcome": "complete",
+   "reruns": {
+    "of": 3,
+    "same": 3
+   },
+   "schedules": 77
+  },
+  {
+   "attribution": {
+    "labels": [],
+    "necessary_in_this_context": [
+     "In this scenario and schedule, changing the version of 'create-second' to v2 removed the divergence in 3 of 3 runs."
+    ],
+    "not_necessary": [
+     "the position of 'backfill'",
+     "the position of 'stop_v1'"
+    ],
+    "not_tested": [
+     {
+      "change": "the version of 'read-first' to v1",
+      "why": "v1 isn't running at this point"
+     },
+     {
+      "change": "the version of 'ship-first' to v1",
+      "why": "v1 isn't running at this point"
+     },
+     {
+      "change": "the position of 'expand'",
+      "why": "the rollout allows no other position"
+     },
+     {
+      "change": "the position of 'start_v2'",
+      "why": "the rollout allows no other position"
+     }
+    ],
+    "schedules_without_it": [
+     "!expand !start_v2 !backfill create-second@v2 !stop_v1 read-first@v2 ship-first@v2"
+    ]
+   },
+   "database": [
+    {
+     "in_failing_run": true,
+     "row": {
+      "id": 2,
+      "item": "desk-9",
+      "state": "active",
+      "status": null
+     },
+     "table": "public.orders"
+    },
+    {
+     "in_failing_run": false,
+     "row": {
+      "id": 2,
+      "item": "desk-9",
+      "state": "pending",
+      "status": null
+     },
+     "table": "public.orders"
+    }
+   ],
+   "finding": {
+    "actual": [
+     {
+      "id": 2
+     }
+    ],
+    "class": "INVARIANT_VIOLATION",
+    "downstream": false,
+    "expected": null,
+    "identity": {
+     "kind": "invariant",
+     "op": "state-known",
+     "origin": null,
+     "path": "invariant",
+     "pattern": "no_reference",
+     "version": "v2"
+    },
+    "note": "after step 10 of 10"
+   },
+   "first_schedule": "!expand !start_v2 !backfill create-second@v1 !stop_v1 read-first@v2 ship-first@v2",
+   "outcome": "complete",
+   "reruns": {
+    "of": 3,
+    "same": 3
+   },
+   "schedules": 77
+  },
+  {
+   "attribution": {
+    "labels": [],
+    "necessary_in_this_context": [],
+    "not_necessary": [
+     "the position of 'stop_v1'"
+    ],
+    "not_tested": [
+     {
+      "change": "the version of 'create-second' to v2",
+      "why": "v2 isn't running at this point"
+     },
+     {
+      "change": "the version of 'read-first' to v2",
+      "why": "v2 isn't running at this point"
+     },
+     {
+      "change": "the version of 'ship-first' to v2",
+      "why": "v2 isn't running at this point"
+     },
+     {
+      "change": "the position of 'expand'",
+      "why": "the rollout allows no other position"
+     },
+     {
+      "change": "the position of 'start_v2'",
+      "why": "the rollout allows no other position"
+     },
+     {
+      "change": "the position of 'backfill'",
+      "why": "the rollout allows no other position"
+     },
+     {
+      "change": "the outcome from abort to complete",
+      "why": "v1 can't serve the last operations if the rollout completes"
+     }
+    ],
+    "schedules_without_it": []
+   },
+   "database": [
+    {
+     "in_failing_run": true,
+     "row": {
+      "id": 2,
+      "item": "desk-9",
+      "state": "active",
+      "status": null
+     },
+     "table": "public.orders"
+    },
+    {
+     "in_failing_run": false,
+     "row": {
+      "id": 2,
+      "item": "desk-9",
+      "state": "pending",
+      "status": null
+     },
+     "table": "public.orders"
+    }
+   ],
+   "finding": {
+    "actual": [
+     {
+      "id": 2
+     }
+    ],
+    "class": "INVARIANT_VIOLATION",
+    "downstream": false,
+    "expected": null,
+    "identity": {
+     "kind": "invariant",
+     "op": "state-known",
+     "origin": null,
+     "path": "invariant",
+     "pattern": "no_reference",
+     "version": "v1"
+    },
+    "note": "after step 10 of 10"
+   },
+   "first_schedule": "!expand !start_v2 !backfill !stop_v1 create-second@v1 read-first@v1 ship-first@v1",
+   "outcome": "abort",
+   "reruns": {
+    "of": 3,
+    "same": 3
+   },
+   "schedules": 78
+  }
+ ],
+ "exit_code": 1,
+ "format": 1,
+ "invalid_runs": [],
+ "not_judged": [],
+ "other": [],
+ "probes_that_change_data": [],
+ "result": null,
+ "rules": [],
+ "runs": [
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-first",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 39719,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 !backfill !stop_v1 create-second@v2 read-first@v2 ship-first@v2",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-first",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-second",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 39604,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 !backfill create-second@v1 !stop_v1 read-first@v2 ship-first@v2",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-second",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 10317,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 !backfill create-second@v1 read-first@v1 !stop_v1 ship-first@v2",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-second",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 10280,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 !backfill create-second@v1 read-first@v1 ship-first@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-second",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 6206,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 !backfill create-second@v1 read-first@v1 ship-first@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-first",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-second",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 6276,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 !backfill create-second@v1 read-first@v2 !stop_v1 ship-first@v2",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-first",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-second",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 6257,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 !backfill create-second@v1 read-first@v2 ship-first@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-first",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-second",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 5776,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 !backfill create-second@v1 read-first@v2 ship-first@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-first",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3936,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 !backfill create-second@v2 !stop_v1 read-first@v2 ship-first@v2",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3764,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 !backfill create-second@v2 read-first@v1 !stop_v1 ship-first@v2",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 4019,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 !backfill create-second@v2 read-first@v1 ship-first@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 4193,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 !backfill create-second@v2 read-first@v1 ship-first@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-first",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3047,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 !backfill create-second@v2 read-first@v2 !stop_v1 ship-first@v2",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-first",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2969,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 !backfill create-second@v2 read-first@v2 ship-first@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-first",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2887,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 !backfill create-second@v2 read-first@v2 ship-first@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-first",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-second",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3026,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 create-second@v1 !backfill !stop_v1 read-first@v2 ship-first@v2",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-second",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3027,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 create-second@v1 !backfill read-first@v1 !stop_v1 ship-first@v2",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-second",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3069,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 create-second@v1 !backfill read-first@v1 ship-first@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-second",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3036,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 create-second@v1 !backfill read-first@v1 ship-first@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-first",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-second",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2915,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 create-second@v1 !backfill read-first@v2 !stop_v1 ship-first@v2",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-first",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-second",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3697,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 create-second@v1 !backfill read-first@v2 ship-first@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-first",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-second",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3796,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 create-second@v1 !backfill read-first@v2 ship-first@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-second",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 6366,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 create-second@v1 read-first@v1 !backfill !stop_v1 ship-first@v2",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-second",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 6236,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 create-second@v1 read-first@v1 !backfill ship-first@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-second",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3399,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 create-second@v1 read-first@v1 !backfill ship-first@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-second",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3241,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 create-second@v1 read-first@v1 ship-first@v1 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-second",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3138,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 create-second@v1 read-first@v1 ship-first@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-first",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-second",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3075,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 create-second@v1 read-first@v2 !backfill !stop_v1 ship-first@v2",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-first",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-second",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3738,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 create-second@v1 read-first@v2 !backfill ship-first@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-first",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-second",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3519,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 create-second@v1 read-first@v2 !backfill ship-first@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-first",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-second",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2975,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 create-second@v1 read-first@v2 ship-first@v1 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-first",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-second",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3104,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 create-second@v1 read-first@v2 ship-first@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-first",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3301,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 create-second@v2 !backfill !stop_v1 read-first@v2 ship-first@v2",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3370,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 create-second@v2 !backfill read-first@v1 !stop_v1 ship-first@v2",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2927,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 create-second@v2 !backfill read-first@v1 ship-first@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3078,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 create-second@v2 !backfill read-first@v1 ship-first@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-first",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3290,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 create-second@v2 !backfill read-first@v2 !stop_v1 ship-first@v2",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-first",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3178,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 create-second@v2 !backfill read-first@v2 ship-first@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-first",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3152,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 create-second@v2 !backfill read-first@v2 ship-first@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 4421,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 create-second@v2 read-first@v1 !backfill !stop_v1 ship-first@v2",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3297,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 create-second@v2 read-first@v1 !backfill ship-first@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3003,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 create-second@v2 read-first@v1 !backfill ship-first@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2559,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 create-second@v2 read-first@v1 ship-first@v1 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2689,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 create-second@v2 read-first@v1 ship-first@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-first",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2781,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 create-second@v2 read-first@v2 !backfill !stop_v1 ship-first@v2",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-first",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3208,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 create-second@v2 read-first@v2 !backfill ship-first@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-first",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 4375,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 create-second@v2 read-first@v2 !backfill ship-first@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-first",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 7831,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 create-second@v2 read-first@v2 ship-first@v1 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-first",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 7610,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 create-second@v2 read-first@v2 ship-first@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-first",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-second",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3692,
+   "outcome": "complete",
+   "schedule": "!expand create-second@v1 !start_v2 !backfill !stop_v1 read-first@v2 ship-first@v2",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-second",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2940,
+   "outcome": "complete",
+   "schedule": "!expand create-second@v1 !start_v2 !backfill read-first@v1 !stop_v1 ship-first@v2",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-second",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3095,
+   "outcome": "complete",
+   "schedule": "!expand create-second@v1 !start_v2 !backfill read-first@v1 ship-first@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-second",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2783,
+   "outcome": "complete",
+   "schedule": "!expand create-second@v1 !start_v2 !backfill read-first@v1 ship-first@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-first",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-second",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2946,
+   "outcome": "complete",
+   "schedule": "!expand create-second@v1 !start_v2 !backfill read-first@v2 !stop_v1 ship-first@v2",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-first",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-second",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3062,
+   "outcome": "complete",
+   "schedule": "!expand create-second@v1 !start_v2 !backfill read-first@v2 ship-first@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-first",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-second",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3439,
+   "outcome": "complete",
+   "schedule": "!expand create-second@v1 !start_v2 !backfill read-first@v2 ship-first@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-second",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 4090,
+   "outcome": "complete",
+   "schedule": "!expand create-second@v1 !start_v2 read-first@v1 !backfill !stop_v1 ship-first@v2",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-second",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 14723,
+   "outcome": "complete",
+   "schedule": "!expand create-second@v1 !start_v2 read-first@v1 !backfill ship-first@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-second",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 14561,
+   "outcome": "complete",
+   "schedule": "!expand create-second@v1 !start_v2 read-first@v1 !backfill ship-first@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-second",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 5255,
+   "outcome": "complete",
+   "schedule": "!expand create-second@v1 !start_v2 read-first@v1 ship-first@v1 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-second",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 4967,
+   "outcome": "complete",
+   "schedule": "!expand create-second@v1 !start_v2 read-first@v1 ship-first@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-first",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-second",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 12934,
+   "outcome": "complete",
+   "schedule": "!expand create-second@v1 !start_v2 read-first@v2 !backfill !stop_v1 ship-first@v2",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-first",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-second",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 14397,
+   "outcome": "complete",
+   "schedule": "!expand create-second@v1 !start_v2 read-first@v2 !backfill ship-first@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-first",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-second",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 4552,
+   "outcome": "complete",
+   "schedule": "!expand create-second@v1 !start_v2 read-first@v2 !backfill ship-first@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-first",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-second",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3810,
+   "outcome": "complete",
+   "schedule": "!expand create-second@v1 !start_v2 read-first@v2 ship-first@v1 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-first",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-second",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 4141,
+   "outcome": "complete",
+   "schedule": "!expand create-second@v1 !start_v2 read-first@v2 ship-first@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-second",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 4034,
+   "outcome": "complete",
+   "schedule": "!expand create-second@v1 read-first@v1 !start_v2 !backfill !stop_v1 ship-first@v2",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-second",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3381,
+   "outcome": "complete",
+   "schedule": "!expand create-second@v1 read-first@v1 !start_v2 !backfill ship-first@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-second",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3457,
+   "outcome": "complete",
+   "schedule": "!expand create-second@v1 read-first@v1 !start_v2 !backfill ship-first@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-second",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3801,
+   "outcome": "complete",
+   "schedule": "!expand create-second@v1 read-first@v1 !start_v2 ship-first@v1 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-second",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 4207,
+   "outcome": "complete",
+   "schedule": "!expand create-second@v1 read-first@v1 !start_v2 ship-first@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-second",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3979,
+   "outcome": "complete",
+   "schedule": "!expand create-second@v1 read-first@v1 ship-first@v1 !start_v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-first",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-second",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 4234,
+   "outcome": "complete",
+   "schedule": "create-second@v1 !expand !start_v2 !backfill !stop_v1 read-first@v2 ship-first@v2",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-second",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3433,
+   "outcome": "complete",
+   "schedule": "create-second@v1 !expand !start_v2 !backfill read-first@v1 !stop_v1 ship-first@v2",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-second",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3656,
+   "outcome": "complete",
+   "schedule": "create-second@v1 !expand !start_v2 !backfill read-first@v1 ship-first@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-second",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3246,
+   "outcome": "complete",
+   "schedule": "create-second@v1 !expand !start_v2 !backfill read-first@v1 ship-first@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-first",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-second",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3213,
+   "outcome": "complete",
+   "schedule": "create-second@v1 !expand !start_v2 !backfill read-first@v2 !stop_v1 ship-first@v2",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-first",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-second",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3142,
+   "outcome": "complete",
+   "schedule": "create-second@v1 !expand !start_v2 !backfill read-first@v2 ship-first@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-first",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-second",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2966,
+   "outcome": "complete",
+   "schedule": "create-second@v1 !expand !start_v2 !backfill read-first@v2 ship-first@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-second",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3638,
+   "outcome": "complete",
+   "schedule": "create-second@v1 !expand !start_v2 read-first@v1 !backfill !stop_v1 ship-first@v2",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-second",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 10850,
+   "outcome": "complete",
+   "schedule": "create-second@v1 !expand !start_v2 read-first@v1 !backfill ship-first@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-second",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 10906,
+   "outcome": "complete",
+   "schedule": "create-second@v1 !expand !start_v2 read-first@v1 !backfill ship-first@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-second",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3798,
+   "outcome": "complete",
+   "schedule": "create-second@v1 !expand !start_v2 read-first@v1 ship-first@v1 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-second",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 5460,
+   "outcome": "complete",
+   "schedule": "create-second@v1 !expand !start_v2 read-first@v1 ship-first@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-first",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-second",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 6173,
+   "outcome": "complete",
+   "schedule": "create-second@v1 !expand !start_v2 read-first@v2 !backfill !stop_v1 ship-first@v2",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-first",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-second",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 4203,
+   "outcome": "complete",
+   "schedule": "create-second@v1 !expand !start_v2 read-first@v2 !backfill ship-first@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-first",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-second",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3160,
+   "outcome": "complete",
+   "schedule": "create-second@v1 !expand !start_v2 read-first@v2 !backfill ship-first@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-first",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-second",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3479,
+   "outcome": "complete",
+   "schedule": "create-second@v1 !expand !start_v2 read-first@v2 ship-first@v1 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-first",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": true,
+     "identity": {
+      "kind": "value",
+      "op": "final-second",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3658,
+   "outcome": "complete",
+   "schedule": "create-second@v1 !expand !start_v2 read-first@v2 ship-first@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-second",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3545,
+   "outcome": "complete",
+   "schedule": "create-second@v1 !expand read-first@v1 !start_v2 !backfill !stop_v1 ship-first@v2",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-second",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3645,
+   "outcome": "complete",
+   "schedule": "create-second@v1 !expand read-first@v1 !start_v2 !backfill ship-first@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-second",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3616,
+   "outcome": "complete",
+   "schedule": "create-second@v1 !expand read-first@v1 !start_v2 !backfill ship-first@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-second",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3370,
+   "outcome": "complete",
+   "schedule": "create-second@v1 !expand read-first@v1 !start_v2 ship-first@v1 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-second",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 4058,
+   "outcome": "complete",
+   "schedule": "create-second@v1 !expand read-first@v1 !start_v2 ship-first@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-second",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3941,
+   "outcome": "complete",
+   "schedule": "create-second@v1 !expand read-first@v1 ship-first@v1 !start_v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-second",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3536,
+   "outcome": "complete",
+   "schedule": "create-second@v1 read-first@v1 !expand !start_v2 !backfill !stop_v1 ship-first@v2",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-second",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 4598,
+   "outcome": "complete",
+   "schedule": "create-second@v1 read-first@v1 !expand !start_v2 !backfill ship-first@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-second",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 6102,
+   "outcome": "complete",
+   "schedule": "create-second@v1 read-first@v1 !expand !start_v2 !backfill ship-first@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-second",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 5696,
+   "outcome": "complete",
+   "schedule": "create-second@v1 read-first@v1 !expand !start_v2 ship-first@v1 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-second",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3525,
+   "outcome": "complete",
+   "schedule": "create-second@v1 read-first@v1 !expand !start_v2 ship-first@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-second",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 4151,
+   "outcome": "complete",
+   "schedule": "create-second@v1 read-first@v1 !expand ship-first@v1 !start_v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "final-second",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 5315,
+   "outcome": "complete",
+   "schedule": "create-second@v1 read-first@v1 ship-first@v1 !expand !start_v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 5986,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 !backfill !stop_v1 create-second@v1 read-first@v1 ship-first@v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 4508,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 !backfill create-second@v1 !stop_v1 read-first@v1 ship-first@v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 4271,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 !backfill create-second@v1 read-first@v1 !stop_v1 ship-first@v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3016,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 !backfill create-second@v1 read-first@v1 ship-first@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 4218,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 !backfill create-second@v1 read-first@v1 ship-first@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-first",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 4463,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 !backfill create-second@v1 read-first@v2 !stop_v1 ship-first@v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-first",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 4884,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 !backfill create-second@v1 read-first@v2 ship-first@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-first",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 5254,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 !backfill create-second@v1 read-first@v2 ship-first@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 4018,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 !backfill create-second@v2 !stop_v1 read-first@v1 ship-first@v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3911,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 !backfill create-second@v2 read-first@v1 !stop_v1 ship-first@v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3713,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 !backfill create-second@v2 read-first@v1 ship-first@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3520,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 !backfill create-second@v2 read-first@v1 ship-first@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-first",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 7835,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 !backfill create-second@v2 read-first@v2 !stop_v1 ship-first@v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-first",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 11970,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 !backfill create-second@v2 read-first@v2 ship-first@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-first",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 30981,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 !backfill create-second@v2 read-first@v2 ship-first@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 28033,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 create-second@v1 !backfill !stop_v1 read-first@v1 ship-first@v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 4784,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 create-second@v1 !backfill read-first@v1 !stop_v1 ship-first@v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 4807,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 create-second@v1 !backfill read-first@v1 ship-first@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3673,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 create-second@v1 !backfill read-first@v1 ship-first@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-first",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3709,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 create-second@v1 !backfill read-first@v2 !stop_v1 ship-first@v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-first",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3334,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 create-second@v1 !backfill read-first@v2 ship-first@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-first",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3531,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 create-second@v1 !backfill read-first@v2 ship-first@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3317,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 create-second@v1 read-first@v1 !backfill !stop_v1 ship-first@v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3511,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 create-second@v1 read-first@v1 !backfill ship-first@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 4269,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 create-second@v1 read-first@v1 !backfill ship-first@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3551,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 create-second@v1 read-first@v1 ship-first@v1 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3425,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 create-second@v1 read-first@v1 ship-first@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-first",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3414,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 create-second@v1 read-first@v2 !backfill !stop_v1 ship-first@v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-first",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 5395,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 create-second@v1 read-first@v2 !backfill ship-first@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-first",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 5125,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 create-second@v1 read-first@v2 !backfill ship-first@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-first",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 7674,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 create-second@v1 read-first@v2 ship-first@v1 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-first",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 7249,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 create-second@v1 read-first@v2 ship-first@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 8598,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 create-second@v2 !backfill !stop_v1 read-first@v1 ship-first@v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 8535,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 create-second@v2 !backfill read-first@v1 !stop_v1 ship-first@v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 4112,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 create-second@v2 !backfill read-first@v1 ship-first@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3760,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 create-second@v2 !backfill read-first@v1 ship-first@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-first",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3681,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 create-second@v2 !backfill read-first@v2 !stop_v1 ship-first@v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-first",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3634,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 create-second@v2 !backfill read-first@v2 ship-first@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-first",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3417,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 create-second@v2 !backfill read-first@v2 ship-first@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3325,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 create-second@v2 read-first@v1 !backfill !stop_v1 ship-first@v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 4092,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 create-second@v2 read-first@v1 !backfill ship-first@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 4118,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 create-second@v2 read-first@v1 !backfill ship-first@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3888,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 create-second@v2 read-first@v1 ship-first@v1 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3656,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 create-second@v2 read-first@v1 ship-first@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-first",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3115,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 create-second@v2 read-first@v2 !backfill !stop_v1 ship-first@v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-first",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3097,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 create-second@v2 read-first@v2 !backfill ship-first@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-first",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2745,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 create-second@v2 read-first@v2 !backfill ship-first@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-first",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2949,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 create-second@v2 read-first@v2 ship-first@v1 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-first",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3174,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 create-second@v2 read-first@v2 ship-first@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2900,
+   "outcome": "abort",
+   "schedule": "!expand create-second@v1 !start_v2 !backfill !stop_v1 read-first@v1 ship-first@v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3304,
+   "outcome": "abort",
+   "schedule": "!expand create-second@v1 !start_v2 !backfill read-first@v1 !stop_v1 ship-first@v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3289,
+   "outcome": "abort",
+   "schedule": "!expand create-second@v1 !start_v2 !backfill read-first@v1 ship-first@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3555,
+   "outcome": "abort",
+   "schedule": "!expand create-second@v1 !start_v2 !backfill read-first@v1 ship-first@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-first",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3721,
+   "outcome": "abort",
+   "schedule": "!expand create-second@v1 !start_v2 !backfill read-first@v2 !stop_v1 ship-first@v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-first",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 5643,
+   "outcome": "abort",
+   "schedule": "!expand create-second@v1 !start_v2 !backfill read-first@v2 ship-first@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-first",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 5164,
+   "outcome": "abort",
+   "schedule": "!expand create-second@v1 !start_v2 !backfill read-first@v2 ship-first@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3921,
+   "outcome": "abort",
+   "schedule": "!expand create-second@v1 !start_v2 read-first@v1 !backfill !stop_v1 ship-first@v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3716,
+   "outcome": "abort",
+   "schedule": "!expand create-second@v1 !start_v2 read-first@v1 !backfill ship-first@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3222,
+   "outcome": "abort",
+   "schedule": "!expand create-second@v1 !start_v2 read-first@v1 !backfill ship-first@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3097,
+   "outcome": "abort",
+   "schedule": "!expand create-second@v1 !start_v2 read-first@v1 ship-first@v1 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3486,
+   "outcome": "abort",
+   "schedule": "!expand create-second@v1 !start_v2 read-first@v1 ship-first@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-first",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3564,
+   "outcome": "abort",
+   "schedule": "!expand create-second@v1 !start_v2 read-first@v2 !backfill !stop_v1 ship-first@v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-first",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 4043,
+   "outcome": "abort",
+   "schedule": "!expand create-second@v1 !start_v2 read-first@v2 !backfill ship-first@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-first",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 4140,
+   "outcome": "abort",
+   "schedule": "!expand create-second@v1 !start_v2 read-first@v2 !backfill ship-first@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-first",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3395,
+   "outcome": "abort",
+   "schedule": "!expand create-second@v1 !start_v2 read-first@v2 ship-first@v1 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-first",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3244,
+   "outcome": "abort",
+   "schedule": "!expand create-second@v1 !start_v2 read-first@v2 ship-first@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 4086,
+   "outcome": "abort",
+   "schedule": "!expand create-second@v1 read-first@v1 !start_v2 !backfill !stop_v1 ship-first@v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3857,
+   "outcome": "abort",
+   "schedule": "!expand create-second@v1 read-first@v1 !start_v2 !backfill ship-first@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3111,
+   "outcome": "abort",
+   "schedule": "!expand create-second@v1 read-first@v1 !start_v2 !backfill ship-first@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3404,
+   "outcome": "abort",
+   "schedule": "!expand create-second@v1 read-first@v1 !start_v2 ship-first@v1 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 4183,
+   "outcome": "abort",
+   "schedule": "!expand create-second@v1 read-first@v1 !start_v2 ship-first@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 4200,
+   "outcome": "abort",
+   "schedule": "!expand create-second@v1 read-first@v1 ship-first@v1 !start_v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3078,
+   "outcome": "abort",
+   "schedule": "create-second@v1 !expand !start_v2 !backfill !stop_v1 read-first@v1 ship-first@v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3166,
+   "outcome": "abort",
+   "schedule": "create-second@v1 !expand !start_v2 !backfill read-first@v1 !stop_v1 ship-first@v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3031,
+   "outcome": "abort",
+   "schedule": "create-second@v1 !expand !start_v2 !backfill read-first@v1 ship-first@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3129,
+   "outcome": "abort",
+   "schedule": "create-second@v1 !expand !start_v2 !backfill read-first@v1 ship-first@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-first",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3464,
+   "outcome": "abort",
+   "schedule": "create-second@v1 !expand !start_v2 !backfill read-first@v2 !stop_v1 ship-first@v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-first",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 4845,
+   "outcome": "abort",
+   "schedule": "create-second@v1 !expand !start_v2 !backfill read-first@v2 ship-first@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-first",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 5980,
+   "outcome": "abort",
+   "schedule": "create-second@v1 !expand !start_v2 !backfill read-first@v2 ship-first@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 4853,
+   "outcome": "abort",
+   "schedule": "create-second@v1 !expand !start_v2 read-first@v1 !backfill !stop_v1 ship-first@v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 6257,
+   "outcome": "abort",
+   "schedule": "create-second@v1 !expand !start_v2 read-first@v1 !backfill ship-first@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 6656,
+   "outcome": "abort",
+   "schedule": "create-second@v1 !expand !start_v2 read-first@v1 !backfill ship-first@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3140,
+   "outcome": "abort",
+   "schedule": "create-second@v1 !expand !start_v2 read-first@v1 ship-first@v1 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3209,
+   "outcome": "abort",
+   "schedule": "create-second@v1 !expand !start_v2 read-first@v1 ship-first@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-first",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3387,
+   "outcome": "abort",
+   "schedule": "create-second@v1 !expand !start_v2 read-first@v2 !backfill !stop_v1 ship-first@v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-first",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3413,
+   "outcome": "abort",
+   "schedule": "create-second@v1 !expand !start_v2 read-first@v2 !backfill ship-first@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-first",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3669,
+   "outcome": "abort",
+   "schedule": "create-second@v1 !expand !start_v2 read-first@v2 !backfill ship-first@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-first",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3394,
+   "outcome": "abort",
+   "schedule": "create-second@v1 !expand !start_v2 read-first@v2 ship-first@v1 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "BEHAVIORAL_DIVERGENCE",
+     "downstream": false,
+     "identity": {
+      "kind": "value",
+      "op": "read-first",
+      "origin": null,
+      "path": "$.status",
+      "pattern": "refs_agree",
+      "version": "v2"
+     }
+    },
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2807,
+   "outcome": "abort",
+   "schedule": "create-second@v1 !expand !start_v2 read-first@v2 ship-first@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2926,
+   "outcome": "abort",
+   "schedule": "create-second@v1 !expand read-first@v1 !start_v2 !backfill !stop_v1 ship-first@v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2778,
+   "outcome": "abort",
+   "schedule": "create-second@v1 !expand read-first@v1 !start_v2 !backfill ship-first@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3079,
+   "outcome": "abort",
+   "schedule": "create-second@v1 !expand read-first@v1 !start_v2 !backfill ship-first@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3502,
+   "outcome": "abort",
+   "schedule": "create-second@v1 !expand read-first@v1 !start_v2 ship-first@v1 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3098,
+   "outcome": "abort",
+   "schedule": "create-second@v1 !expand read-first@v1 !start_v2 ship-first@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3185,
+   "outcome": "abort",
+   "schedule": "create-second@v1 !expand read-first@v1 ship-first@v1 !start_v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3306,
+   "outcome": "abort",
+   "schedule": "create-second@v1 read-first@v1 !expand !start_v2 !backfill !stop_v1 ship-first@v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 2988,
+   "outcome": "abort",
+   "schedule": "create-second@v1 read-first@v1 !expand !start_v2 !backfill ship-first@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 3101,
+   "outcome": "abort",
+   "schedule": "create-second@v1 read-first@v1 !expand !start_v2 !backfill ship-first@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 4564,
+   "outcome": "abort",
+   "schedule": "create-second@v1 read-first@v1 !expand !start_v2 ship-first@v1 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 9501,
+   "outcome": "abort",
+   "schedule": "create-second@v1 read-first@v1 !expand !start_v2 ship-first@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 8406,
+   "outcome": "abort",
+   "schedule": "create-second@v1 read-first@v1 !expand ship-first@v1 !start_v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "INVARIANT_VIOLATION",
+     "downstream": false,
+     "identity": {
+      "kind": "invariant",
+      "op": "state-known",
+      "origin": null,
+      "path": "invariant",
+      "pattern": "no_reference",
+      "version": "v1"
+     }
+    }
+   ],
+   "inconclusive": false,
+   "ms": 5293,
+   "outcome": "abort",
+   "schedule": "create-second@v1 read-first@v1 ship-first@v1 !expand !start_v2 !backfill !stop_v1",
+   "valid": true
+  }
+ ],
+ "scenario": "status-default-faulty",
+ "schedules": {
+  "complete": true,
+  "coverage": 1.0,
+  "executed": 204,
+  "inconclusive": 0,
+  "legal": 204,
+  "seed": null,
+  "stopped": null,
+  "valid": 204
+ },
+ "seconds": {
+  "first_finding": 173.494339707,
+  "setup": 82.080835405,
+  "total": 781.663088364
+ },
+ "stages": {
+  "clone": {
+   "max": 1283,
+   "median": 233,
+   "p95": 500,
+   "times": 227,
+   "total": 61354
+  },
+  "drop": {
+   "max": 1420,
+   "median": 158,
+   "p95": 329,
+   "times": 227,
+   "total": 43163
+  },
+  "finish": {
+   "max": 17844,
+   "median": 14829,
+   "p95": 14829,
+   "times": 2,
+   "total": 32673
+  },
+  "migrate": {
+   "max": 31228,
+   "median": 756,
+   "p95": 3031,
+   "times": 440,
+   "total": 531608
+  },
+  "ready": {
+   "max": 13297,
+   "median": 520,
+   "p95": 1331,
+   "times": 444,
+   "total": 305388
+  },
+  "remove": {
+   "max": 3634,
+   "median": 205,
+   "p95": 550,
+   "times": 227,
+   "total": 67889
+  },
+  "request": {
+   "max": 1221,
+   "median": 15,
+   "p95": 40,
+   "times": 1362,
+   "total": 28543
+  },
+  "session": {
+   "max": 51417,
+   "median": 29700,
+   "p95": 29700,
+   "times": 2,
+   "total": 81117
+  },
+  "start": {
+   "max": 9947,
+   "median": 2,
+   "p95": 12,
+   "times": 444,
+   "total": 30205
+  },
+  "stop": {
+   "max": 3391,
+   "median": 203,
+   "p95": 596,
+   "times": 217,
+   "total": 59986
+  },
+  "template": {
+   "max": 14345,
+   "median": 8389,
+   "p95": 14295,
+   "times": 4,
+   "total": 43508
+  }
+ },
+ "tool": "0.1.0",
+ "without_rollout": [],
+ "workers": 2,
+ "fixture": {
+  "scenario": "fixtures/dev/planted/status-default.faulty.yaml",
+  "expected_sha256": "6aef45ff41178146cf457dc04aa376c8e1f7b3e3c05e599919998339bc437020",
+  "commit": "1cd3fc6",
+  "finished": "2026-12-26T04:43:22+00:00"
+ }
+}

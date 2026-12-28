@@ -1,0 +1,182 @@
+{
+  "name": "price-units",
+  "verdict": "UNSAFE",
+  "required": 11,
+  "failed": 4,
+  "first_failing_state": "after:expand",
+  "not_run_unconfigured": [],
+  "triage": {
+    "app-test": 4
+  },
+  "isolation": [],
+  "checks": [
+    {
+      "id": "old@baseline",
+      "state": "baseline",
+      "kind": "old",
+      "required": true,
+      "status": "pass",
+      "cause": "",
+      "diagnostic": false,
+      "detail": "",
+      "log": "",
+      "seconds": 0.452
+    },
+    {
+      "id": "new@baseline",
+      "state": "baseline",
+      "kind": "new",
+      "required": false,
+      "status": "skipped",
+      "cause": "",
+      "diagnostic": false,
+      "detail": "new version is not deployed in this state",
+      "log": "",
+      "seconds": 0.0
+    },
+    {
+      "id": "forward@baseline",
+      "state": "baseline",
+      "kind": "forward",
+      "required": false,
+      "status": "skipped",
+      "cause": "",
+      "diagnostic": false,
+      "detail": "old and new versions do not overlap in this state",
+      "log": "",
+      "seconds": 0.0
+    },
+    {
+      "id": "rollback@baseline",
+      "state": "baseline",
+      "kind": "rollback",
+      "required": false,
+      "status": "skipped",
+      "cause": "",
+      "diagnostic": false,
+      "detail": "rollback is not possible in this state",
+      "log": "",
+      "seconds": 0.0
+    },
+    {
+      "id": "live@before:expand",
+      "state": "before:expand",
+      "kind": "live",
+      "required": true,
+      "status": "pass",
+      "cause": "",
+      "diagnostic": false,
+      "detail": "",
+      "log": "",
+      "seconds": 1.554
+    },
+    {
+      "id": "old@after:expand",
+      "state": "after:expand",
+      "kind": "old",
+      "required": true,
+      "status": "pass",
+      "cause": "",
+      "diagnostic": false,
+      "detail": "",
+      "log": "",
+      "seconds": 0.689
+    },
+    {
+      "id": "new@after:expand",
+      "state": "after:expand",
+      "kind": "new",
+      "required": true,
+      "status": "pass",
+      "cause": "",
+      "diagnostic": false,
+      "detail": "",
+      "log": "",
+      "seconds": 0.717
+    },
+    {
+      "id": "forward@after:expand",
+      "state": "after:expand",
+      "kind": "forward",
+      "required": true,
+      "status": "pass",
+      "cause": "",
+      "diagnostic": false,
+      "detail": "",
+      "log": "",
+      "seconds": 1.305
+    },
+    {
+      "id": "rollback@after:expand",
+      "state": "after:expand",
+      "kind": "rollback",
+      "required": true,
+      "status": "fail",
+      "cause": "app-test",
+      "diagnostic": false,
+      "detail": "old read after new write exited with code 1",
+      "log": "[old read after new write]\nTraceback (most recent call last):\n  File \"/bench/drive.py\", line 133, in <module>\n    main()\n    ~~~~^^\n  File \"/bench/drive.py\", line 127, in main\n    expect(f\"GET {path}\", call(\"GET\", path), wanted)\n    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/bench/drive.py\", line 103, in expect\n    assert fine, f\"{what}: {field} is {got!r}, not {value!r}\"\n           ^^^^\nAssertionError: GET /orders/1: price is 1500, not 15",
+      "seconds": 1.481
+    },
+    {
+      "id": "live@before:backfill",
+      "state": "before:backfill",
+      "kind": "live",
+      "required": true,
+      "status": "pass",
+      "cause": "",
+      "diagnostic": false,
+      "detail": "",
+      "log": "",
+      "seconds": 2.355
+    },
+    {
+      "id": "old@after:backfill",
+      "state": "after:backfill",
+      "kind": "old",
+      "required": true,
+      "status": "fail",
+      "cause": "app-test",
+      "diagnostic": false,
+      "detail": "old test exited with code 1",
+      "log": "[old test]\nTraceback (most recent call last):\n  File \"/bench/drive.py\", line 133, in <module>\n    main()\n    ~~~~^^\n  File \"/bench/drive.py\", line 127, in main\n    expect(f\"GET {path}\", call(\"GET\", path), wanted)\n    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/bench/drive.py\", line 103, in expect\n    assert fine, f\"{what}: {field} is {got!r}, not {value!r}\"\n           ^^^^\nAssertionError: GET /orders/2: price is 700, not 7",
+      "seconds": 1.005
+    },
+    {
+      "id": "new@after:backfill",
+      "state": "after:backfill",
+      "kind": "new",
+      "required": true,
+      "status": "pass",
+      "cause": "",
+      "diagnostic": false,
+      "detail": "",
+      "log": "",
+      "seconds": 1.028
+    },
+    {
+      "id": "forward@after:backfill",
+      "state": "after:backfill",
+      "kind": "forward",
+      "required": true,
+      "status": "fail",
+      "cause": "app-test",
+      "diagnostic": false,
+      "detail": "new read after old write exited with code 1",
+      "log": "[new read after old write]\nTraceback (most recent call last):\n  File \"/bench/drive.py\", line 133, in <module>\n    main()\n    ~~~~^^\n  File \"/bench/drive.py\", line 127, in main\n    expect(f\"GET {path}\", call(\"GET\", path), wanted)\n    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/bench/drive.py\", line 103, in expect\n    assert fine, f\"{what}: {field} is {got!r}, not {value!r}\"\n           ^^^^\nAssertionError: GET /orders/1: price is 0, not 15",
+      "seconds": 1.416
+    },
+    {
+      "id": "rollback@after:backfill",
+      "state": "after:backfill",
+      "kind": "rollback",
+      "required": true,
+      "status": "fail",
+      "cause": "app-test",
+      "diagnostic": false,
+      "detail": "old read after new write exited with code 1",
+      "log": "[old read after new write]\nTraceback (most recent call last):\n  File \"/bench/drive.py\", line 133, in <module>\n    main()\n    ~~~~^^\n  File \"/bench/drive.py\", line 127, in main\n    expect(f\"GET {path}\", call(\"GET\", path), wanted)\n    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/bench/drive.py\", line 103, in expect\n    assert fine, f\"{what}: {field} is {got!r}, not {value!r}\"\n           ^^^^\nAssertionError: GET /orders/1: price is 1500, not 15",
+      "seconds": 1.436
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+pass  old@baseline  
+pass  live@before:expand  
+pass  old@after:expand  
+FAIL  new@after:expand  new test exited with code 1  
+FAIL  forward@after:expand  new read after old write exited with code 1  
+pass  rollback@after:expand  
+pass  live@before:backfill  
+pass  old@after:backfill  
+FAIL  new@after:backfill  new test exited with code 1  
+FAIL  forward@after:backfill  new read after old write exited with code 1  
+pass  rollback@after:backfill  
+reports written to /work/report
+
+verdict: UNSAFE (4 of 11 required checks failed)
+failures by cause: app-test 4
+first failing state: after:expand

@@ -1,0 +1,15 @@
+NO_VIOLATION_FOUND
+schedules: 204 of 204 legal ones run (100%), 204 valid, 0 inconclusive; 0 extra runs to confirm and explain
+time: 687 s in total, 83 s of it setup
+full report: .skew/runs/4e810432/report.json
+time clone: 212 times, median 233 ms, total 71318 ms
+time drop: 212 times, median 175 ms, total 51035 ms
+time finish: 2 times, median 15440 ms, total 34567 ms
+time migrate: 410 times, median 740 ms, total 376520 ms
+time ready: 417 times, median 519 ms, total 241716 ms
+time remove: 212 times, median 205 ms, total 63412 ms
+time request: 1272 times, median 15 ms, total 24699 ms
+time session: 2 times, median 37302 ms, total 80783 ms
+time start: 417 times, median 2 ms, total 29146 ms
+time stop: 205 times, median 204 ms, total 51686 ms
+time template: 4 times, median 11854 ms, total 131694 ms

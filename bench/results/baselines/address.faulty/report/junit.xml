@@ -1,0 +1,42 @@
+<testsuite name="migration-safety-checker:address" tests="14" failures="1" skipped="3">
+  <testcase classname="baseline" name="old@baseline" time="0.426" />
+  <testcase classname="baseline" name="new@baseline" time="0.000">
+    <skipped message="new version is not deployed in this state" />
+  </testcase>
+  <testcase classname="baseline" name="forward@baseline" time="0.000">
+    <skipped message="old and new versions do not overlap in this state" />
+  </testcase>
+  <testcase classname="baseline" name="rollback@baseline" time="0.000">
+    <skipped message="rollback is not possible in this state" />
+  </testcase>
+  <testcase classname="before:expand" name="live@before:expand" time="1.342" />
+  <testcase classname="after:expand" name="old@after:expand" time="0.811" />
+  <testcase classname="after:expand" name="new@after:expand" time="0.924" />
+  <testcase classname="after:expand" name="forward@after:expand" time="1.087" />
+  <testcase classname="after:expand" name="rollback@after:expand" time="3.013" />
+  <testcase classname="before:backfill" name="live@before:backfill" time="2.021" />
+  <testcase classname="after:backfill" name="old@after:backfill" time="0.919" />
+  <testcase classname="after:backfill" name="new@after:backfill" time="0.869" />
+  <testcase classname="after:backfill" name="forward@after:backfill" time="1.229">
+    <failure message="new read after old write exited with code 1">[old write]
+127.0.0.1 - - [26/Dec/2026 04:11:10] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [26/Dec/2026 04:11:10] "PUT /customers/1/address HTTP/1.1" 200 -
+127.0.0.1 - - [26/Dec/2026 04:11:10] "POST /customers HTTP/1.1" 201 -
+
+[new read after old write]
+127.0.0.1 - - [26/Dec/2026 04:11:11] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [26/Dec/2026 04:11:11] "GET /customers/1 HTTP/1.1" 200 -
+Traceback (most recent call last):
+  File "/bench/drive.py", line 133, in &lt;module&gt;
+    main()
+    ~~~~^^
+  File "/bench/drive.py", line 127, in main
+    expect(f"GET {path}", call("GET", path), wanted)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/bench/drive.py", line 103, in expect
+    assert fine, f"{what}: {field} is {got!r}, not {value!r}"
+           ^^^^
+AssertionError: GET /customers/1: address is '1 Old Street', not '3 New Road'</failure>
+  </testcase>
+  <testcase classname="after:backfill" name="rollback@after:backfill" time="1.238" />
+</testsuite>

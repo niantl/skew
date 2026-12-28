@@ -1,0 +1,35 @@
+{
+ "name": "price-units",
+ "baseline": {
+  "run": [
+   "python /fixtures/dev/planted/app/app.py price-units migrate fresh-v1",
+   "python /bench/drive.py price-units python /fixtures/dev/planted/app/app.py price-units serve v1 -- seed"
+  ]
+ },
+ "phases": [
+  {
+   "name": "expand-fixed",
+   "run": [
+    "python /fixtures/dev/planted/app/app.py price-units migrate expand-fixed"
+   ]
+  },
+  {
+   "name": "backfill-fixed",
+   "run": [
+    "python /fixtures/dev/planted/app/app.py price-units migrate backfill-fixed"
+   ]
+  }
+ ],
+ "apps": {
+  "old": {
+   "test": "python /bench/drive.py price-units python /fixtures/dev/planted/app/app.py price-units serve v1 -- test",
+   "write": "python /bench/drive.py price-units python /fixtures/dev/planted/app/app.py price-units serve v1 -- write",
+   "read": "python /bench/drive.py price-units python /fixtures/dev/planted/app/app.py price-units serve v1 -- read"
+  },
+  "new": {
+   "test": "python /bench/drive.py price-units python /fixtures/dev/planted/app/app.py price-units serve v2-fixed -- test",
+   "write": "python /bench/drive.py price-units python /fixtures/dev/planted/app/app.py price-units serve v2-fixed -- write",
+   "read": "python /bench/drive.py price-units python /fixtures/dev/planted/app/app.py price-units serve v2-fixed -- read"
+  }
+ }
+}

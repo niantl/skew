@@ -1,0 +1,35 @@
+{
+ "name": "partial-dual-write",
+ "baseline": {
+  "run": [
+   "python /fixtures/dev/planted/app/app.py partial-dual-write migrate fresh-v1",
+   "python /bench/drive.py partial-dual-write python /fixtures/dev/planted/app/app.py partial-dual-write serve v1 -- seed"
+  ]
+ },
+ "phases": [
+  {
+   "name": "expand",
+   "run": [
+    "python /fixtures/dev/planted/app/app.py partial-dual-write migrate expand"
+   ]
+  },
+  {
+   "name": "backfill",
+   "run": [
+    "python /fixtures/dev/planted/app/app.py partial-dual-write migrate backfill"
+   ]
+  }
+ ],
+ "apps": {
+  "old": {
+   "test": "python /bench/drive.py partial-dual-write python /fixtures/dev/planted/app/app.py partial-dual-write serve v1 -- test",
+   "write": "python /bench/drive.py partial-dual-write python /fixtures/dev/planted/app/app.py partial-dual-write serve v1 -- write",
+   "read": "python /bench/drive.py partial-dual-write python /fixtures/dev/planted/app/app.py partial-dual-write serve v1 -- read"
+  },
+  "new": {
+   "test": "python /bench/drive.py partial-dual-write python /fixtures/dev/planted/app/app.py partial-dual-write serve v2-fixed -- test",
+   "write": "python /bench/drive.py partial-dual-write python /fixtures/dev/planted/app/app.py partial-dual-write serve v2-fixed -- write",
+   "read": "python /bench/drive.py partial-dual-write python /fixtures/dev/planted/app/app.py partial-dual-write serve v2-fixed -- read"
+  }
+ }
+}

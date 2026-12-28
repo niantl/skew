@@ -1,0 +1,7 @@
+{
+ "fixture": "late-backfill",
+ "twin": "faulty",
+ "outcome": "not_detected",
+ "exit_code": 0,
+ "seconds": 30
+}

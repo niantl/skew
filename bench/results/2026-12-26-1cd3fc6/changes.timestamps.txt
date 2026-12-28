@@ -1,0 +1,16 @@
+rule timestamp for * $.changed (The time of the last change; it is different in every run): used 7140 times, hid 7140 differences
+NO_VIOLATION_FOUND
+schedules: 204 of 204 legal ones run (100%), 204 valid, 0 inconclusive; 0 extra runs to confirm and explain
+time: 661 s in total, 100 s of it setup
+full report: .skew/runs/9af12451/report.json
+time clone: 212 times, median 205 ms, total 63506 ms
+time drop: 212 times, median 150 ms, total 45983 ms
+time finish: 2 times, median 19062 ms, total 40157 ms
+time migrate: 410 times, median 682 ms, total 364232 ms
+time ready: 417 times, median 515 ms, total 244550 ms
+time remove: 212 times, median 195 ms, total 58158 ms
+time request: 1060 times, median 14 ms, total 19617 ms
+time session: 2 times, median 34900 ms, total 96033 ms
+time start: 417 times, median 2 ms, total 49614 ms
+time stop: 205 times, median 195 ms, total 57123 ms
+time template: 4 times, median 16635 ms, total 86530 ms

@@ -1,0 +1,13 @@
+pass  old@baseline  
+pass  live@before:rename  
+pass  old@after:rename  
+FAIL  new@after:rename  new test exited with code 1  
+pass  forward@after:rename  
+FAIL  rollback@after:rename  old read after new write exited with code 1  
+pass  live@before:cleanup  
+pass  new@after:cleanup  
+reports written to /work/report
+
+verdict: UNSAFE (2 of 8 required checks failed)
+failures by cause: app-test 2
+first failing state: after:rename

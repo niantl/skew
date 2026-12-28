@@ -1,0 +1,74 @@
+<testsuite name="migration-safety-checker:price-units" tests="14" failures="4" skipped="3">
+  <testcase classname="baseline" name="old@baseline" time="0.452" />
+  <testcase classname="baseline" name="new@baseline" time="0.000">
+    <skipped message="new version is not deployed in this state" />
+  </testcase>
+  <testcase classname="baseline" name="forward@baseline" time="0.000">
+    <skipped message="old and new versions do not overlap in this state" />
+  </testcase>
+  <testcase classname="baseline" name="rollback@baseline" time="0.000">
+    <skipped message="rollback is not possible in this state" />
+  </testcase>
+  <testcase classname="before:expand" name="live@before:expand" time="1.554" />
+  <testcase classname="after:expand" name="old@after:expand" time="0.689" />
+  <testcase classname="after:expand" name="new@after:expand" time="0.717" />
+  <testcase classname="after:expand" name="forward@after:expand" time="1.305" />
+  <testcase classname="after:expand" name="rollback@after:expand" time="1.481">
+    <failure message="old read after new write exited with code 1">[old read after new write]
+Traceback (most recent call last):
+  File "/bench/drive.py", line 133, in &lt;module&gt;
+    main()
+    ~~~~^^
+  File "/bench/drive.py", line 127, in main
+    expect(f"GET {path}", call("GET", path), wanted)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/bench/drive.py", line 103, in expect
+    assert fine, f"{what}: {field} is {got!r}, not {value!r}"
+           ^^^^
+AssertionError: GET /orders/1: price is 1500, not 15</failure>
+  </testcase>
+  <testcase classname="before:backfill" name="live@before:backfill" time="2.355" />
+  <testcase classname="after:backfill" name="old@after:backfill" time="1.005">
+    <failure message="old test exited with code 1">[old test]
+Traceback (most recent call last):
+  File "/bench/drive.py", line 133, in &lt;module&gt;
+    main()
+    ~~~~^^
+  File "/bench/drive.py", line 127, in main
+    expect(f"GET {path}", call("GET", path), wanted)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/bench/drive.py", line 103, in expect
+    assert fine, f"{what}: {field} is {got!r}, not {value!r}"
+           ^^^^
+AssertionError: GET /orders/2: price is 700, not 7</failure>
+  </testcase>
+  <testcase classname="after:backfill" name="new@after:backfill" time="1.028" />
+  <testcase classname="after:backfill" name="forward@after:backfill" time="1.416">
+    <failure message="new read after old write exited with code 1">[new read after old write]
+Traceback (most recent call last):
+  File "/bench/drive.py", line 133, in &lt;module&gt;
+    main()
+    ~~~~^^
+  File "/bench/drive.py", line 127, in main
+    expect(f"GET {path}", call("GET", path), wanted)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/bench/drive.py", line 103, in expect
+    assert fine, f"{what}: {field} is {got!r}, not {value!r}"
+           ^^^^
+AssertionError: GET /orders/1: price is 0, not 15</failure>
+  </testcase>
+  <testcase classname="after:backfill" name="rollback@after:backfill" time="1.436">
+    <failure message="old read after new write exited with code 1">[old read after new write]
+Traceback (most recent call last):
+  File "/bench/drive.py", line 133, in &lt;module&gt;
+    main()
+    ~~~~^^
+  File "/bench/drive.py", line 127, in main
+    expect(f"GET {path}", call("GET", path), wanted)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/bench/drive.py", line 103, in expect
+    assert fine, f"{what}: {field} is {got!r}, not {value!r}"
+           ^^^^
+AssertionError: GET /orders/1: price is 1500, not 15</failure>
+  </testcase>
+</testsuite>

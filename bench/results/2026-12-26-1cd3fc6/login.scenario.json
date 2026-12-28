@@ -1,0 +1,150 @@
+{
+ "blocked": null,
+ "confirmed": [],
+ "exit_code": 0,
+ "format": 1,
+ "invalid_runs": [],
+ "not_judged": [],
+ "other": [],
+ "probes_that_change_data": [],
+ "result": "NO_VIOLATION_FOUND",
+ "rules": [],
+ "runs": [
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 14559,
+   "outcome": "complete",
+   "schedule": "!start_v2 !stop_v1 visit@v2",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 13385,
+   "outcome": "complete",
+   "schedule": "!start_v2 visit@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 12680,
+   "outcome": "complete",
+   "schedule": "!start_v2 visit@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 12106,
+   "outcome": "complete",
+   "schedule": "visit@v1 !start_v2 !stop_v1",
+   "valid": true
+  }
+ ],
+ "scenario": "login",
+ "schedules": {
+  "complete": true,
+  "coverage": 1.0,
+  "executed": 4,
+  "inconclusive": 0,
+  "legal": 4,
+  "seed": null,
+  "stopped": null,
+  "valid": 4
+ },
+ "seconds": {
+  "first_finding": null,
+  "setup": 67.245246775,
+  "total": 211.785994359
+ },
+ "stages": {
+  "clone": {
+   "max": 1389,
+   "median": 348,
+   "p95": 1262,
+   "times": 12,
+   "total": 6153
+  },
+  "drop": {
+   "max": 346,
+   "median": 225,
+   "p95": 332,
+   "times": 12,
+   "total": 2949
+  },
+  "finish": {
+   "max": 13645,
+   "median": 13522,
+   "p95": 13522,
+   "times": 2,
+   "total": 27167
+  },
+  "ready": {
+   "max": 951,
+   "median": 519,
+   "p95": 849,
+   "times": 17,
+   "total": 10211
+  },
+  "remove": {
+   "max": 6052,
+   "median": 4253,
+   "p95": 5559,
+   "times": 12,
+   "total": 52583
+  },
+  "request": {
+   "max": 20,
+   "median": 4,
+   "p95": 9,
+   "times": 36,
+   "total": 176
+  },
+  "session": {
+   "max": 34498,
+   "median": 32140,
+   "p95": 32140,
+   "times": 2,
+   "total": 66638
+  },
+  "start": {
+   "max": 10452,
+   "median": 1,
+   "p95": 6251,
+   "times": 17,
+   "total": 28117
+  },
+  "stop": {
+   "max": 371,
+   "median": 328,
+   "p95": 367,
+   "times": 5,
+   "total": 1564
+  },
+  "support": {
+   "max": 11183,
+   "median": 6903,
+   "p95": 9713,
+   "times": 12,
+   "total": 87125
+  },
+  "template": {
+   "max": 11290,
+   "median": 1111,
+   "p95": 11290,
+   "times": 4,
+   "total": 24627
+  }
+ },
+ "tool": "0.1.0",
+ "without_rollout": [],
+ "workers": 2,
+ "fixture": {
+  "scenario": "fixtures/controls/login/scenario.yaml",
+  "expected_sha256": "a994994861110ec8c9400f71ba00dc9226725cc53cf6ebc435a3719a535b1cf5",
+  "commit": "1cd3fc6",
+  "finished": "2026-12-26T08:04:11+00:00"
+ }
+}

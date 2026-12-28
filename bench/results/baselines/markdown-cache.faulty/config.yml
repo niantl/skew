@@ -1,0 +1,29 @@
+{
+ "name": "markdown-cache",
+ "baseline": {
+  "run": [
+   "python /fixtures/historical/app/app.py markdown-cache migrate fresh",
+   "python /bench/drive.py markdown-cache python /fixtures/historical/app/app.py markdown-cache serve v1 -- seed"
+  ]
+ },
+ "phases": [
+  {
+   "name": "start-new-release",
+   "run": [
+    "true"
+   ]
+  }
+ ],
+ "apps": {
+  "old": {
+   "test": "python /bench/drive.py markdown-cache python /fixtures/historical/app/app.py markdown-cache serve v1 -- test",
+   "write": "python /bench/drive.py markdown-cache python /fixtures/historical/app/app.py markdown-cache serve v1 -- write",
+   "read": "python /bench/drive.py markdown-cache python /fixtures/historical/app/app.py markdown-cache serve v1 -- read"
+  },
+  "new": {
+   "test": "python /bench/drive.py markdown-cache python /fixtures/historical/app/app.py markdown-cache serve v2 -- test",
+   "write": "python /bench/drive.py markdown-cache python /fixtures/historical/app/app.py markdown-cache serve v2 -- write",
+   "read": "python /bench/drive.py markdown-cache python /fixtures/historical/app/app.py markdown-cache serve v2 -- read"
+  }
+ }
+}

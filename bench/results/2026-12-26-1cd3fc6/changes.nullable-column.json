@@ -1,0 +1,1782 @@
+{
+ "blocked": null,
+ "confirmed": [],
+ "exit_code": 2,
+ "format": 1,
+ "invalid_runs": [],
+ "not_judged": [],
+ "other": [
+  {
+   "finding": {
+    "actual": "exit code 1:     return psycopg.connect(os.environ[\"DATABASE_URL\"], connect_timeout=5)\n           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/site-packages/psycopg/connection.py\", line 126, in connect\n    raise last_ex.with_traceback(None)\npsycopg.errors.ConnectionTimeout: connection timeout expired",
+    "class": "INCONCLUSIVE",
+    "downstream": false,
+    "expected": "the migration succeeds, as it does without traffic",
+    "identity": {
+     "kind": "migration",
+     "op": "backfill",
+     "origin": null,
+     "path": "migration",
+     "pattern": "single_reference",
+     "version": "v2"
+    },
+    "note": "seen again in only 0 of 3 reruns of this schedule"
+   },
+   "schedules": 1
+  }
+ ],
+ "probes_that_change_data": [],
+ "result": null,
+ "rules": [],
+ "runs": [
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 11428,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 !backfill !stop_v1 change-email@v2 read-customer@v2 create-late@v2",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 11661,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 !backfill change-email@v1 !stop_v1 read-customer@v2 create-late@v2",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 12896,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 !backfill change-email@v1 read-customer@v1 !stop_v1 create-late@v2",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 11713,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 !backfill change-email@v1 read-customer@v1 create-late@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 4954,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 !backfill change-email@v1 read-customer@v1 create-late@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 4992,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 !backfill change-email@v1 read-customer@v2 !stop_v1 create-late@v2",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 5510,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 !backfill change-email@v1 read-customer@v2 create-late@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 5996,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 !backfill change-email@v1 read-customer@v2 create-late@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 8893,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 !backfill change-email@v2 !stop_v1 read-customer@v2 create-late@v2",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 14857,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 !backfill change-email@v2 read-customer@v1 !stop_v1 create-late@v2",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 11755,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 !backfill change-email@v2 read-customer@v1 create-late@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 8818,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 !backfill change-email@v2 read-customer@v1 create-late@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 7485,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 !backfill change-email@v2 read-customer@v2 !stop_v1 create-late@v2",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 7356,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 !backfill change-email@v2 read-customer@v2 create-late@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 10818,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 !backfill change-email@v2 read-customer@v2 create-late@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 17867,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 change-email@v1 !backfill !stop_v1 read-customer@v2 create-late@v2",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 14856,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 change-email@v1 !backfill read-customer@v1 !stop_v1 create-late@v2",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 11420,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 change-email@v1 !backfill read-customer@v1 create-late@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 9589,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 change-email@v1 !backfill read-customer@v1 create-late@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 15208,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 change-email@v1 !backfill read-customer@v2 !stop_v1 create-late@v2",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 13631,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 change-email@v1 !backfill read-customer@v2 create-late@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 6302,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 change-email@v1 !backfill read-customer@v2 create-late@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 6736,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 change-email@v1 read-customer@v1 !backfill !stop_v1 create-late@v2",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 8114,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 change-email@v1 read-customer@v1 !backfill create-late@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 7179,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 change-email@v1 read-customer@v1 !backfill create-late@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 6390,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 change-email@v1 read-customer@v1 create-late@v1 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 8694,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 change-email@v1 read-customer@v1 create-late@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 7519,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 change-email@v1 read-customer@v2 !backfill !stop_v1 create-late@v2",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 9482,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 change-email@v1 read-customer@v2 !backfill create-late@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 7386,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 change-email@v1 read-customer@v2 !backfill create-late@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 7680,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 change-email@v1 read-customer@v2 create-late@v1 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 8228,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 change-email@v1 read-customer@v2 create-late@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 8513,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 change-email@v2 !backfill !stop_v1 read-customer@v2 create-late@v2",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 9213,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 change-email@v2 !backfill read-customer@v1 !stop_v1 create-late@v2",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 8020,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 change-email@v2 !backfill read-customer@v1 create-late@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 6702,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 change-email@v2 !backfill read-customer@v1 create-late@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 7710,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 change-email@v2 !backfill read-customer@v2 !stop_v1 create-late@v2",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 6953,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 change-email@v2 !backfill read-customer@v2 create-late@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 14360,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 change-email@v2 !backfill read-customer@v2 create-late@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 14987,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 change-email@v2 read-customer@v1 !backfill !stop_v1 create-late@v2",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 7200,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 change-email@v2 read-customer@v1 !backfill create-late@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 8095,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 change-email@v2 read-customer@v1 !backfill create-late@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 9367,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 change-email@v2 read-customer@v1 create-late@v1 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 7766,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 change-email@v2 read-customer@v1 create-late@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 9768,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 change-email@v2 read-customer@v2 !backfill !stop_v1 create-late@v2",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 9397,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 change-email@v2 read-customer@v2 !backfill create-late@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 7576,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 change-email@v2 read-customer@v2 !backfill create-late@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 6664,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 change-email@v2 read-customer@v2 create-late@v1 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 4188,
+   "outcome": "complete",
+   "schedule": "!expand !start_v2 change-email@v2 read-customer@v2 create-late@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 4045,
+   "outcome": "complete",
+   "schedule": "!expand change-email@v1 !start_v2 !backfill !stop_v1 read-customer@v2 create-late@v2",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 5324,
+   "outcome": "complete",
+   "schedule": "!expand change-email@v1 !start_v2 !backfill read-customer@v1 !stop_v1 create-late@v2",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 5112,
+   "outcome": "complete",
+   "schedule": "!expand change-email@v1 !start_v2 !backfill read-customer@v1 create-late@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 5202,
+   "outcome": "complete",
+   "schedule": "!expand change-email@v1 !start_v2 !backfill read-customer@v1 create-late@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 5069,
+   "outcome": "complete",
+   "schedule": "!expand change-email@v1 !start_v2 !backfill read-customer@v2 !stop_v1 create-late@v2",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 5308,
+   "outcome": "complete",
+   "schedule": "!expand change-email@v1 !start_v2 !backfill read-customer@v2 create-late@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 5109,
+   "outcome": "complete",
+   "schedule": "!expand change-email@v1 !start_v2 !backfill read-customer@v2 create-late@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 4490,
+   "outcome": "complete",
+   "schedule": "!expand change-email@v1 !start_v2 read-customer@v1 !backfill !stop_v1 create-late@v2",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 5109,
+   "outcome": "complete",
+   "schedule": "!expand change-email@v1 !start_v2 read-customer@v1 !backfill create-late@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 5543,
+   "outcome": "complete",
+   "schedule": "!expand change-email@v1 !start_v2 read-customer@v1 !backfill create-late@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 6995,
+   "outcome": "complete",
+   "schedule": "!expand change-email@v1 !start_v2 read-customer@v1 create-late@v1 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 14855,
+   "outcome": "complete",
+   "schedule": "!expand change-email@v1 !start_v2 read-customer@v1 create-late@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 16341,
+   "outcome": "complete",
+   "schedule": "!expand change-email@v1 !start_v2 read-customer@v2 !backfill !stop_v1 create-late@v2",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 5693,
+   "outcome": "complete",
+   "schedule": "!expand change-email@v1 !start_v2 read-customer@v2 !backfill create-late@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 4442,
+   "outcome": "complete",
+   "schedule": "!expand change-email@v1 !start_v2 read-customer@v2 !backfill create-late@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 6361,
+   "outcome": "complete",
+   "schedule": "!expand change-email@v1 !start_v2 read-customer@v2 create-late@v1 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 7920,
+   "outcome": "complete",
+   "schedule": "!expand change-email@v1 !start_v2 read-customer@v2 create-late@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 5641,
+   "outcome": "complete",
+   "schedule": "!expand change-email@v1 read-customer@v1 !start_v2 !backfill !stop_v1 create-late@v2",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 2697,
+   "outcome": "complete",
+   "schedule": "!expand change-email@v1 read-customer@v1 !start_v2 !backfill create-late@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 4140,
+   "outcome": "complete",
+   "schedule": "!expand change-email@v1 read-customer@v1 !start_v2 !backfill create-late@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3909,
+   "outcome": "complete",
+   "schedule": "!expand change-email@v1 read-customer@v1 !start_v2 create-late@v1 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 5357,
+   "outcome": "complete",
+   "schedule": "!expand change-email@v1 read-customer@v1 !start_v2 create-late@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 6315,
+   "outcome": "complete",
+   "schedule": "!expand change-email@v1 read-customer@v1 create-late@v1 !start_v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 11373,
+   "outcome": "complete",
+   "schedule": "change-email@v1 !expand !start_v2 !backfill !stop_v1 read-customer@v2 create-late@v2",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 12093,
+   "outcome": "complete",
+   "schedule": "change-email@v1 !expand !start_v2 !backfill read-customer@v1 !stop_v1 create-late@v2",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 9440,
+   "outcome": "complete",
+   "schedule": "change-email@v1 !expand !start_v2 !backfill read-customer@v1 create-late@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 8744,
+   "outcome": "complete",
+   "schedule": "change-email@v1 !expand !start_v2 !backfill read-customer@v1 create-late@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 23626,
+   "outcome": "complete",
+   "schedule": "change-email@v1 !expand !start_v2 !backfill read-customer@v2 !stop_v1 create-late@v2",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 22671,
+   "outcome": "complete",
+   "schedule": "change-email@v1 !expand !start_v2 !backfill read-customer@v2 create-late@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 34356,
+   "outcome": "complete",
+   "schedule": "change-email@v1 !expand !start_v2 !backfill read-customer@v2 create-late@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 33597,
+   "outcome": "complete",
+   "schedule": "change-email@v1 !expand !start_v2 read-customer@v1 !backfill !stop_v1 create-late@v2",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 10880,
+   "outcome": "complete",
+   "schedule": "change-email@v1 !expand !start_v2 read-customer@v1 !backfill create-late@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 11129,
+   "outcome": "complete",
+   "schedule": "change-email@v1 !expand !start_v2 read-customer@v1 !backfill create-late@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 8929,
+   "outcome": "complete",
+   "schedule": "change-email@v1 !expand !start_v2 read-customer@v1 create-late@v1 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 8878,
+   "outcome": "complete",
+   "schedule": "change-email@v1 !expand !start_v2 read-customer@v1 create-late@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 10572,
+   "outcome": "complete",
+   "schedule": "change-email@v1 !expand !start_v2 read-customer@v2 !backfill !stop_v1 create-late@v2",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 10285,
+   "outcome": "complete",
+   "schedule": "change-email@v1 !expand !start_v2 read-customer@v2 !backfill create-late@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 5273,
+   "outcome": "complete",
+   "schedule": "change-email@v1 !expand !start_v2 read-customer@v2 !backfill create-late@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 4664,
+   "outcome": "complete",
+   "schedule": "change-email@v1 !expand !start_v2 read-customer@v2 create-late@v1 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 4136,
+   "outcome": "complete",
+   "schedule": "change-email@v1 !expand !start_v2 read-customer@v2 create-late@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 4337,
+   "outcome": "complete",
+   "schedule": "change-email@v1 !expand read-customer@v1 !start_v2 !backfill !stop_v1 create-late@v2",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 4983,
+   "outcome": "complete",
+   "schedule": "change-email@v1 !expand read-customer@v1 !start_v2 !backfill create-late@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 4907,
+   "outcome": "complete",
+   "schedule": "change-email@v1 !expand read-customer@v1 !start_v2 !backfill create-late@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 6459,
+   "outcome": "complete",
+   "schedule": "change-email@v1 !expand read-customer@v1 !start_v2 create-late@v1 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 6191,
+   "outcome": "complete",
+   "schedule": "change-email@v1 !expand read-customer@v1 !start_v2 create-late@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 39182,
+   "outcome": "complete",
+   "schedule": "change-email@v1 !expand read-customer@v1 create-late@v1 !start_v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 38899,
+   "outcome": "complete",
+   "schedule": "change-email@v1 read-customer@v1 !expand !start_v2 !backfill !stop_v1 create-late@v2",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 42434,
+   "outcome": "complete",
+   "schedule": "change-email@v1 read-customer@v1 !expand !start_v2 !backfill create-late@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [
+    {
+     "class": "INCONCLUSIVE",
+     "downstream": false,
+     "identity": {
+      "kind": "migration",
+      "op": "backfill",
+      "origin": null,
+      "path": "migration",
+      "pattern": "single_reference",
+      "version": "v2"
+     }
+    }
+   ],
+   "inconclusive": true,
+   "ms": 40420,
+   "outcome": "complete",
+   "schedule": "change-email@v1 read-customer@v1 !expand !start_v2 !backfill create-late@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 24509,
+   "outcome": "complete",
+   "schedule": "change-email@v1 read-customer@v1 !expand !start_v2 create-late@v1 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 24299,
+   "outcome": "complete",
+   "schedule": "change-email@v1 read-customer@v1 !expand !start_v2 create-late@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 22766,
+   "outcome": "complete",
+   "schedule": "change-email@v1 read-customer@v1 !expand create-late@v1 !start_v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 20613,
+   "outcome": "complete",
+   "schedule": "change-email@v1 read-customer@v1 create-late@v1 !expand !start_v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 8268,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 !backfill !stop_v1 change-email@v1 read-customer@v1 create-late@v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 9093,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 !backfill change-email@v1 !stop_v1 read-customer@v1 create-late@v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 6854,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 !backfill change-email@v1 read-customer@v1 !stop_v1 create-late@v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 5803,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 !backfill change-email@v1 read-customer@v1 create-late@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 4961,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 !backfill change-email@v1 read-customer@v1 create-late@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 5144,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 !backfill change-email@v1 read-customer@v2 !stop_v1 create-late@v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 6305,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 !backfill change-email@v1 read-customer@v2 create-late@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 5657,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 !backfill change-email@v1 read-customer@v2 create-late@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 8278,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 !backfill change-email@v2 !stop_v1 read-customer@v1 create-late@v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 9207,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 !backfill change-email@v2 read-customer@v1 !stop_v1 create-late@v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 28894,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 !backfill change-email@v2 read-customer@v1 create-late@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 26508,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 !backfill change-email@v2 read-customer@v1 create-late@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 42439,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 !backfill change-email@v2 read-customer@v2 !stop_v1 create-late@v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 42214,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 !backfill change-email@v2 read-customer@v2 create-late@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 22793,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 !backfill change-email@v2 read-customer@v2 create-late@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 22655,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 change-email@v1 !backfill !stop_v1 read-customer@v1 create-late@v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 7051,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 change-email@v1 !backfill read-customer@v1 !stop_v1 create-late@v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 11915,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 change-email@v1 !backfill read-customer@v1 create-late@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 15060,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 change-email@v1 !backfill read-customer@v1 create-late@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 9875,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 change-email@v1 !backfill read-customer@v2 !stop_v1 create-late@v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 4251,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 change-email@v1 !backfill read-customer@v2 create-late@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 4419,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 change-email@v1 !backfill read-customer@v2 create-late@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 4027,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 change-email@v1 read-customer@v1 !backfill !stop_v1 create-late@v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3811,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 change-email@v1 read-customer@v1 !backfill create-late@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3819,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 change-email@v1 read-customer@v1 !backfill create-late@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3784,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 change-email@v1 read-customer@v1 create-late@v1 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3618,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 change-email@v1 read-customer@v1 create-late@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3790,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 change-email@v1 read-customer@v2 !backfill !stop_v1 create-late@v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3485,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 change-email@v1 read-customer@v2 !backfill create-late@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3504,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 change-email@v1 read-customer@v2 !backfill create-late@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 4004,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 change-email@v1 read-customer@v2 create-late@v1 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3969,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 change-email@v1 read-customer@v2 create-late@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3987,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 change-email@v2 !backfill !stop_v1 read-customer@v1 create-late@v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 4149,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 change-email@v2 !backfill read-customer@v1 !stop_v1 create-late@v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 11063,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 change-email@v2 !backfill read-customer@v1 create-late@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 12642,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 change-email@v2 !backfill read-customer@v1 create-late@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 5521,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 change-email@v2 !backfill read-customer@v2 !stop_v1 create-late@v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3937,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 change-email@v2 !backfill read-customer@v2 create-late@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 5746,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 change-email@v2 !backfill read-customer@v2 create-late@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 5699,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 change-email@v2 read-customer@v1 !backfill !stop_v1 create-late@v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3736,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 change-email@v2 read-customer@v1 !backfill create-late@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 4746,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 change-email@v2 read-customer@v1 !backfill create-late@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 4767,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 change-email@v2 read-customer@v1 create-late@v1 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 5348,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 change-email@v2 read-customer@v1 create-late@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 5121,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 change-email@v2 read-customer@v2 !backfill !stop_v1 create-late@v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 4843,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 change-email@v2 read-customer@v2 !backfill create-late@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3749,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 change-email@v2 read-customer@v2 !backfill create-late@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 5019,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 change-email@v2 read-customer@v2 create-late@v1 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 4769,
+   "outcome": "abort",
+   "schedule": "!expand !start_v2 change-email@v2 read-customer@v2 create-late@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3636,
+   "outcome": "abort",
+   "schedule": "!expand change-email@v1 !start_v2 !backfill !stop_v1 read-customer@v1 create-late@v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3453,
+   "outcome": "abort",
+   "schedule": "!expand change-email@v1 !start_v2 !backfill read-customer@v1 !stop_v1 create-late@v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 4180,
+   "outcome": "abort",
+   "schedule": "!expand change-email@v1 !start_v2 !backfill read-customer@v1 create-late@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 5060,
+   "outcome": "abort",
+   "schedule": "!expand change-email@v1 !start_v2 !backfill read-customer@v1 create-late@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3536,
+   "outcome": "abort",
+   "schedule": "!expand change-email@v1 !start_v2 !backfill read-customer@v2 !stop_v1 create-late@v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3583,
+   "outcome": "abort",
+   "schedule": "!expand change-email@v1 !start_v2 !backfill read-customer@v2 create-late@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3602,
+   "outcome": "abort",
+   "schedule": "!expand change-email@v1 !start_v2 !backfill read-customer@v2 create-late@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 4131,
+   "outcome": "abort",
+   "schedule": "!expand change-email@v1 !start_v2 read-customer@v1 !backfill !stop_v1 create-late@v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3423,
+   "outcome": "abort",
+   "schedule": "!expand change-email@v1 !start_v2 read-customer@v1 !backfill create-late@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 4734,
+   "outcome": "abort",
+   "schedule": "!expand change-email@v1 !start_v2 read-customer@v1 !backfill create-late@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 5767,
+   "outcome": "abort",
+   "schedule": "!expand change-email@v1 !start_v2 read-customer@v1 create-late@v1 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 6866,
+   "outcome": "abort",
+   "schedule": "!expand change-email@v1 !start_v2 read-customer@v1 create-late@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 7124,
+   "outcome": "abort",
+   "schedule": "!expand change-email@v1 !start_v2 read-customer@v2 !backfill !stop_v1 create-late@v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 4556,
+   "outcome": "abort",
+   "schedule": "!expand change-email@v1 !start_v2 read-customer@v2 !backfill create-late@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 4477,
+   "outcome": "abort",
+   "schedule": "!expand change-email@v1 !start_v2 read-customer@v2 !backfill create-late@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 4320,
+   "outcome": "abort",
+   "schedule": "!expand change-email@v1 !start_v2 read-customer@v2 create-late@v1 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 4204,
+   "outcome": "abort",
+   "schedule": "!expand change-email@v1 !start_v2 read-customer@v2 create-late@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 4069,
+   "outcome": "abort",
+   "schedule": "!expand change-email@v1 read-customer@v1 !start_v2 !backfill !stop_v1 create-late@v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 5155,
+   "outcome": "abort",
+   "schedule": "!expand change-email@v1 read-customer@v1 !start_v2 !backfill create-late@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3892,
+   "outcome": "abort",
+   "schedule": "!expand change-email@v1 read-customer@v1 !start_v2 !backfill create-late@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3530,
+   "outcome": "abort",
+   "schedule": "!expand change-email@v1 read-customer@v1 !start_v2 create-late@v1 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 5324,
+   "outcome": "abort",
+   "schedule": "!expand change-email@v1 read-customer@v1 !start_v2 create-late@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3786,
+   "outcome": "abort",
+   "schedule": "!expand change-email@v1 read-customer@v1 create-late@v1 !start_v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 5094,
+   "outcome": "abort",
+   "schedule": "change-email@v1 !expand !start_v2 !backfill !stop_v1 read-customer@v1 create-late@v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 4925,
+   "outcome": "abort",
+   "schedule": "change-email@v1 !expand !start_v2 !backfill read-customer@v1 !stop_v1 create-late@v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3193,
+   "outcome": "abort",
+   "schedule": "change-email@v1 !expand !start_v2 !backfill read-customer@v1 create-late@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3144,
+   "outcome": "abort",
+   "schedule": "change-email@v1 !expand !start_v2 !backfill read-customer@v1 create-late@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3499,
+   "outcome": "abort",
+   "schedule": "change-email@v1 !expand !start_v2 !backfill read-customer@v2 !stop_v1 create-late@v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3694,
+   "outcome": "abort",
+   "schedule": "change-email@v1 !expand !start_v2 !backfill read-customer@v2 create-late@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 6751,
+   "outcome": "abort",
+   "schedule": "change-email@v1 !expand !start_v2 !backfill read-customer@v2 create-late@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 6303,
+   "outcome": "abort",
+   "schedule": "change-email@v1 !expand !start_v2 read-customer@v1 !backfill !stop_v1 create-late@v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 4910,
+   "outcome": "abort",
+   "schedule": "change-email@v1 !expand !start_v2 read-customer@v1 !backfill create-late@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 5650,
+   "outcome": "abort",
+   "schedule": "change-email@v1 !expand !start_v2 read-customer@v1 !backfill create-late@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 4670,
+   "outcome": "abort",
+   "schedule": "change-email@v1 !expand !start_v2 read-customer@v1 create-late@v1 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 4830,
+   "outcome": "abort",
+   "schedule": "change-email@v1 !expand !start_v2 read-customer@v1 create-late@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 6643,
+   "outcome": "abort",
+   "schedule": "change-email@v1 !expand !start_v2 read-customer@v2 !backfill !stop_v1 create-late@v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 5534,
+   "outcome": "abort",
+   "schedule": "change-email@v1 !expand !start_v2 read-customer@v2 !backfill create-late@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 5176,
+   "outcome": "abort",
+   "schedule": "change-email@v1 !expand !start_v2 read-customer@v2 !backfill create-late@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 5051,
+   "outcome": "abort",
+   "schedule": "change-email@v1 !expand !start_v2 read-customer@v2 create-late@v1 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 6013,
+   "outcome": "abort",
+   "schedule": "change-email@v1 !expand !start_v2 read-customer@v2 create-late@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 6275,
+   "outcome": "abort",
+   "schedule": "change-email@v1 !expand read-customer@v1 !start_v2 !backfill !stop_v1 create-late@v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3974,
+   "outcome": "abort",
+   "schedule": "change-email@v1 !expand read-customer@v1 !start_v2 !backfill create-late@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 3962,
+   "outcome": "abort",
+   "schedule": "change-email@v1 !expand read-customer@v1 !start_v2 !backfill create-late@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 4277,
+   "outcome": "abort",
+   "schedule": "change-email@v1 !expand read-customer@v1 !start_v2 create-late@v1 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 4094,
+   "outcome": "abort",
+   "schedule": "change-email@v1 !expand read-customer@v1 !start_v2 create-late@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 4667,
+   "outcome": "abort",
+   "schedule": "change-email@v1 !expand read-customer@v1 create-late@v1 !start_v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 4860,
+   "outcome": "abort",
+   "schedule": "change-email@v1 read-customer@v1 !expand !start_v2 !backfill !stop_v1 create-late@v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 6340,
+   "outcome": "abort",
+   "schedule": "change-email@v1 read-customer@v1 !expand !start_v2 !backfill create-late@v1 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 6700,
+   "outcome": "abort",
+   "schedule": "change-email@v1 read-customer@v1 !expand !start_v2 !backfill create-late@v2 !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 4671,
+   "outcome": "abort",
+   "schedule": "change-email@v1 read-customer@v1 !expand !start_v2 create-late@v1 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 4849,
+   "outcome": "abort",
+   "schedule": "change-email@v1 read-customer@v1 !expand !start_v2 create-late@v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 5293,
+   "outcome": "abort",
+   "schedule": "change-email@v1 read-customer@v1 !expand create-late@v1 !start_v2 !backfill !stop_v1",
+   "valid": true
+  },
+  {
+   "findings": [],
+   "inconclusive": false,
+   "ms": 5227,
+   "outcome": "abort",
+   "schedule": "change-email@v1 read-customer@v1 create-late@v1 !expand !start_v2 !backfill !stop_v1",
+   "valid": true
+  }
+ ],
+ "scenario": "nullable-column",
+ "schedules": {
+  "complete": true,
+  "coverage": 1.0,
+  "executed": 204,
+  "inconclusive": 1,
+  "legal": 204,
+  "seed": null,
+  "stopped": null,
+  "valid": 204
+ },
+ "seconds": {
+  "first_finding": 711.973535612,
+  "setup": 106.405922786,
+  "total": 1177.433100444
+ },
+ "stages": {
+  "clone": {
+   "max": 7267,
+   "median": 508,
+   "p95": 2007,
+   "times": 215,
+   "total": 165232
+  },
+  "drop": {
+   "max": 1640,
+   "median": 208,
+   "p95": 764,
+   "times": 215,
+   "total": 59689
+  },
+  "finish": {
+   "max": 23054,
+   "median": 22349,
+   "p95": 22349,
+   "times": 2,
+   "total": 45403
+  },
+  "migrate": {
+   "max": 27893,
+   "median": 1215,
+   "p95": 5852,
+   "times": 416,
+   "total": 851482
+  },
+  "ready": {
+   "max": 23959,
+   "median": 755,
+   "p95": 2272,
+   "times": 423,
+   "total": 498360
+  },
+  "remove": {
+   "max": 2753,
+   "median": 296,
+   "p95": 1485,
+   "times": 215,
+   "total": 99838
+  },
+  "request": {
+   "max": 3262,
+   "median": 21,
+   "p95": 104,
+   "times": 1073,
+   "total": 46312
+  },
+  "session": {
+   "max": 58207,
+   "median": 46241,
+   "p95": 46241,
+   "times": 2,
+   "total": 104448
+  },
+  "start": {
+   "max": 8485,
+   "median": 3,
+   "p95": 35,
+   "times": 423,
+   "total": 35788
+  },
+  "stop": {
+   "max": 7189,
+   "median": 323,
+   "p95": 2053,
+   "times": 207,
+   "total": 124347
+  },
+  "template": {
+   "max": 13634,
+   "median": 13264,
+   "p95": 13301,
+   "times": 4,
+   "total": 51009
+  }
+ },
+ "tool": "0.1.0",
+ "without_rollout": [],
+ "workers": 2,
+ "fixture": {
+  "scenario": "fixtures/controls/changes/nullable-column.yaml",
+  "expected_sha256": "70ef75ca0db8730a0b04cece46fbb0b889eb8a77d60f9a1c9e5b53ebefbd4136",
+  "commit": "1cd3fc6",
+  "finished": "2026-12-26T06:04:08+00:00"
+ }
+}

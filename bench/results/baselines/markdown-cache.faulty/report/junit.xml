@@ -1,0 +1,43 @@
+<testsuite name="migration-safety-checker:markdown-cache" tests="9" failures="2" skipped="3">
+  <testcase classname="baseline" name="old@baseline" time="0.480" />
+  <testcase classname="baseline" name="new@baseline" time="0.000">
+    <skipped message="new version is not deployed in this state" />
+  </testcase>
+  <testcase classname="baseline" name="forward@baseline" time="0.000">
+    <skipped message="old and new versions do not overlap in this state" />
+  </testcase>
+  <testcase classname="baseline" name="rollback@baseline" time="0.000">
+    <skipped message="rollback is not possible in this state" />
+  </testcase>
+  <testcase classname="before:start-new-release" name="live@before:start-new-release" time="0.962" />
+  <testcase classname="after:start-new-release" name="old@after:start-new-release" time="0.764" />
+  <testcase classname="after:start-new-release" name="new@after:start-new-release" time="3.682">
+    <failure message="new test exited with code 1">[new test]
+Traceback (most recent call last):
+  File "/bench/drive.py", line 133, in &lt;module&gt;
+    main()
+    ~~~~^^
+  File "/bench/drive.py", line 124, in main
+    expect(f"{method} {path}", call(method, path, body), wanted)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/bench/drive.py", line 103, in expect
+    assert fine, f"{what}: {field} is {got!r}, not {value!r}"
+           ^^^^
+AssertionError: PUT /issues/1: description_html is '&lt;p dir="auto"&gt;first&lt;/p&gt;', not '&gt;second&lt;'</failure>
+  </testcase>
+  <testcase classname="after:start-new-release" name="forward@after:start-new-release" time="7.491" />
+  <testcase classname="after:start-new-release" name="rollback@after:start-new-release" time="0.588">
+    <failure message="new write exited with code 1">[new write]
+Traceback (most recent call last):
+  File "/bench/drive.py", line 133, in &lt;module&gt;
+    main()
+    ~~~~^^
+  File "/bench/drive.py", line 124, in main
+    expect(f"{method} {path}", call(method, path, body), wanted)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/bench/drive.py", line 103, in expect
+    assert fine, f"{what}: {field} is {got!r}, not {value!r}"
+           ^^^^
+AssertionError: PUT /issues/1: description_html is '&lt;p dir="auto"&gt;first&lt;/p&gt;', not '&gt;second&lt;'</failure>
+  </testcase>
+</testsuite>

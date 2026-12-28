@@ -1,0 +1,11 @@
+pass  old@baseline  
+pass  live@before:expand  
+pass  old@after:expand  
+pass  new@after:expand  
+pass  forward@after:expand  
+pass  rollback@after:expand  
+pass  live@before:contract  
+pass  new@after:contract  
+reports written to /work/report
+
+verdict: SAFE (0 of 8 required checks failed)

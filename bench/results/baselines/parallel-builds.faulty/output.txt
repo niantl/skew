@@ -1,0 +1,12 @@
+pass  old@baseline  
+pass  live@before:start-new-release  
+pass  old@after:start-new-release  
+pass  new@after:start-new-release  
+pass  forward@after:start-new-release  
+FAIL  rollback@after:start-new-release  old read after new write exited with 
+code 1  
+reports written to /work/report
+
+verdict: UNSAFE (1 of 6 required checks failed)
+failures by cause: app-test 1
+first failing state: after:start-new-release

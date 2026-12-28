@@ -1,0 +1,28 @@
+<testsuite name="migration-safety-checker:rename-column-safe" tests="14" failures="0" skipped="6">
+  <testcase classname="baseline" name="old@baseline" time="1.547" />
+  <testcase classname="baseline" name="new@baseline" time="0.000">
+    <skipped message="new version is not deployed in this state" />
+  </testcase>
+  <testcase classname="baseline" name="forward@baseline" time="0.000">
+    <skipped message="old and new versions do not overlap in this state" />
+  </testcase>
+  <testcase classname="baseline" name="rollback@baseline" time="0.000">
+    <skipped message="rollback is not possible in this state" />
+  </testcase>
+  <testcase classname="before:expand" name="live@before:expand" time="1.727" />
+  <testcase classname="after:expand" name="old@after:expand" time="0.408" />
+  <testcase classname="after:expand" name="new@after:expand" time="0.540" />
+  <testcase classname="after:expand" name="forward@after:expand" time="1.020" />
+  <testcase classname="after:expand" name="rollback@after:expand" time="1.909" />
+  <testcase classname="before:contract" name="live@before:contract" time="1.244" />
+  <testcase classname="after:contract" name="old@after:contract" time="0.000">
+    <skipped message="old version is retired in this state" />
+  </testcase>
+  <testcase classname="after:contract" name="new@after:contract" time="0.320" />
+  <testcase classname="after:contract" name="forward@after:contract" time="0.000">
+    <skipped message="old and new versions do not overlap in this state" />
+  </testcase>
+  <testcase classname="after:contract" name="rollback@after:contract" time="0.000">
+    <skipped message="rollback is not possible in this state" />
+  </testcase>
+</testsuite>

@@ -1,0 +1,16 @@
+rule same_number for * $.credit (A credit of 12.5 and one of 12.50 are the same amount): used 7140 times, hid 2040 differences
+NO_VIOLATION_FOUND
+schedules: 204 of 204 legal ones run (100%), 204 valid, 0 inconclusive; 0 extra runs to confirm and explain
+time: 903 s in total, 86 s of it setup
+full report: .skew/runs/fec4881e/report.json
+time clone: 212 times, median 278 ms, total 113067 ms
+time drop: 212 times, median 176 ms, total 58549 ms
+time finish: 2 times, median 21096 ms, total 46024 ms
+time migrate: 410 times, median 781 ms, total 609179 ms
+time ready: 417 times, median 523 ms, total 383933 ms
+time remove: 212 times, median 206 ms, total 108203 ms
+time request: 1060 times, median 16 ms, total 41321 ms
+time session: 2 times, median 32256 ms, total 85663 ms
+time start: 417 times, median 2 ms, total 27733 ms
+time stop: 205 times, median 205 ms, total 85254 ms
+time template: 4 times, median 8362 ms, total 42742 ms

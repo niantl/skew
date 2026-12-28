@@ -1,0 +1,35 @@
+{
+ "name": "late-backfill",
+ "baseline": {
+  "run": [
+   "python /fixtures/dev/planted/app/app.py late-backfill migrate fresh-v1",
+   "python /bench/drive.py late-backfill python /fixtures/dev/planted/app/app.py late-backfill serve v1 -- seed"
+  ]
+ },
+ "phases": [
+  {
+   "name": "expand",
+   "run": [
+    "python /fixtures/dev/planted/app/app.py late-backfill migrate expand"
+   ]
+  },
+  {
+   "name": "backfill",
+   "run": [
+    "python /fixtures/dev/planted/app/app.py late-backfill migrate backfill"
+   ]
+  }
+ ],
+ "apps": {
+  "old": {
+   "test": "python /bench/drive.py late-backfill python /fixtures/dev/planted/app/app.py late-backfill serve v1 -- test",
+   "write": "python /bench/drive.py late-backfill python /fixtures/dev/planted/app/app.py late-backfill serve v1 -- write",
+   "read": "python /bench/drive.py late-backfill python /fixtures/dev/planted/app/app.py late-backfill serve v1 -- read"
+  },
+  "new": {
+   "test": "python /bench/drive.py late-backfill python /fixtures/dev/planted/app/app.py late-backfill serve v2 -- test",
+   "write": "python /bench/drive.py late-backfill python /fixtures/dev/planted/app/app.py late-backfill serve v2 -- write",
+   "read": "python /bench/drive.py late-backfill python /fixtures/dev/planted/app/app.py late-backfill serve v2 -- read"
+  }
+ }
+}

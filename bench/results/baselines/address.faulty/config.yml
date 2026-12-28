@@ -1,0 +1,35 @@
+{
+ "name": "address",
+ "baseline": {
+  "run": [
+   "python /fixtures/dev/address/app/migrate.py fresh-v1",
+   "python /bench/drive.py address python /fixtures/dev/address/app/v1.py -- seed"
+  ]
+ },
+ "phases": [
+  {
+   "name": "expand",
+   "run": [
+    "python /fixtures/dev/address/app/migrate.py expand"
+   ]
+  },
+  {
+   "name": "backfill",
+   "run": [
+    "python /fixtures/dev/address/app/migrate.py backfill"
+   ]
+  }
+ ],
+ "apps": {
+  "old": {
+   "test": "python /bench/drive.py address python /fixtures/dev/address/app/v1.py -- test",
+   "write": "python /bench/drive.py address python /fixtures/dev/address/app/v1.py -- write",
+   "read": "python /bench/drive.py address python /fixtures/dev/address/app/v1.py -- read"
+  },
+  "new": {
+   "test": "python /bench/drive.py address python /fixtures/dev/address/app/v2.py -- test",
+   "write": "python /bench/drive.py address python /fixtures/dev/address/app/v2.py -- write",
+   "read": "python /bench/drive.py address python /fixtures/dev/address/app/v2.py -- read"
+  }
+ }
+}

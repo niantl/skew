@@ -1,0 +1,35 @@
+{
+ "name": "name-split",
+ "baseline": {
+  "run": [
+   "python /fixtures/dev/planted/app/app.py name-split migrate fresh-v1",
+   "python /bench/drive.py name-split python /fixtures/dev/planted/app/app.py name-split serve v1 -- seed"
+  ]
+ },
+ "phases": [
+  {
+   "name": "expand",
+   "run": [
+    "python /fixtures/dev/planted/app/app.py name-split migrate expand"
+   ]
+  },
+  {
+   "name": "backfill",
+   "run": [
+    "python /fixtures/dev/planted/app/app.py name-split migrate backfill"
+   ]
+  }
+ ],
+ "apps": {
+  "old": {
+   "test": "python /bench/drive.py name-split python /fixtures/dev/planted/app/app.py name-split serve v1 -- test",
+   "write": "python /bench/drive.py name-split python /fixtures/dev/planted/app/app.py name-split serve v1 -- write",
+   "read": "python /bench/drive.py name-split python /fixtures/dev/planted/app/app.py name-split serve v1 -- read"
+  },
+  "new": {
+   "test": "python /bench/drive.py name-split python /fixtures/dev/planted/app/app.py name-split serve v2 -- test",
+   "write": "python /bench/drive.py name-split python /fixtures/dev/planted/app/app.py name-split serve v2 -- write",
+   "read": "python /bench/drive.py name-split python /fixtures/dev/planted/app/app.py name-split serve v2 -- read"
+  }
+ }
+}

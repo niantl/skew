@@ -1,0 +1,48 @@
+<testsuite name="migration-safety-checker:partial-dual-write" tests="14" failures="2" skipped="3">
+  <testcase classname="baseline" name="old@baseline" time="0.447" />
+  <testcase classname="baseline" name="new@baseline" time="0.000">
+    <skipped message="new version is not deployed in this state" />
+  </testcase>
+  <testcase classname="baseline" name="forward@baseline" time="0.000">
+    <skipped message="old and new versions do not overlap in this state" />
+  </testcase>
+  <testcase classname="baseline" name="rollback@baseline" time="0.000">
+    <skipped message="rollback is not possible in this state" />
+  </testcase>
+  <testcase classname="before:expand" name="live@before:expand" time="0.991" />
+  <testcase classname="after:expand" name="old@after:expand" time="1.036" />
+  <testcase classname="after:expand" name="new@after:expand" time="0.744" />
+  <testcase classname="after:expand" name="forward@after:expand" time="1.274" />
+  <testcase classname="after:expand" name="rollback@after:expand" time="5.323">
+    <failure message="old read after new write exited with code 1">[old read after new write]
+Traceback (most recent call last):
+  File "/bench/drive.py", line 133, in &lt;module&gt;
+    main()
+    ~~~~^^
+  File "/bench/drive.py", line 127, in main
+    expect(f"GET {path}", call("GET", path), wanted)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/bench/drive.py", line 103, in expect
+    assert fine, f"{what}: {field} is {got!r}, not {value!r}"
+           ^^^^
+AssertionError: GET /customers/1: email is 'ada@old.test', not 'ada@new.test'</failure>
+  </testcase>
+  <testcase classname="before:backfill" name="live@before:backfill" time="3.286" />
+  <testcase classname="after:backfill" name="old@after:backfill" time="1.051" />
+  <testcase classname="after:backfill" name="new@after:backfill" time="1.074" />
+  <testcase classname="after:backfill" name="forward@after:backfill" time="1.189" />
+  <testcase classname="after:backfill" name="rollback@after:backfill" time="1.129">
+    <failure message="old read after new write exited with code 1">[old read after new write]
+Traceback (most recent call last):
+  File "/bench/drive.py", line 133, in &lt;module&gt;
+    main()
+    ~~~~^^
+  File "/bench/drive.py", line 127, in main
+    expect(f"GET {path}", call("GET", path), wanted)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/bench/drive.py", line 103, in expect
+    assert fine, f"{what}: {field} is {got!r}, not {value!r}"
+           ^^^^
+AssertionError: GET /customers/1: email is 'ada@old.test', not 'ada@new.test'</failure>
+  </testcase>
+</testsuite>

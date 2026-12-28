@@ -1,0 +1,122 @@
+{
+  "name": "markdown-cache",
+  "verdict": "UNSAFE",
+  "required": 6,
+  "failed": 2,
+  "first_failing_state": "after:start-new-release",
+  "not_run_unconfigured": [],
+  "triage": {
+    "app-test": 2
+  },
+  "isolation": [],
+  "checks": [
+    {
+      "id": "old@baseline",
+      "state": "baseline",
+      "kind": "old",
+      "required": true,
+      "status": "pass",
+      "cause": "",
+      "diagnostic": false,
+      "detail": "",
+      "log": "",
+      "seconds": 0.48
+    },
+    {
+      "id": "new@baseline",
+      "state": "baseline",
+      "kind": "new",
+      "required": false,
+      "status": "skipped",
+      "cause": "",
+      "diagnostic": false,
+      "detail": "new version is not deployed in this state",
+      "log": "",
+      "seconds": 0.0
+    },
+    {
+      "id": "forward@baseline",
+      "state": "baseline",
+      "kind": "forward",
+      "required": false,
+      "status": "skipped",
+      "cause": "",
+      "diagnostic": false,
+      "detail": "old and new versions do not overlap in this state",
+      "log": "",
+      "seconds": 0.0
+    },
+    {
+      "id": "rollback@baseline",
+      "state": "baseline",
+      "kind": "rollback",
+      "required": false,
+      "status": "skipped",
+      "cause": "",
+      "diagnostic": false,
+      "detail": "rollback is not possible in this state",
+      "log": "",
+      "seconds": 0.0
+    },
+    {
+      "id": "live@before:start-new-release",
+      "state": "before:start-new-release",
+      "kind": "live",
+      "required": true,
+      "status": "pass",
+      "cause": "",
+      "diagnostic": false,
+      "detail": "",
+      "log": "",
+      "seconds": 0.962
+    },
+    {
+      "id": "old@after:start-new-release",
+      "state": "after:start-new-release",
+      "kind": "old",
+      "required": true,
+      "status": "pass",
+      "cause": "",
+      "diagnostic": false,
+      "detail": "",
+      "log": "",
+      "seconds": 0.764
+    },
+    {
+      "id": "new@after:start-new-release",
+      "state": "after:start-new-release",
+      "kind": "new",
+      "required": true,
+      "status": "fail",
+      "cause": "app-test",
+      "diagnostic": false,
+      "detail": "new test exited with code 1",
+      "log": "[new test]\nTraceback (most recent call last):\n  File \"/bench/drive.py\", line 133, in <module>\n    main()\n    ~~~~^^\n  File \"/bench/drive.py\", line 124, in main\n    expect(f\"{method} {path}\", call(method, path, body), wanted)\n    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/bench/drive.py\", line 103, in expect\n    assert fine, f\"{what}: {field} is {got!r}, not {value!r}\"\n           ^^^^\nAssertionError: PUT /issues/1: description_html is '<p dir=\"auto\">first</p>', not '>second<'",
+      "seconds": 3.682
+    },
+    {
+      "id": "forward@after:start-new-release",
+      "state": "after:start-new-release",
+      "kind": "forward",
+      "required": true,
+      "status": "pass",
+      "cause": "",
+      "diagnostic": false,
+      "detail": "",
+      "log": "",
+      "seconds": 7.491
+    },
+    {
+      "id": "rollback@after:start-new-release",
+      "state": "after:start-new-release",
+      "kind": "rollback",
+      "required": true,
+      "status": "fail",
+      "cause": "app-test",
+      "diagnostic": false,
+      "detail": "new write exited with code 1",
+      "log": "[new write]\nTraceback (most recent call last):\n  File \"/bench/drive.py\", line 133, in <module>\n    main()\n    ~~~~^^\n  File \"/bench/drive.py\", line 124, in main\n    expect(f\"{method} {path}\", call(method, path, body), wanted)\n    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/bench/drive.py\", line 103, in expect\n    assert fine, f\"{what}: {field} is {got!r}, not {value!r}\"\n           ^^^^\nAssertionError: PUT /issues/1: description_html is '<p dir=\"auto\">first</p>', not '>second<'",
+      "seconds": 0.588
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "name": "rename-column-unsafe",
+  "verdict": "UNSAFE",
+  "required": 6,
+  "failed": 3,
+  "first_failing_state": "after:rename",
+  "not_run_unconfigured": [],
+  "triage": {
+    "schema": 3
+  },
+  "isolation": [],
+  "checks": [
+    {
+      "id": "old@baseline",
+      "state": "baseline",
+      "kind": "old",
+      "required": true,
+      "status": "pass",
+      "cause": "",
+      "diagnostic": false,
+      "detail": "",
+      "log": "[old test]\nv1 ok: 4 users",
+      "seconds": 1.427
+    },
+    {
+      "id": "new@baseline",
+      "state": "baseline",
+      "kind": "new",
+      "required": false,
+      "status": "skipped",
+      "cause": "",
+      "diagnostic": false,
+      "detail": "new version is not deployed in this state",
+      "log": "",
+      "seconds": 0.0
+    },
+    {
+      "id": "forward@baseline",
+      "state": "baseline",
+      "kind": "forward",
+      "required": false,
+      "status": "skipped",
+      "cause": "",
+      "diagnostic": false,
+      "detail": "old and new versions do not overlap in this state",
+      "log": "",
+      "seconds": 0.0
+    },
+    {
+      "id": "rollback@baseline",
+      "state": "baseline",
+      "kind": "rollback",
+      "required": false,
+      "status": "skipped",
+      "cause": "",
+      "diagnostic": false,
+      "detail": "rollback is not possible in this state",
+      "log": "",
+      "seconds": 0.0
+    },
+    {
+      "id": "live@before:rename",
+      "state": "before:rename",
+      "kind": "live",
+      "required": true,
+      "status": "pass",
+      "cause": "",
+      "diagnostic": false,
+      "detail": "",
+      "log": "",
+      "seconds": 0.866
+    },
+    {
+      "id": "old@after:rename",
+      "state": "after:rename",
+      "kind": "old",
+      "required": true,
+      "status": "fail",
+      "cause": "schema",
+      "diagnostic": false,
+      "detail": "old test exited with code 1",
+      "log": "[old test]\nTraceback (most recent call last):\n  File \"/msc/examples/rename-column/v1.py\", line 10, in <module>\n    conn.execute(\n    ~~~~~~~~~~~~^\n        \"INSERT INTO users (first_name, last_name, email) VALUES (%s, %s, %s)\",\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        (\"Ada\", \"Lovelace\", f\"v1-{uuid.uuid4().hex}@example.com\"),\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/usr/local/lib/python3.13/site-packages/psycopg/connection.py\", line 316, in execute\n    raise ex.with_traceback(None)\npsycopg.errors.UndefinedColumn: column \"first_name\" of relation \"users\" does not exist\nLINE 1: INSERT INTO users (first_name, last_name, email) VALUES ($1,...\n                           ^",
+      "seconds": 0.315
+    },
+    {
+      "id": "new@after:rename",
+      "state": "after:rename",
+      "kind": "new",
+      "required": true,
+      "status": "pass",
+      "cause": "",
+      "diagnostic": false,
+      "detail": "",
+      "log": "[new test]\nv2 ok: 4 users",
+      "seconds": 0.357
+    },
+    {
+      "id": "forward@after:rename",
+      "state": "after:rename",
+      "kind": "forward",
+      "required": true,
+      "status": "fail",
+      "cause": "schema",
+      "diagnostic": false,
+      "detail": "old write exited with code 1",
+      "log": "[old write]\nTraceback (most recent call last):\n  File \"/msc/examples/rename-column/v1.py\", line 10, in <module>\n    conn.execute(\n    ~~~~~~~~~~~~^\n        \"INSERT INTO users (first_name, last_name, email) VALUES (%s, %s, %s)\",\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        (\"Ada\", \"Lovelace\", f\"v1-{uuid.uuid4().hex}@example.com\"),\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/usr/local/lib/python3.13/site-packages/psycopg/connection.py\", line 316, in execute\n    raise ex.with_traceback(None)\npsycopg.errors.UndefinedColumn: column \"first_name\" of relation \"users\" does not exist\nLINE 1: INSERT INTO users (first_name, last_name, email) VALUES ($1,...\n                           ^",
+      "seconds": 0.345
+    },
+    {
+      "id": "rollback@after:rename",
+      "state": "after:rename",
+      "kind": "rollback",
+      "required": true,
+      "status": "fail",
+      "cause": "schema",
+      "diagnostic": false,
+      "detail": "old read after new write exited with code 1",
+      "log": "[old read after new write]\nTraceback (most recent call last):\n  File \"/msc/examples/rename-column/v1.py\", line 10, in <module>\n    conn.execute(\n    ~~~~~~~~~~~~^\n        \"INSERT INTO users (first_name, last_name, email) VALUES (%s, %s, %s)\",\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        (\"Ada\", \"Lovelace\", f\"v1-{uuid.uuid4().hex}@example.com\"),\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/usr/local/lib/python3.13/site-packages/psycopg/connection.py\", line 316, in execute\n    raise ex.with_traceback(None)\npsycopg.errors.UndefinedColumn: column \"first_name\" of relation \"users\" does not exist\nLINE 1: INSERT INTO users (first_name, last_name, email) VALUES ($1,...\n                           ^",
+      "seconds": 0.756
+    }
+  ]
+}

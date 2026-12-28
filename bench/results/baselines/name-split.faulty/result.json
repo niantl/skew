@@ -1,0 +1,7 @@
+{
+ "fixture": "name-split",
+ "twin": "faulty",
+ "outcome": "detected",
+ "exit_code": 1,
+ "seconds": 31
+}

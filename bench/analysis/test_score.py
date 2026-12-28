@@ -44,6 +44,14 @@ class Score(unittest.TestCase):
         f = s.fixture(report({6}, kind=s.INVARIANT), ORDERS)
         self.assertEqual((f["exhaustive"], f["invariants"], f["fixed_invariants"]), (False, True, False))
 
+    def test_only_skew(self):
+        row = lambda name, invariants=False, exhaustive=True: {
+            "name": f"planted.{name}.faulty", "set": "planted", "exhaustive": exhaustive, "invariants": invariants}
+        rows = [row("a"), row("b"), row("c", invariants=True), row("d"), row("e"), row("f", exhaustive=False)]
+        tool = {"a": "not_detected", "b": "detected", "c": "not_detected", "d": "tool_error", "f": "not_detected"}
+        answer = s.only_skew(rows, tool)
+        self.assertEqual(answer, {"missed_by_others": ["planted.a.faulty"], "undecided": ["planted.d.faulty", "planted.e.faulty"]})
+
     def test_exploration(self):
         # Found at 6 and at 1; the undetected fixture doesn't change N.
         fixtures = [s.fixture(report(x), ORDERS) for x in ({6}, {1}, set())]

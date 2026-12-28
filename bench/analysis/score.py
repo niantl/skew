@@ -165,6 +165,24 @@ def load(folder, skew):
         }
 
 
+def only_skew(rows, baselines):
+    """Threshold 4: defects that Skew detects and that neither the baseline tool nor an invariant does.
+
+    Only a clear "not_detected" is a miss of the tool. A tool error or a missing result is listed as undecided.
+    """
+    missed, undecided = [], []
+    for r in rows:
+        if r["set"] not in ("planted", "historical") or not r["exhaustive"] or r["invariants"]:
+            continue
+        name = r["name"].removeprefix("planted.").removeprefix("historical.").removesuffix(".faulty")
+        answer = baselines.get(name)
+        if answer == "not_detected":
+            missed.append(r["name"])
+        elif answer != "detected":
+            undecided.append(r["name"])
+    return {"missed_by_others": missed, "undecided": undecided}
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("folder", type=pathlib.Path)
@@ -188,6 +206,8 @@ def main():
     }
     summary["exploration"] = exploration(of("planted") + of("historical"))
     summary["missed_by_fixed"] = [r["name"] for r in rows if r["set"] != "control" and r["exhaustive"] and not r["fixed"]]
+    answers = [json.loads(p.read_text()) for p in (REPO / "bench/results/baselines").glob("*.faulty/result.json")]
+    summary["threshold_4"] = only_skew(rows, {a["fixture"]: a["outcome"] for a in answers})
     print(json.dumps({"summary": summary, "fixtures": rows}, indent=1))
 
 

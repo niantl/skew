@@ -152,7 +152,7 @@ More in [docs/limitations.md](docs/limitations.md).
 ```bash
 scripts/verify.sh --no-docker                                       # formatting, lints, unit tests
 scripts/verify.sh                                                   # with Docker tests, about an hour
-python3 bench/analysis/score.py bench/results/2026-12-26-1cd3fc6    # recompute the results table
+python3 bench/analysis/score.py bench/results/2026-12-26-1cd3fc6    # recompute the results table, after `cargo build --release`
 python3 bench/analysis/timing.py show docs/evidence/p7/reference-b1 # recompute the timing
 bench/reproduce_ackify_upgrade.sh rolling                           # the ackify defect, without Skew
 ```

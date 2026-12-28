@@ -1,0 +1,66 @@
+# Checkpoint B: decision record (DRAFT, thresholds 7a and 7b pending)
+
+Engine `1cd3fc6` (tag `engine-b1`), protocol `protocol-v1`. Recompute the numbers of thresholds 3 to 6 with
+
+    python3 bench/analysis/score.py bench/results/2026-12-26-1cd3fc6
+
+**Result of the rule in 23.3 on the available evidence: STOP** (thresholds 4 and 5 both fail). The private `skew-sealed` set doesn't exist,
+so threshold 2 can't be judged, and GO and PROVISIONAL GO are not available. The owner signs the decision.
+
+| # | Threshold | Needed for GO | Measured | Result |
+|---|---|---|---|---|
+| 1 | Harness failures counted as success | 0 | 0 known. All 12 injected faults were reported as failures, and so were the real ones below | pass |
+| 2 | Planted defects detected | 10 of 12, and 5 of 6 sealed | 6 of 6 available (95% interval 54% to 100%); 0 sealed exist | **undecided** |
+| 3 | Controls with an unexplained divergence | at most 1 of 24; 22 must count | 0 of 18 that count (0% to 19%); 19 ran, 1 never counts by design | **undecided**, too few controls |
+| 4 | Defects missed by the baseline tool and by invariants | 3, of 2 mechanisms | 1 (`late-backfill`), of 1 mechanism | **fail** |
+| 5 | Exploration, part one: found only by exhaustive exploration | 2 | 0. The seven fixed schedules found all 9 | **fail** |
+| 5 | Exploration, part two: systematic against random order | not worse | 0.926 against a median of 0.907; found within 10%, 25%, 50%: 7, 9, 9 against 7, 8.5, 9 | pass |
+| 6 | Historical defects detected | 2 of 3 | 3 of 3 (29% to 100%), on Skew's first run on them | pass |
+| 7a | Reference workload | 15 min | pending | pending |
+| 7b | Pilot apps integrated | 2 of 3 | ackify yes, giga_agent blocked, keeper.sh pending | pending |
+| 8 | Relevant migrations in the sample | 3 of 30, advisory | 5 of 30 (7% to 34%) | met |
+
+## What could still change the result
+
+Only the sealed set. It counts for thresholds 4 and 5, and would have to supply at least 2 defects that the fixed schedules miss and at least 2 that
+the baseline tool misses, with a second mechanism among them.
+
+## Caveats, in both directions
+
+- **For Skew:** the baseline tool needs expected values written by hand. Claude Code wrote them and knew the defects by then, which favours the baseline.
+  Skew derives its expectations from reference runs.
+- **For Skew:** `late-backfill` depends on when a request arrives between two steps. The baseline tool doesn't try such an order.
+- **Against Skew:** the planted defects, the controls, the baseline adapter and Skew have one author. This is an internal holdout, not independent validation.
+- **Against Skew:** real apps need rules. ackify needed 10 and keeper.sh 18.
+- **Against Skew:** 17 confirmed findings for ackify come from one or two causes. A reader has to work that out.
+- The static verifier and the apps' own tests were not executed as baselines. They could only lower the count of threshold 4, which already fails.
+
+## False positives, misses and inconclusive results
+
+- **False positive:** the first run of keeper.sh (`docs/evidence/p9/keeper-first-run.txt`). A background job fills in fields, and a rollout step gives it time to
+  finish. The delay is the same each time, so 3 reruns don't reveal it. Rules for these fields were added afterwards.
+- **Miss:** ackify 1.3.11 answers 500 when it adds a signer again after the migration. This was confirmed by hand
+  (`docs/evidence/p9/ackify-by-hand.txt`). The scenario doesn't send that request, so Skew can't see it.
+- **Inconclusive:** `undefined-order` as intended; 1 of 204 schedules of `nullable-column` (a connection timed out in a migration, seen in 0 of 3 reruns).
+
+## Harness failures during the evaluation
+
+All were reported as failures, none as a pass. The logs are in `docs/evidence/p10/`.
+
+| Run | What happened | Then |
+|---|---|---|
+| `declared-rounding`, `random-token`, `random-uuid` | Removing containers failed (60 s limit, or already in progress) | Run again, clean |
+| keeper.sh | PostgreSQL was not reachable in time | pending |
+| 10% rerun of `name-split.faulty` | A setup request got no answer in time, 0 of 21 run | pending |
+| 10% rerun of `partial-dual-write.faulty` | App starts took over 60 s, 3 of 21 valid; 1 of those 3 was inconclusive instead of a divergence, because its confirmation runs failed too | pending |
+| Three shutdowns of the computer | The run in progress was lost | Continued |
+
+**Repeatability:** a random 10% of the schedules was run again. No other completed rerun showed a difference.
+
+## Deviations from the protocol
+
+- No sealed set. 18 countable controls instead of 24.
+- The scoring script counted `undefined-order` as a control. `expected.md` says it never counts. Corrected after the results were known; it lowers the count.
+- The rerun script first showed a rerun without any answer as "0 different". Corrected; such reruns are repeated.
+
+Signed by the owner: ____________________

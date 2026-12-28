@@ -1,8 +1,8 @@
 # Corrections to the implementation plan
 
 A to E come from the independent audit, F to H from P0 results. All recorded on 2026-12-25. **These override
-`SKEW_IMPLEMENTATION_PLAN.md` where they differ.** The original plan in the
-repository root is unedited. The copy in `docs/` only has added notes, marked **Amended**, that point here.
+`SKEW_IMPLEMENTATION_PLAN.md` where they differ.** `SKEW_IMPLEMENTATION_PLAN.original.md`
+is the unedited original. `SKEW_IMPLEMENTATION_PLAN.md` only has added notes, marked **Amended**, that point here.
 
 ## A. Network isolation is never downgraded automatically
 

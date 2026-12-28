@@ -1,17 +1,17 @@
 # Skew
 
-**Skew tests rolling deployments.** During a rolling update, the old and the new version of an app use the same database for a while, and a migration runs in between.
-Each version can pass its own tests and the mix can still give users wrong data.
+**Skew tests what happens while two versions of your app share one database.**
 
-Skew runs both versions of an HTTP app against a throwaway PostgreSQL database, tries the possible orders of deployment steps and requests, and compares every answer
-with what each version gives alone. When an answer matches neither, it repeats the run and shows which step or version the difference depends on.
+That is every rolling deployment: the old and the new version run side by side, and a migration runs in between. Each version can pass all its own tests, and users can still
+get wrong data from the mix. Skew runs both versions with a throwaway PostgreSQL database, tries the possible orders of deployment steps and requests, and reports answers that
+neither version gives alone.
 
-> **Project status.** A finished research prototype. The software works, but the research question behind it got a negative answer: on our benchmark, trying *every* order found
-> nothing that a few well-chosen orders missed. See [Results](#results). Skew was built with Claude Code.
+> **Status: finished research prototype.** The tool works and is tested. The research idea behind it, that trying *every* order finds defects which simpler methods miss, was
+> **not** supported by its own benchmark. [The numbers are below.](#results)
 
-## An example
+## The problem
 
-A rollout moves order notes from the column `note` to `comment`: start the new version, copy the old notes, stop the old version. A customer changes their note
+A rollout moves order notes from the column `note` to `comment`: start the new version, copy the old notes, stop the old version. It looks safe. But a customer changes their note
 after the new version starts and before the copy runs:
 
 ```text
@@ -23,8 +23,10 @@ BEHAVIORAL_DIVERGENCE
   evidence: the same failure in 3 of 3 reruns, and in 1 of 1 schedules
 ```
 
-The copy overwrote the customer's change. `!step` is a deployment step, and `request@version` says which version answered. The corrected rollout copies only where `comment` is empty,
-and Skew finds nothing.
+The copy overwrote the customer's change. No error, no crash, just the old note back. In the output, `!step` is a deployment step and `request@v2` is a request answered by the new version.
+
+This example is made up, but the kind of defect is real. GitLab [documents](https://docs.gitlab.com/development/multi_version_compatibility/) incidents in which two versions running
+together gave wrong results. Three of them are rebuilt here as small apps.
 
 ## Quick start
 
@@ -37,7 +39,7 @@ cargo build --release
 scripts/demo.sh
 ```
 
-The demonstration runs the faulty and the corrected rollout above. It takes about 4 minutes, and longer the first time, when Docker downloads images. To have `skew` on your path, run
+The demonstration runs the rollout above, then a corrected one in the same order, where Skew finds nothing. It takes about 4 minutes, and longer the first time, when Docker downloads images. To have `skew` on your path, run
 `cargo install --locked --path .`.
 
 ## Use it on your app
@@ -113,29 +115,50 @@ The [decision records](docs/adr) explain the choices.
 
 ## Results
 
-The protocol and its thresholds were [fixed before](bench/protocol/protocol.md) the evaluation. The
-[decision record](docs/evidence/checkpoint-b/decision.md) has every number, and says **STOP** for the research plan.
+The protocol and its thresholds were [fixed before](bench/protocol/protocol.md) the evaluation. The [decision record](docs/evidence/checkpoint-b/decision.md) has every number.
 
-| Question | Result |
-|---|---|
-| Defects planted for the benchmark | 6 of 6 found |
-| Historical GitLab defects, rebuilt as small apps | 3 of 3 found |
-| Correct rollouts | 0 of 18 reported as divergent |
-| **Defects that only trying every order found** | **0 of 9.** Seven fixed orders found all of them. At least 2 were needed |
-| **Defects that [migration-safety-checker](https://github.com/ram15x/migration-safety-checker) missed** | **1 of 9.** At least 3 were needed |
-| 303 orders of a small app | 9.5 and 9.8 min for two apps (median of 5), on 4 processors and 3.8 GB |
+| Question | Result | Needed |
+|---|---|---|
+| Defects planted for the benchmark, found | 6 of 6 | 10 of 12, and 5 of 6 hidden ones (never made) |
+| Historical GitLab defects, rebuilt as small apps, found | 3 of 3 | 2 of 3 |
+| Correct rollouts reported as divergent | 0 of 18 | at most 1 of 24 |
+| **Defects that only trying every order found** | **0 of 9** | 2 |
+| **Defects that the existing tool and simple checks missed** | **1 of 9** | 3 |
+| Time for 303 orders of a small app, median of 5 | 9.5 and 9.8 min (two apps) | 15 min |
 
-**So consider migration-safety-checker first.** It found 8 of the 9 defects in about 30 s each, and passed all 6 corrected rollouts it was given. It needs expected values that you write; Skew derives
-them from the versions themselves. One difference is `late-backfill`, the example above: Skew also places requests *between* the steps.
+**What this says:** seven well-chosen orders found every defect that exhaustive exploration found. By the rules set in advance, the result was STOP, and the research plan ended there.
 
-Two real apps were tried:
+**How far to trust it:** nine defects are few. One author, working with an AI assistant, wrote Skew, the planted defects, the controls and the setup for the other tool. The planned hidden
+defects and 6 of the 24 controls were never made, so two thresholds stayed undecided.
 
-- **ackify 1.3.11 to 1.3.12:** Skew showed that addresses are stored in the wrong form if the old version keeps running after the migration. Work by hand then showed that the new
-  version answers such a signer with an error. The documented update avoids it. [Details](docs/evidence/ackify/README.md).
-- **keeper.sh 2.34.13 to 2.34.14:** one false positive from a background job, and one difference that the project intends. No defect.
+Measured on 4 processors with 3.8 GB of memory, with 2 workers and read-only apps.
 
-**How far to trust this:** one author, working with an AI assistant, wrote Skew, the planted defects, the controls and the setup for the other tool. A planned set of hidden defects was never made. Nine
-defects are few.
+## Compared with other approaches
+
+| Approach | What it does | Compared here |
+|---|---|---|
+| [migration-safety-checker](https://github.com/ram15x/migration-safety-checker) | Runs your own test commands for both versions in every state of the rollout | **Yes.** Found 8 of the 9 defects in about 30 s each, and passed all 6 corrected rollouts. Skew needed 2 to 22 min |
+| Migration linters, such as [squawk](https://github.com/sbdchd/squawk) and [strong_migrations](https://github.com/ankane/strong_migrations) | Warn about unsafe schema changes without running the apps | No |
+| [ExpandContractVerify](https://github.com/MrSatan/expand-contract-verify-replication) | Checks statically whether the previous release fits the new schema | No |
+| Running the old version's tests on the new schema | A common check by hand | No |
+
+**If you want to protect a deployment today, try migration-safety-checker first.** It is faster and caught nearly everything. Its test commands were written here with knowledge of the
+defects, which helped it.
+
+Skew works differently in two ways. It takes its expectations from the versions themselves, so you write requests and not expected values. And it places requests *between* the steps, which is
+how it caught the one defect that the other tool missed: the example above.
+
+## Case study: ackify
+
+[ackify](https://github.com/kolapsis/ackify) records who has read a document. Its maintainers made e-mail addresses case-insensitive in 1.3.12, after
+[a user's report](https://github.com/kolapsis/ackify/issues/28). We ran that real update, 1.3.11 to 1.3.12, with the published images.
+
+- **Found by Skew:** if 1.3.11 keeps running after the migration, it still stores `Sam.Hill@…` with capitals, and 1.3.12 then shows a list of signers that it never shows alone.
+  The requests had been written after reading the migration, so this was a targeted test.
+- **Found afterwards by hand:** 1.3.12 can't add such a signer again. It answers 500 until somebody corrects the row. Skew missed this, because its requests didn't include that case.
+- **Not affected:** the documented update with `docker compose up -d`, which stops the old version before the migration.
+
+[Evidence and details](docs/evidence/ackify/README.md). A second real app, keeper.sh, gave one false positive and one difference that its authors intend, but no defect.
 
 ## Limitations
 
@@ -162,4 +185,5 @@ Raw results, including failed and inconclusive runs, are in [`bench/results`](be
 
 ## Licence
 
-Not chosen yet. Until there is a `LICENSE` file, no permission to reuse the code is given.
+[MIT](LICENSE), © 2026 Niant Lohia. Built with [Claude Code](https://claude.com/claude-code). The apps used in the experiments keep their own licences. Their images are downloaded when an experiment runs and
+aren't part of this repository.

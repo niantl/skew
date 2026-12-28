@@ -5,6 +5,7 @@ edition = "2024"
 description = "Tests rolling deployments: finds wrong answers while two versions of an app share one database"
 repository = "https://github.com/niantl/skew"
 readme = "README.md"
+license = "MIT"
 publish = false
 
 [features]

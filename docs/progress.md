@@ -26,16 +26,16 @@ end of P10 is a technical gate, and its decision is signed by the owner. **P11 i
 | P4-T1 to T4 Schedules, orders, `skew plan` | verified | f24b8a6 | `evidence/p4/`, `evidence/p6/docker-rerun.txt` | not measured | not measured |
 | P5-T1 to T6 Rules, identities, judgement | verified | f24b8a6 | `evidence/p5/mutations.txt` (12 of 12 caught; first run 11) | not measured | not measured |
 | P6-T1 to T6 Explore, attribute, invariants, reports | verified | f24b8a6 to 258f77e | `evidence/p6/` | not measured | 48 min for both exhaustive checks |
-| P7-T1 Reference workload | partially verified: `customers` ran once in full, `orders` for 3 schedules | - | `evidence/p7/reference/` | not measured | 11 min |
+| P7-T1 Reference workload | verified: 5 full runs per app | 1cd3fc6 | `evidence/p7/reference-b1/` | not measured | 1 h 40 min |
 | P7-T2, T4 Workers, reuse, support services, login | verified | 1cd3fc6 | `evidence/p7/engine-b1/` | not measured | 65 min |
-| P7-T3 Measure and freeze | partially verified: 30 schedules before and after; five full runs not executed yet | - | `evidence/p7/scaling-30/` | not measured | not measured |
+| P7-T3 Measure and freeze | partially verified: 2 workers frozen; scaling measured with 30 schedules, not with full runs | 1cd3fc6 | `evidence/p7/scaling-30/` | not measured | not measured |
 | P8-T1 to T3 Runner, planted defects, controls | executed: 6 of 6 detected, 0 of 18 controls with a divergence | - | `../bench/results/2026-12-26-1cd3fc6/` | not measured | about 5 h |
 | P8-T4 Sealed defects | not done, needs `skew-sealed` from the owner | - | - | - | - |
 | P9-T1, T2 Historical cases | executed: 3 of 3 detected | - | `../bench/results/2026-12-26-1cd3fc6/`, `evidence/p9/historical-by-hand.txt` | not measured | 10 min |
 | P9-T3 Sample of real migrations | executed: 5 of 30 relevant | - | `../bench/protocol/sample.md` | not measured | - |
 | P9-T4 Baselines | partially: migration-safety-checker executed (8 of 9 detected); static verifier and app tests not executed | - | `../bench/results/baselines/` | not measured | 9 min |
-| P9-T5 Pilot apps | ackify executed in full, keeper.sh for 2 schedules, giga_agent blocked by memory | - | `evidence/p9/`, `../bench/protocol/pilot-log.md` | see pilot log | - |
-| P10 Checkpoint B | in progress, draft record says STOP on the available evidence | - | `evidence/checkpoint-b/decision.md` | - | - |
+| P9-T5 Pilot apps | executed: ackify and keeper.sh in full; giga_agent blocked by memory | - | `../bench/results/2026-12-26-1cd3fc6/`, `../bench/protocol/pilot-log.md` | see pilot log | 48 min |
+| P10 Checkpoint B | executed; the rule gives **STOP** on the available evidence; waiting for the owner's signature | - | `evidence/checkpoint-b/decision.md` | - | - |
 
 P1 acceptance: 20 sessions in a row left the computer's Docker resources unchanged (`evidence/p1/sessions-in-a-row.txt`).
 An earlier attempt stopped after 19, when WSL restarted (`sessions-in-a-row-interrupted.txt`).
@@ -53,7 +53,7 @@ Docker tests of P6: the complete run on 1a80677 had 2 failures (`docker-all-two-
    writes, doesn't exist yet.
 2. Closed: the test time limit that made one P1 run fail was corrected with approval (`test-integrity.md`).
 3. NOT VERIFIED: IPv6 isolation, native Linux, and the CI workflow on GitHub.
-4. Cloning and dropping a database is much slower than the plan assumed, which puts the 15-minute target at risk (R3, U3).
+4. Closed: cloning is slower than assumed, but the 15-minute target is met (9.5 and 9.8 min).
 5. WSL2 has 3.7 GiB of memory. That may limit parallel workers in P7.
 6. A session takes about a minute on this computer, most of it Docker starting containers. This puts the 15-minute target
    at risk.

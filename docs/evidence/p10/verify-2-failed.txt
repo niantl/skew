@@ -1,0 +1,22 @@
+commit 0f7c848, 2026-12-28T14:43:04+00:00, scripts/verify.sh --no-docker
+The Docker tests ran on 1cd3fc6 (docs/evidence/p7/engine-b1). Changes since then in src, tests, fixtures and Cargo files:
+(end of changes)
+PASS  governance files
+PASS  no fixture name in src/
+PASS  settings.json is valid JSON
+FAIL  shell scripts (shellcheck)
+      
+      In docs/evidence/p7/docker-costs-2.sh line 13:
+      for i in 1 2 3 4; do echo "wipe: $(ms docker exec --user 0 skewprof-r sh -c "$W") ms"; done
+      ^-^ SC2034 (warning): i appears unused. Verify use (or export if used externally).
+      
+      For more information:
+        https://www.shellcheck.net/wiki/SC2034 -- i appears unused. Verify use (or ...
+PASS  cargo fmt
+PASS  cargo clippy
+PASS  cargo test
+SKIP  docker tests: --no-docker
+
+6 passed, 1 failed, 1 skipped
+Skipped checks verified nothing.
+exit code 1

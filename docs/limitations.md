@@ -26,7 +26,9 @@ Known after P1:
 
 Known after P6:
 
-- Schedules run one at a time. Running several at once belongs to P7.
+- Containers are reused only for services that are marked read-only. For other apps a schedule takes about 20 to 45 s.
+- A delay that is the same in every rerun, such as a background job, can look like a divergence (seen with keeper.sh).
+- An intended difference between existing and new data is reported as a divergence until a rule allows it.
 - The factors of a divergence hold for one schedule of one scenario. Only one change at a time is tried, so two changes that
   each remove it alone are both reported, but a cause that needs two changes at once is not found.
 - Only the first 5 failures of a check get their factors, and at most 3 new positions of each transition are run. The report

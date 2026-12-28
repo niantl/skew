@@ -2581,6 +2581,148 @@
    "first_random_median": 3.0
   },
   {
+   "name": "keeper.scenario",
+   "set": "pilot",
+   "mechanism": null,
+   "exit_code": 1,
+   "result": null,
+   "counts": true,
+   "blocked": null,
+   "schedules": {
+    "complete": true,
+    "coverage": 1.0,
+    "executed": 42,
+    "inconclusive": 0,
+    "legal": 42,
+    "seed": null,
+    "stopped": null,
+    "valid": 42
+   },
+   "seconds": 1911.088006267,
+   "exhaustive": true,
+   "schedules_showing_it": 16,
+   "legal": 42,
+   "fixed": true,
+   "fixed_which": [
+    "FS1",
+    "FS3"
+   ],
+   "invariants": false,
+   "fixed_invariants": false,
+   "v1_until_stopped": true,
+   "v2_once_available": true,
+   "systematic": [
+    true,
+    true,
+    true
+   ],
+   "random": {
+    "1": [
+     true,
+     true,
+     true
+    ],
+    "10": [
+     true,
+     true,
+     true
+    ],
+    "11": [
+     true,
+     true,
+     true
+    ],
+    "12": [
+     true,
+     true,
+     true
+    ],
+    "13": [
+     true,
+     true,
+     true
+    ],
+    "14": [
+     true,
+     true,
+     true
+    ],
+    "15": [
+     true,
+     true,
+     true
+    ],
+    "16": [
+     true,
+     true,
+     true
+    ],
+    "17": [
+     true,
+     true,
+     true
+    ],
+    "18": [
+     true,
+     true,
+     true
+    ],
+    "19": [
+     true,
+     true,
+     true
+    ],
+    "2": [
+     true,
+     true,
+     true
+    ],
+    "20": [
+     true,
+     true,
+     true
+    ],
+    "3": [
+     true,
+     true,
+     true
+    ],
+    "4": [
+     true,
+     true,
+     true
+    ],
+    "5": [
+     true,
+     true,
+     true
+    ],
+    "6": [
+     true,
+     true,
+     true
+    ],
+    "7": [
+     true,
+     true,
+     true
+    ],
+    "8": [
+     true,
+     true,
+     true
+    ],
+    "9": [
+     true,
+     true,
+     true
+    ]
+   },
+   "first_systematic": 5,
+   "first_exhaustive": 27,
+   "first_random_median": 2.0
+  },
+  {
    "name": "login.scenario",
    "set": "control",
    "mechanism": null,

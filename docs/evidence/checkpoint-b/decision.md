@@ -1,4 +1,4 @@
-# Checkpoint B: decision record (DRAFT, threshold 7a pending)
+# Checkpoint B: decision record
 
 Engine `1cd3fc6` (tag `engine-b1`), protocol `protocol-v1`. Recompute the numbers of thresholds 3 to 6 with
 
@@ -16,7 +16,7 @@ so threshold 2 can't be judged, and GO and PROVISIONAL GO are not available. The
 | 5 | Exploration, part one: found only by exhaustive exploration | 2 | 0. The seven fixed schedules found all 9 | **fail** |
 | 5 | Exploration, part two: systematic against random order | not worse | 0.926 against a median of 0.907; found within 10%, 25%, 50%: 7, 9, 9 against 7, 8.5, 9 | pass |
 | 6 | Historical defects detected | 2 of 3 | 3 of 3 (29% to 100%), on Skew's first run on them | pass |
-| 7a | Reference workload | 15 min | pending | pending |
+| 7a | Reference workload, median of 5 | 15 min | `customers` 9.5 min (9.1 to 11.9), `orders` 9.8 min (8.3 to 10.5); all 303 schedules valid in every run | pass |
 | 7b | Pilot apps integrated within 8 hours each | 2 of 3 | 2 of 3: ackify (99 of 99 schedules valid) and keeper.sh (42 of 42). giga_agent is blocked by memory | pass |
 | 8 | Relevant migrations in the sample | 3 of 30, advisory | 5 of 30 (7% to 34%) | met |
 
@@ -58,7 +58,21 @@ All were reported as failures, none as a pass. The logs are in `docs/evidence/p1
 | 10% rerun of `partial-dual-write.faulty` | App starts took over 60 s, 3 of 21 valid; 1 of those 3 was inconclusive instead of a divergence, because its confirmation runs failed too | Run again: 21 of 21 the same |
 | Four shutdowns of the computer | The run in progress was lost | Continued |
 
-**Repeatability:** a random 10% of the schedules was run again for every fixture and for ackify. All completed reruns gave the same findings. keeper.sh was not rerun.
+**Repeatability:** a random 10% of the schedules was run again for every fixture and both pilot apps, 501 in total. All completed reruns gave the same findings.
+
+## Performance
+
+4 processors, 3.8 GB of memory in WSL2 (about 1.4 GB free), Docker 29.9.3, 2 workers, images built before. Evidence: `docs/evidence/p7/`.
+
+| Workload | Before P7 | After |
+|---|---|---|
+| 30 schedules of `customers`, one run each | 751 s | 163 s with 1 worker, 190 s with 2, 237 s with 3 |
+| 303 schedules | not measured | 9.5 min and 9.8 min |
+| 2,116 schedules, stopped after 15 min | not measured | 518 run (24%) |
+
+The gain comes from reusing read-only containers (ADR 012). Other services get new containers: keeper.sh took 32 min for 42 schedules.
+The scaling to 1, 2 and 3 workers was measured with 30 schedules, not with five full runs each, as the plan asks.
+Finding, confirming and explaining divergences makes the faulty fixtures 6% to 27% slower than their corrected versions (one run each).
 
 ## Deviations from the protocol
 

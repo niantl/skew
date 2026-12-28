@@ -1,0 +1,18 @@
+2026-12-28. The test and src/run/reuse.rs as committed, then with a wipe that kills nothing and claims that nothing is alive.
+== unchanged
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 177 filtered out; finished in 104.40s
+ src/run/reuse.rs | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+--- a/src/run/reuse.rs
++++ b/src/run/reuse.rs
+-    case $state in Z*|X*) zombies=$((zombies + 1)) ;; *) alive="$alive $n" ;; esac
++    case $state in Z*|X*) zombies=$((zombies + 1)) ;; *) ;; esac
+-while kill -9 -1 2>/dev/null; left; [ -n "$alive" ] && [ $tries -lt 40 ]; do tries=$((tries + 1)); sleep 0.05; done
++while left; [ -n "$alive" ] && [ $tries -lt 40 ]; do tries=$((tries + 1)); sleep 0.05; done
+== mutant: kills nothing and claims that nothing is alive
+thread 'run::session::docker_tests::nothing_is_left_for_the_next_process' (817) panicked at src/run/session.rs:1016:9:
+assertion `left == right` failed: sleep and this shell
+  left: (Some(0), "3")
+ right: (Some(0), "2")
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 177 filtered out; finished in 54.64s
+error: test failed, to rerun pass `--lib`

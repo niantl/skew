@@ -1,0 +1,14 @@
+commit 3d5eae3, 2026-12-28T16:05:13+00:00
+1.3.11 is running
+   Dana.Reed@Example.test -> 201 {'data': {'email': 'Dana.Reed@Example.test', 'message': 'Expected signer added successfully'}}
+docker compose up -d, with the image of 1.3.12
+   1798473932.37 die ackify-migrate
+   1798473933.31 start ackify-ce
+   1798473949.53 die ackify-ce
+   1798473951.19 start ackify-migrate
+the client, before the first error: 211 rounds; after it: 0 rounds
+   first error: none
+   last round:  1798473948.41 again 201 new 201 Signer.211@Example.test
+   new signers accepted after the first error: 0
+expected_signers after the update: 213 in lower case, 0 with capitals
+no address with capitals was left behind

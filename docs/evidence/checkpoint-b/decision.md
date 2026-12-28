@@ -5,7 +5,7 @@ Engine `1cd3fc6` (tag `engine-b1`), protocol `protocol-v1`. Recompute the number
     python3 bench/analysis/score.py bench/results/2026-12-26-1cd3fc6
 
 **Result of the rule in 23.3 on the available evidence: STOP** (thresholds 4 and 5 both fail). The private `skew-sealed` set doesn't exist,
-so threshold 2 can't be judged, and GO and PROVISIONAL GO are not available. The owner signs the decision.
+so threshold 2 can't be judged, and GO and PROVISIONAL GO are not available.
 
 | # | Threshold | Needed for GO | Measured | Result |
 |---|---|---|---|---|
@@ -80,4 +80,12 @@ Finding, confirming and explaining divergences makes the faulty fixtures 6% to 2
 - The scoring script counted `undefined-order` as a control. `expected.md` says it never counts. Corrected after the results were known; it lowers the count.
 - The rerun script first showed a rerun without any answer as "0 different". Corrected; such reruns are repeated.
 
-Signed by the owner: ____________________
+## Decision
+
+**STOP, accepted by the owner in writing on 2026-12-28**, under the original criteria and on the available evidence. No threshold was changed.
+
+- The research hypothesis, that exploring the orders of a rollout finds defects which simpler methods miss, was **not** supported: 0 of 9 defects needed
+  exhaustive exploration, and 1 of 9 was missed by the existing tool.
+- Thresholds 2 and 3 stay undecided. They are neither passed nor failed.
+- STOP ends the research roadmap: P11 to P16 will not be carried out as planned. The owner separately authorized a limited phase that finishes the
+  existing software for publication. That phase changes no result in this record.

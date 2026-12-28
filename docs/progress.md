@@ -1,7 +1,9 @@
 # Progress
 
-**Approved phases: P7 to P10** (authorized by the owner on 2026-12-25; P2 to P6 and Checkpoint A are accepted). Checkpoint B at the
-end of P10 is a technical gate, and its decision is signed by the owner. **P11 is not approved.**
+**Checkpoint B: STOP**, accepted by the owner on 2026-12-28 (`evidence/checkpoint-b/decision.md`). P11 to P16 are not carried out.
+
+**Approved phase: finalization (F)**, a limited phase to finish the existing software for publication: decision record, ackify report, CLI and error
+messages, quick start, README, demonstration, CI and licensing, checks before publication. No new architecture, no new evaluation campaign.
 
 | Task | Status | Commit | Evidence | Active time | Machine time |
 |---|---|---|---|---|---|
@@ -35,7 +37,7 @@ end of P10 is a technical gate, and its decision is signed by the owner. **P11 i
 | P9-T3 Sample of real migrations | executed: 5 of 30 relevant | - | `../bench/protocol/sample.md` | not measured | - |
 | P9-T4 Baselines | partially: migration-safety-checker executed (8 of 9 detected); static verifier and app tests not executed | - | `../bench/results/baselines/` | not measured | 9 min |
 | P9-T5 Pilot apps | executed: ackify and keeper.sh in full; giga_agent blocked by memory | - | `../bench/results/2026-12-26-1cd3fc6/`, `../bench/protocol/pilot-log.md` | see pilot log | 48 min |
-| P10 Checkpoint B | executed; the rule gives **STOP** on the available evidence; waiting for the owner's signature | - | `evidence/checkpoint-b/decision.md` | - | - |
+| P10 Checkpoint B | executed; the rule gives **STOP** on the available evidence; accepted by the owner on 2026-12-28 | - | `evidence/checkpoint-b/decision.md` | - | - |
 
 P1 acceptance: 20 sessions in a row left the computer's Docker resources unchanged (`evidence/p1/sessions-in-a-row.txt`).
 An earlier attempt stopped after 19, when WSL restarted (`sessions-in-a-row-interrupted.txt`).

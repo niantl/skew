@@ -167,6 +167,7 @@ how it caught the one defect that the other tool missed: the example above.
 - A delay that is the same in every run, such as a background job, can look like a divergence.
 - IPv6 isolation, native Linux and the GitHub Actions workflow are **not verified**.
 - **Only use Skew with code you trust.** Building an image runs its Dockerfile. Skew is not a sandbox for hostile code.
+- Private details in the saved evidence were [redacted before publication](docs/evidence/REDACTION.md). No result was changed.
 
 More in [docs/limitations.md](docs/limitations.md).
 

@@ -49,7 +49,9 @@ def serves(schedule, version):
 def counts_as_control(report):
     """The coverage rule of 23.2: stable references, and at least 95% of the runs valid."""
     runs = report["schedules"]
-    return not report["blocked"] and not report["invalid_reference"] and runs["valid"] >= 0.95 * runs["legal"]
+    notes = [g["finding"].get("note") or "" for g in report["other"]]
+    unstable = report["blocked"] or report["invalid_reference"] or any(n.startswith("identical reference runs disagree") for n in notes)
+    return not unstable and runs["valid"] >= 0.95 * runs["legal"]
 
 
 def fixture(report, orders):

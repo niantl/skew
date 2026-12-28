@@ -1,0 +1,72 @@
+23:45 suite
+00:50 historical
+historical.service-templates: exit code 1, None, 44 of 44 valid, 8 confirmed, 253 s
+historical.parallel-builds: exit code 1, None, 22 of 22 valid, 2 confirmed, 166 s
+historical.markdown-cache: exit code 1, None, 22 of 22 valid, 4 confirmed, 143 s
+01:00 planted, controls
+address.corrected: exit code 0, NO_VIOLATION_FOUND, 60 of 60 valid, 0 confirmed, 1102 s
+address.faulty: exit code 1, None, 60 of 60 valid, 2 confirmed, 1327 s
+planted.late-backfill.corrected: exit code 0, NO_VIOLATION_FOUND, 204 of 204 valid, 0 confirmed, 467 s
+planted.late-backfill.faulty: exit code 1, None, 204 of 204 valid, 6 confirmed, 592 s
+planted.name-split.corrected: exit code 0, NO_VIOLATION_FOUND, 204 of 204 valid, 0 confirmed, 481 s
+planted.name-split.faulty: exit code 1, None, 204 of 204 valid, 3 confirmed, 508 s
+planted.partial-dual-write.corrected: exit code 0, NO_VIOLATION_FOUND, 204 of 204 valid, 0 confirmed, 469 s
+planted.partial-dual-write.faulty: exit code 1, None, 204 of 204 valid, 3 confirmed, 567 s
+planted.price-units.corrected: exit code 0, NO_VIOLATION_FOUND, 204 of 204 valid, 0 confirmed, 455 s
+planted.price-units.faulty: exit code 1, None, 204 of 204 valid, 6 confirmed, 521 s
+04:08 suite
+04:09 baseline tool
+{"fixture": "known-example", "twin": "faulty", "outcome": "detected", "exit_code": 1, "seconds": 36}
+{"fixture": "known-example", "twin": "corrected", "outcome": "not_detected", "exit_code": 0, "seconds": 29}
+{"fixture": "address", "twin": "faulty", "outcome": "detected", "exit_code": 1, "seconds": 30}
+{"fixture": "address", "twin": "corrected", "outcome": "not_detected", "exit_code": 0, "seconds": 36}
+{"fixture": "partial-dual-write", "twin": "faulty", "outcome": "detected", "exit_code": 1, "seconds": 46}
+{"fixture": "partial-dual-write", "twin": "corrected", "outcome": "not_detected", "exit_code": 0, "seconds": 28}
+{"fixture": "name-split", "twin": "faulty", "outcome": "detected", "exit_code": 1, "seconds": 31}
+{"fixture": "name-split", "twin": "corrected", "outcome": "not_detected", "exit_code": 0, "seconds": 28}
+{"fixture": "status-default", "twin": "faulty", "outcome": "detected", "exit_code": 1, "seconds": 27}
+{"fixture": "status-default", "twin": "corrected", "outcome": "not_detected", "exit_code": 0, "seconds": 26}
+{"fixture": "late-backfill", "twin": "faulty", "outcome": "not_detected", "exit_code": 0, "seconds": 30}
+{"fixture": "late-backfill", "twin": "corrected", "outcome": "not_detected", "exit_code": 0, "seconds": 32}
+{"fixture": "price-units", "twin": "faulty", "outcome": "detected", "exit_code": 1, "seconds": 38}
+{"fixture": "price-units", "twin": "corrected", "outcome": "not_detected", "exit_code": 0, "seconds": 49}
+{"fixture": "service-templates", "twin": "faulty", "outcome": "detected", "exit_code": 1, "seconds": 29}
+{"fixture": "parallel-builds", "twin": "faulty", "outcome": "detected", "exit_code": 1, "seconds": 23}
+{"fixture": "markdown-cache", "twin": "faulty", "outcome": "detected", "exit_code": 1, "seconds": 32}
+04:18 historical
+historical.service-templates: done before
+historical.parallel-builds: done before
+historical.markdown-cache: done before
+04:18 planted, controls
+address.corrected: done before
+address.faulty: done before
+planted.late-backfill.corrected: done before
+planted.late-backfill.faulty: done before
+planted.name-split.corrected: done before
+planted.name-split.faulty: done before
+planted.partial-dual-write.corrected: done before
+planted.partial-dual-write.faulty: done before
+planted.price-units.corrected: done before
+planted.price-units.faulty: done before
+planted.status-default.corrected: exit code 0, NO_VIOLATION_FOUND, 204 of 204 valid, 0 confirmed, 687 s
+planted.status-default.faulty: exit code 1, None, 204 of 204 valid, 4 confirmed, 782 s
+changes.batched-backfill: exit code 0, NO_VIOLATION_FOUND, 204 of 204 valid, 0 confirmed, 658 s
+changes.decimal-notation: exit code 0, NO_VIOLATION_FOUND, 204 of 204 valid, 0 confirmed, 903 s
+changes.declared-rounding: NO REPORT, exit code 4
+error: removing (skew-60a1dd13-db, skew-60a1dd13-fwd-db, skew-60a1dd13-fwd-v1, skew-60a1dd13-fwd-v2, skew-60a1dd13-probe, skew-60a1dd13-wait-cmd-declared_rounding_v1, skew-60a1dd13-wait-app-v1, skew-60a1dd13-wait-cmd-declared_rounding_v2, skew-60a1dd13-wait-app-v2): no result after 60s
+
+changes.new-field: exit code 0, NO_VIOLATION_FOUND, 204 of 204 valid, 0 confirmed, 1050 s
+changes.nullable-column: exit code 2, None, 204 of 204 valid, 0 confirmed, 1177 s
+changes.random-token: NO REPORT, exit code 4
+error: removing (skew-f75e84ca-db, skew-f75e84ca-fwd-db, skew-f75e84ca-fwd-v1, skew-f75e84ca-fwd-v2, skew-f75e84ca-probe, skew-f75e84ca-wait-cmd-random_token_v1, skew-f75e84ca-wait-app-v1, skew-f75e84ca-wait-cmd-random_token_v2, skew-f75e84ca-wait-app-v2): Error response from daemon: removal of container skew-f75e84ca-wait-cmd-random_token_v2 is already in progress
+
+changes.random-uuid: NO REPORT, exit code 4
+error: removing (skew-105a5dc7-db, skew-105a5dc7-fwd-db, skew-105a5dc7-fwd-v1, skew-105a5dc7-fwd-v2, skew-105a5dc7-probe, skew-105a5dc7-wait-cmd-random_uuid_v1, skew-105a5dc7-wait-app-v1, skew-105a5dc7-wait-cmd-random_uuid_v2, skew-105a5dc7-wait-app-v2): Error response from daemon: removal of container skew-105a5dc7-wait-cmd-random_uuid_v2 is already in progress
+
+changes.renamed-field: exit code 0, NO_VIOLATION_FOUND, 204 of 204 valid, 0 confirmed, 1031 s
+changes.text-id: exit code 2, None, 204 of 204 valid, 0 confirmed, 1046 s
+changes.timestamps: exit code 0, NO_VIOLATION_FOUND, 204 of 204 valid, 0 confirmed, 661 s
+changes.undefined-order: exit code 2, None, 204 of 204 valid, 0 confirmed, 616 s
+changes.unordered-list: exit code 0, NO_VIOLATION_FOUND, 204 of 204 valid, 0 confirmed, 672 s
+login.scenario: exit code 0, NO_VIOLATION_FOUND, 4 of 4 valid, 0 confirmed, 212 s
+08:04 keeper

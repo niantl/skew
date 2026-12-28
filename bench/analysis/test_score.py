@@ -21,7 +21,7 @@ def report(showing, confirmed=True, valid=8, blocked=None, kind=s.COMPARISON):
     ]
     schedules = {"legal": 8, "valid": valid}
     groups = [{"finding": finding}] if confirmed else []
-    return {"runs": runs, "confirmed": groups, "schedules": schedules, "blocked": blocked, "invalid_reference": False}
+    return {"runs": runs, "confirmed": groups, "schedules": schedules, "blocked": blocked, "invalid_reference": False, "other": []}
 
 
 class Score(unittest.TestCase):
@@ -59,6 +59,10 @@ class Score(unittest.TestCase):
         self.assertTrue(s.counts_as_control(report(set())))
         self.assertFalse(s.counts_as_control(report(set(), blocked="instability")))
         self.assertFalse(s.counts_as_control(report(set(), valid=7)))
+        notes = {"identical reference runs disagree here; if": False, "seen again in only 0 of 3 reruns of this schedule": True}
+        for note, counts in notes.items():
+            other = [{"finding": {"class": "INCONCLUSIVE", "note": note}}]
+            self.assertEqual(s.counts_as_control({**report(set()), "other": other}), counts)
 
     def test_intervals_of_the_protocol(self):
         rounded = [[round(x, 2) for x in s.interval(*a)] for a in ((10, 12), (5, 6), (1, 24), (3, 30))]

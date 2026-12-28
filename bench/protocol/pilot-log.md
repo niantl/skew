@@ -15,3 +15,4 @@ has tried, so there is no estimate in hours that could be relied on.
 | ackify | | 21:46 | Signing key, CSRF answer, 10 rules for times and random values |
 | keeper.sh | 21:52 | | First run |
 | keeper.sh | | 22:12 | Includes a 1 GB download per image; 18 rules. One false positive: a background job fills in fields, and a rollout step gives it time |
+| keeper.sh | 12:36 | 12:43 | Full run read: 42 of 42 valid, 2 confirmed divergences, which the app intends |

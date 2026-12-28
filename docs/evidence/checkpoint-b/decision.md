@@ -1,4 +1,4 @@
-# Checkpoint B: decision record (DRAFT, thresholds 7a and 7b pending)
+# Checkpoint B: decision record (DRAFT, threshold 7a pending)
 
 Engine `1cd3fc6` (tag `engine-b1`), protocol `protocol-v1`. Recompute the numbers of thresholds 3 to 6 with
 
@@ -17,7 +17,7 @@ so threshold 2 can't be judged, and GO and PROVISIONAL GO are not available. The
 | 5 | Exploration, part two: systematic against random order | not worse | 0.926 against a median of 0.907; found within 10%, 25%, 50%: 7, 9, 9 against 7, 8.5, 9 | pass |
 | 6 | Historical defects detected | 2 of 3 | 3 of 3 (29% to 100%), on Skew's first run on them | pass |
 | 7a | Reference workload | 15 min | pending | pending |
-| 7b | Pilot apps integrated | 2 of 3 | ackify yes, giga_agent blocked, keeper.sh pending | pending |
+| 7b | Pilot apps integrated within 8 hours each | 2 of 3 | 2 of 3: ackify (99 of 99 schedules valid) and keeper.sh (42 of 42). giga_agent is blocked by memory | pass |
 | 8 | Relevant migrations in the sample | 3 of 30, advisory | 5 of 30 (7% to 34%) | met |
 
 ## What could still change the result
@@ -39,6 +39,9 @@ the baseline tool misses, with a second mechanism among them.
 
 - **False positive:** the first run of keeper.sh (`docs/evidence/p9/keeper-first-run.txt`). A background job fills in fields, and a rollout step gives it time to
   finish. The delay is the same each time, so 3 reruns don't reveal it. Rules for these fields were added afterwards.
+- **Intended change reported as a divergence:** the full run of keeper.sh, 2 confirmed findings (1 is downstream), 3 of 3 reruns each. Its migration switches meeting links
+  off for calendars that exist already; new calendars follow another setting. The project has a test for this
+  (`existing-calendars-keep-meeting-links-off`), so it is no defect. `expected.md` predicted no divergence and was wrong; it stays as it is.
 - **Miss:** ackify 1.3.11 answers 500 when it adds a signer again after the migration. This was confirmed by hand
   (`docs/evidence/p9/ackify-by-hand.txt`). The scenario doesn't send that request, so Skew can't see it.
 - **Inconclusive:** `undefined-order` as intended; 1 of 204 schedules of `nullable-column` (a connection timed out in a migration, seen in 0 of 3 reruns).
@@ -50,12 +53,12 @@ All were reported as failures, none as a pass. The logs are in `docs/evidence/p1
 | Run | What happened | Then |
 |---|---|---|
 | `declared-rounding`, `random-token`, `random-uuid` | Removing containers failed (60 s limit, or already in progress) | Run again, clean |
-| keeper.sh | PostgreSQL was not reachable in time | pending |
-| 10% rerun of `name-split.faulty` | A setup request got no answer in time, 0 of 21 run | pending |
-| 10% rerun of `partial-dual-write.faulty` | App starts took over 60 s, 3 of 21 valid; 1 of those 3 was inconclusive instead of a divergence, because its confirmation runs failed too | pending |
-| Three shutdowns of the computer | The run in progress was lost | Continued |
+| keeper.sh | PostgreSQL was not reachable in time | Run again, 42 of 42 valid |
+| 10% rerun of `name-split.faulty` | A setup request got no answer in time, 0 of 21 run | Run again: 21 of 21 the same |
+| 10% rerun of `partial-dual-write.faulty` | App starts took over 60 s, 3 of 21 valid; 1 of those 3 was inconclusive instead of a divergence, because its confirmation runs failed too | Run again: 21 of 21 the same |
+| Four shutdowns of the computer | The run in progress was lost | Continued |
 
-**Repeatability:** a random 10% of the schedules was run again. No other completed rerun showed a difference.
+**Repeatability:** a random 10% of the schedules was run again for every fixture and for ackify. All completed reruns gave the same findings. keeper.sh was not rerun.
 
 ## Deviations from the protocol
 

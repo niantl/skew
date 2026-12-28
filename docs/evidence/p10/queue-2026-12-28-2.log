@@ -1,0 +1,61 @@
+10:29 suite
+10:30 baseline tool
+known-example: done before
+known-example: done before
+address: done before
+address: done before
+partial-dual-write: done before
+partial-dual-write: done before
+name-split: done before
+name-split: done before
+status-default: done before
+status-default: done before
+late-backfill: done before
+late-backfill: done before
+price-units: done before
+price-units: done before
+service-templates: done before
+parallel-builds: done before
+markdown-cache: done before
+10:31 historical
+historical.service-templates: done before
+historical.parallel-builds: done before
+historical.markdown-cache: done before
+10:31 planted, controls
+address.corrected: done before
+address.faulty: done before
+planted.late-backfill.corrected: done before
+planted.late-backfill.faulty: done before
+planted.name-split.corrected: done before
+planted.name-split.faulty: done before
+planted.partial-dual-write.corrected: done before
+planted.partial-dual-write.faulty: done before
+planted.price-units.corrected: done before
+planted.price-units.faulty: done before
+planted.status-default.corrected: done before
+planted.status-default.faulty: done before
+changes.batched-backfill: done before
+changes.decimal-notation: done before
+changes.declared-rounding: done before
+changes.new-field: done before
+changes.nullable-column: done before
+changes.random-token: done before
+changes.random-uuid: done before
+changes.renamed-field: done before
+changes.text-id: done before
+changes.timestamps: done before
+changes.undefined-order: done before
+changes.unordered-list: done before
+login.scenario: done before
+10:31 rerun of 10%
+planted.name-split.faulty: 21 run again, 0 different
+planted.partial-dual-write.faulty: 21 run again, 0 different
+planted.status-default.faulty: 21 run again, 0 different
+10:41 keeper
+keeper.scenario: exit code 1, None, 42 of 42 valid, 2 confirmed, 1911 s
+11:14 ackify
+ackify.scenario: done before
+11:14 reference
+customers.scenario.w2.1.json 549 s NO_VIOLATION_FOUND 
+customers.scenario.w2.2.json 568 s NO_VIOLATION_FOUND 
+customers.scenario.w2.3.json 558 s NO_VIOLATION_FOUND 

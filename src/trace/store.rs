@@ -15,10 +15,10 @@ pub const TOTAL_LIMIT: u64 = 1 << 30;
 
 #[derive(Debug, thiserror::Error)]
 pub enum StoreError {
-    #[error("{}: {source}", path.display())]
+    #[error("{}: {cause}", path.display())]
     Io {
         path: PathBuf,
-        source: std::io::Error,
+        cause: std::io::Error,
     },
     #[error("{}: {problem}", path.display())]
     Format { path: PathBuf, problem: String },
@@ -47,9 +47,9 @@ impl Store {
             .recursive(true)
             .mode(0o700)
             .create(dir)
-            .map_err(|source| StoreError::Io {
+            .map_err(|cause| StoreError::Io {
                 path: dir.into(),
-                source,
+                cause,
             })?;
         Ok(Store {
             dir: dir.into(),
@@ -62,9 +62,9 @@ impl Store {
     pub fn save(&mut self, trace: &Trace) -> Result<PathBuf, StoreError> {
         self.count += 1;
         let path = self.dir.join(format!("{:05}.json", self.count));
-        let io = |source| StoreError::Io {
+        let io = |cause| StoreError::Io {
             path: path.clone(),
-            source,
+            cause,
         };
         let mut value = serde_json::to_value(trace).map_err(|e| io(e.into()))?;
         let redacted = redact::redact(&mut value, &trace.secrets);
@@ -102,9 +102,9 @@ pub fn load(path: &Path) -> Result<Trace, StoreError> {
         path: path.into(),
         problem,
     };
-    let bytes = fs::read(path).map_err(|source| StoreError::Io {
+    let bytes = fs::read(path).map_err(|cause| StoreError::Io {
         path: path.into(),
-        source,
+        cause,
     })?;
     let file: File = serde_json::from_slice(&bytes).map_err(|e| wrong(e.to_string()))?;
     if file.skew_trace != FORMAT {

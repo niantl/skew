@@ -120,3 +120,61 @@ fn no_source_file_contains_the_forbidden_word() {
         ))) > 10
     );
 }
+
+fn stderr_of(command: &mut Command) -> String {
+    let output = command.output().unwrap();
+    String::from_utf8_lossy(&output.stderr).into_owned()
+}
+
+#[test]
+fn a_missing_file_is_explained_once() {
+    let text = stderr_of(
+        Command::cargo_bin("skew")
+            .unwrap()
+            .args(["check", "nofile.yaml"]),
+    );
+    assert!(text.contains("cannot read nofile.yaml"), "{text}");
+    assert_eq!(text.matches("No such file").count(), 1, "{text}");
+}
+
+#[test]
+fn missing_or_stopped_docker_comes_with_a_hint() {
+    let dir = tempfile::tempdir().unwrap();
+    let scenario = fixture("dev/address/faulty.yaml");
+    let check = |path: &std::path::Path| {
+        let mut skew = Command::cargo_bin("skew").unwrap();
+        skew.args(["check", &scenario, "--max-schedules", "1"])
+            .current_dir(&dir)
+            .env("PATH", path);
+        skew.output().unwrap()
+    };
+    let says = |output: &std::process::Output, hint: &str| {
+        let text = String::from_utf8_lossy(&output.stderr);
+        assert_eq!(output.status.code(), Some(4), "{text}");
+        assert!(text.contains(hint), "{text}");
+    };
+    says(&check(dir.path()), "hint: install Docker");
+
+    let docker = dir.path().join("docker");
+    let script = "#!/bin/sh\necho 'Cannot connect to the Docker daemon at x' >&2\nexit 1\n";
+    std::fs::write(&docker, script).unwrap();
+    std::fs::set_permissions(&docker, std::fs::Permissions::from_mode(0o755)).unwrap();
+    says(&check(dir.path()), "hint: start Docker");
+}
+
+#[test]
+fn a_reader_that_stops_early_is_no_crash() {
+    let mut skew = std::process::Command::new(env!("CARGO_BIN_EXE_skew"))
+        .args([
+            "plan",
+            "--all",
+            &fixture("dev/planted/late-backfill.faulty.yaml"),
+        ])
+        .stdout(std::process::Stdio::piped())
+        .stderr(std::process::Stdio::piped())
+        .spawn()
+        .unwrap();
+    drop(skew.stdout.take());
+    let output = skew.wait_with_output().unwrap();
+    assert_eq!(String::from_utf8_lossy(&output.stderr), "");
+}

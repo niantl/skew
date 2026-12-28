@@ -12,10 +12,10 @@ const MAX_FILE: u64 = 1 << 20;
 
 #[derive(Debug, thiserror::Error)]
 pub enum ScenarioError {
-    #[error("cannot read {}: {source}", path.display())]
+    #[error("cannot read {}: {cause}", path.display())]
     Read {
         path: PathBuf,
-        source: std::io::Error,
+        cause: std::io::Error,
     },
     #[error("{} is larger than 1 MiB", .0.display())]
     TooLarge(PathBuf),
@@ -85,9 +85,9 @@ enum Kind {
 
 /// Reads and checks a scenario. Nothing is started or created.
 pub fn load(path: &Path) -> Result<Scenario, ScenarioError> {
-    let unreadable = |path: &Path, source| ScenarioError::Read {
+    let unreadable = |path: &Path, cause| ScenarioError::Read {
         path: path.into(),
-        source,
+        cause,
     };
     let path = path.canonicalize().map_err(|e| unreadable(path, e))?;
     if let Some(warning) = windows_mount_warning(&path) {
@@ -147,9 +147,9 @@ fn parse<T: serde::de::DeserializeOwned>(path: &Path) -> Result<T, ScenarioError
     let mut text = String::new();
     std::fs::File::open(path)
         .and_then(|f| f.take(MAX_FILE + 1).read_to_string(&mut text))
-        .map_err(|source| ScenarioError::Read {
+        .map_err(|cause| ScenarioError::Read {
             path: path.into(),
-            source,
+            cause,
         })?;
     if text.len() as u64 > MAX_FILE {
         return Err(ScenarioError::TooLarge(path.into()));

@@ -1,0 +1,73 @@
+An order has a note. The rollout moves notes from the column `note` to the column `comment`:
+start the new version, copy the old notes ("backfill"), stop the old version.
+A customer changes their note after the new version starts and before the backfill runs.
+
+1. The faulty backfill copies every old note, also over the new one.
+
+starting containers; the first run also downloads and builds images
+[  58 s] running each version alone, for comparison
+[  90 s] running 1 schedules
+[  93 s] divergence found; running it again to confirm and explain it
+time clone: 12 times, median 144 ms, total 2002 ms
+time drop: 12 times, median 140 ms, total 1807 ms
+time finish: 1 times, median 13546 ms, total 13546 ms
+time migrate: 10 times, median 437 ms, total 5454 ms
+time ready: 17 times, median 409 ms, total 6609 ms
+time remove: 12 times, median 165 ms, total 2038 ms
+time request: 60 times, median 10 ms, total 750 ms
+time session: 1 times, median 55818 ms, total 55818 ms
+time start: 17 times, median 1 ms, total 6556 ms
+time stop: 5 times, median 163 ms, total 797 ms
+time template: 2 times, median 4816 ms, total 13147 ms
+BEHAVIORAL_DIVERGENCE
+  read-order@v2 $.note value refs_agree
+  expected: "call before"
+  actual:   "leave at door"
+  this value was sent by: create-order
+  schedule: Schedule(Complete): !expand !start_v2 change-note@v2 !backfill !stop_v1 read-order@v2 change-item@v2
+  evidence: the same failure in 3 of 3 reruns, and in 1 of 1 schedules
+BEHAVIORAL_DIVERGENCE (downstream of an earlier divergence)
+  change-item@v2 $.note value refs_agree
+  expected: "call before"
+  actual:   "leave at door"
+  this value was sent by: create-order
+  schedule: Schedule(Complete): !expand !start_v2 change-note@v2 !backfill !stop_v1 read-order@v2 change-item@v2
+  evidence: the same failure in 3 of 3 reruns, and in 1 of 1 schedules
+BEHAVIORAL_DIVERGENCE (downstream of an earlier divergence)
+  final-read@v2 $.note value refs_agree
+  expected: "call before"
+  actual:   "leave at door"
+  this value was sent by: create-order
+  schedule: Schedule(Complete): !expand !start_v2 change-note@v2 !backfill !stop_v1 read-order@v2 change-item@v2
+  evidence: the same failure in 3 of 3 reruns, and in 1 of 1 schedules
+schedules: 1 of 1 legal ones run (100%), 1 valid, 0 inconclusive; 3 extra runs to confirm and explain
+time: 115 s in total, 58 s of it setup, first finding after 93 s
+full report: .skew/runs/141f9f1d/report.json
+run it again with: skew replay .skew/runs/141f9f1d/finding-1.json
+run it again with: skew replay .skew/runs/141f9f1d/finding-2.json
+run it again with: skew replay .skew/runs/141f9f1d/finding-3.json
+
+The customer wrote "call before" and got their old note back. That is the divergence above (exit code 1).
+
+2. The corrected backfill copies a note only where the new column is still empty.
+
+starting containers; the first run also downloads and builds images
+[  29 s] running each version alone, for comparison
+[  57 s] running 1 schedules
+time clone: 9 times, median 146 ms, total 1355 ms
+time drop: 9 times, median 148 ms, total 1807 ms
+time finish: 1 times, median 13437 ms, total 13437 ms
+time migrate: 4 times, median 526 ms, total 2301 ms
+time ready: 11 times, median 451 ms, total 4854 ms
+time remove: 9 times, median 170 ms, total 1907 ms
+time request: 45 times, median 9 ms, total 474 ms
+time session: 1 times, median 29323 ms, total 29323 ms
+time start: 11 times, median 1 ms, total 6233 ms
+time stop: 2 times, median 153 ms, total 315 ms
+time template: 2 times, median 4333 ms, total 9581 ms
+NO_VIOLATION_FOUND
+schedules: 1 of 1 legal ones run (100%), 1 valid, 0 inconclusive; 0 extra runs to confirm and explain
+time: 74 s in total, 29 s of it setup
+full report: .skew/runs/0400fd7b/report.json
+
+Same order of steps, no divergence (exit code 0).

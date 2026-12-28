@@ -69,6 +69,7 @@ enum Command {
 
 #[derive(clap::Args)]
 struct CheckArgs {
+    /// The scenario file.
     scenario: PathBuf,
     /// Run only this one, for example "!expand !start_v2 update-address@v1 !stop_v1".
     #[arg(long, conflicts_with_all = ["max_schedules", "order", "seed"])]
@@ -82,6 +83,7 @@ struct CheckArgs {
     /// Gives the same random order again.
     #[arg(long, default_value_t = 1)]
     seed: u64,
+    /// Run at most this many schedules.
     #[arg(long, value_parser = clap::value_parser!(u32).range(1..))]
     max_schedules: Option<u32>,
     /// Start no new schedule after this many minutes.
@@ -98,7 +100,29 @@ struct CheckArgs {
     no_attribution: bool,
 }
 
+/// What to do about the two most common problems.
+fn hint(problem: &str) -> Option<&'static str> {
+    let has = |text| problem.contains(text);
+    if has("program not found: docker") {
+        Some("install Docker with the Compose plugin; `docker compose version` must work here")
+    } else if has("Cannot connect to the Docker daemon")
+        || has("failed to connect to the docker API")
+    {
+        Some("start Docker, and try again when `docker info` works")
+    } else {
+        None
+    }
+}
+
 pub fn main() -> i32 {
+    // `skew plan --all | head` closes the pipe early. The run still ends and cleans up, but without a crash message.
+    let default = std::panic::take_hook();
+    std::panic::set_hook(Box::new(move |info| {
+        let text = info.payload().downcast_ref::<String>();
+        if !text.is_some_and(|t| t.starts_with("failed printing to stdout")) {
+            default(info);
+        }
+    }));
     let cli = match Cli::try_parse() {
         Ok(cli) => cli,
         Err(e) => {
@@ -109,7 +133,11 @@ pub fn main() -> i32 {
     match run(cli.command) {
         Ok(code) => code,
         Err(e) => {
-            eprintln!("error: {e:#}");
+            let problem = format!("{e:#}");
+            eprintln!("error: {problem}");
+            if let Some(hint) = hint(&problem) {
+                eprintln!("hint: {hint}");
+            }
             let forbidden = e
                 .downcast_ref::<ComposeError>()
                 .is_some_and(|e| !matches!(e, ComposeError::Harness(_)));
@@ -240,6 +268,7 @@ fn check(args: &CheckArgs) -> anyhow::Result<i32> {
     let workers = args
         .workers
         .map_or_else(|| pool::default_workers(&s, most), |n| n as usize);
+    eprintln!("starting containers; the first run also downloads and builds images");
     let mut runner = runner(&s, workers)?;
     let setup = started.elapsed();
     let experiment = Experiment::run(&mut runner, &s, plans, &options);
@@ -318,8 +347,8 @@ fn show_orders(path: &Path) -> anyhow::Result<i32> {
 }
 
 fn show_plan(path: &Path, all: bool) -> anyhow::Result<i32> {
-    /// Measured on the owner's laptop: 60 schedules in 1,266 s, see docs/evidence/p6/corrected.txt.
-    const SECONDS_EACH: usize = 21;
+    /// Measured on one laptop with read-only apps (docs/evidence/p7/reference-b1) and with others (docs/evidence/p6/corrected.txt).
+    const SECONDS_EACH: [usize; 2] = [2, 21];
     const FIRST: usize = 5;
     let s = scenario::load(path)?;
     let mut total = 0;
@@ -334,9 +363,10 @@ fn show_plan(path: &Path, all: bool) -> anyhow::Result<i32> {
         }
         total += plans.len();
     }
+    let minutes = SECONDS_EACH.map(|each| 1 + (total * each).div_ceil(60));
     println!(
-        "{total} schedules in total, roughly {} minutes at {SECONDS_EACH} s each",
-        (total * SECONDS_EACH).div_ceil(60)
+        "{total} schedules in total: roughly {} minutes if all apps have `read_only: true` in the Compose file, otherwise {}",
+        minutes[0], minutes[1]
     );
     println!("by hand one might test:");
     for (name, plan) in fixed(&s) {

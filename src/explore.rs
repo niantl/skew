@@ -32,6 +32,8 @@ pub const ATTENTION: i32 = 2;
 pub const INVALID: i32 = 3;
 pub const HARNESS_FAILURE: i32 = 4;
 
+const PROGRESS_EVERY: Duration = Duration::from_secs(20);
+
 pub struct Judged {
     pub trace: Trace,
     pub judgement: Judgement,
@@ -46,6 +48,13 @@ pub struct Options {
     /// No new schedule or intervention starts after this long.
     pub max_time: Option<Duration>,
     pub attribute: bool,
+}
+
+impl Options {
+    /// Says on stderr what a long run is doing. The report goes to stdout.
+    fn progress(&self, what: &str) {
+        eprintln!("[{:4} s] {what}", self.started.elapsed().as_secs());
+    }
 }
 
 /// All schedules with the same failure identity. It was seen again in every one of three reruns.
@@ -106,6 +115,7 @@ impl Experiment {
             deadline: o.max_time.map(|t| o.started + t),
             ..Experiment::default()
         };
+        o.progress("running each version alone, for comparison");
         let references: Vec<RunPlan> = [plan::r1(s), plan::r2(s)]
             .iter()
             .flat_map(|p| vec![p.clone(); REPEATS])
@@ -144,6 +154,8 @@ impl Experiment {
         let mut unusable = None;
         if e.has_time() {
             let mut in_a_row = 0;
+            o.progress(&format!("running {most} schedules"));
+            let mut last = Instant::now();
             exec.execute_all(s, &plans[..most], &mut |trace| {
                 let judged = e.judge(trace, s);
                 if e.first_finding.is_none() && !failures(&judged).is_empty() {
@@ -156,6 +168,10 @@ impl Experiment {
                     unusable = Some((judged.trace.plan.clone(), why.clone()));
                 }
                 e.schedules.push(judged);
+                if last.elapsed() > PROGRESS_EVERY {
+                    last = Instant::now();
+                    o.progress(&format!("{} of {most} schedules done", e.schedules.len()));
+                }
                 e.stopped.is_none() && unusable.is_none() && e.has_time()
             });
         }
@@ -166,6 +182,9 @@ impl Experiment {
                 true => format!("the limit of {most} schedules was reached"),
                 false => "the time limit was reached".into(),
             });
+        }
+        if e.schedules.iter().any(|j| !failures(j).is_empty()) {
+            o.progress("divergence found; running it again to confirm and explain it");
         }
         for n in 0..e.schedules.len() {
             e.confirm(exec, s, n);

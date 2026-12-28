@@ -35,7 +35,7 @@ Known after P6:
   says what was not tested.
 - The probe check compares the tables right after the answer. A change that an app makes later is missed.
 - Database rows are shown, not judged, and at most 1,000 rows of each table are read.
-- A schedule in which a migration fails is reported as a harness failure (exit code 4) if the migration works without traffic.
-  It could also be a real fault of the rollout.
+
+- A migration that fails only after traffic is reported as a divergence if it fails again in 3 of 3 reruns (ADR 013).
 - Rules are checked against small examples and generated data, not yet against real apps.
 - `skew plan` estimates its time from measurements on one laptop.

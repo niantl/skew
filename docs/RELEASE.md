@@ -19,4 +19,4 @@ Release, source only (a compiled program would need the licence texts of its dep
 
 ackify:
 
-- [ ] Owner: approve the text in [ISSUE.md](evidence/ackify/ISSUE.md). Post it only after the push, because it links to this repository, and check for a newer release or report first
+- [x] Reported on 2026-12-29 as [issue 32](https://github.com/kOlapsis/ackify/issues/32), after a last check for newer releases and duplicates

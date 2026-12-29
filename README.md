@@ -148,15 +148,16 @@ defects, which helped it.
 Skew works differently in two ways. It takes its expectations from the versions themselves, so you write requests and not expected values. And it places requests *between* the steps, which is
 how it caught the one defect that the other tool missed: the example above.
 
-## Case study: ackify
+## Real-world finding: ackify
 
 [ackify](https://github.com/kolapsis/ackify) records who has read a document. Its maintainers made e-mail addresses case-insensitive in 1.3.12, after
 [a user's report](https://github.com/kolapsis/ackify/issues/28). We ran that real update, 1.3.11 to 1.3.12, with the published images.
 
 - **Found by Skew:** if 1.3.11 keeps running after the migration, it still stores `Sam.Hill@…` with capitals, and 1.3.12 then shows a list of signers that it never shows alone.
   The requests had been written after reading the migration, so this was a targeted test.
-- **Found afterwards by hand:** 1.3.12 can't add such a signer again. It answers 500 until somebody corrects the row. Skew missed this, because its requests didn't include that case.
-- **Not affected:** the documented update with `docker compose up -d`, which stops the old version before the migration.
+- **Found afterwards by hand:** 1.3.12 can't add such a signer again and answers with HTTP 500. Skew missed this, because its requests didn't include that case.
+- **Not affected:** the documented update with `docker compose up -d`, which stops the old version before the migration. ackify doesn't describe rolling updates as supported.
+- **Reported** on 2026-12-29 as [ackify issue #32](https://github.com/kOlapsis/ackify/issues/32). This is our report; the maintainers have not confirmed it.
 
 [Evidence and details](docs/evidence/ackify/README.md). A second real app, keeper.sh, gave one false positive and one difference that its authors intend, but no defect.
 

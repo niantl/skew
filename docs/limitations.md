@@ -4,7 +4,9 @@ Limits of the approach itself are in section 33 of the plan.
 
 Known after P0:
 
-- **IPv6 isolation, native Linux and the CI workflow on GitHub are NOT VERIFIED.**
+- **IPv6 isolation and macOS are NOT VERIFIED.**
+- **Native Linux is partially verified.** The [CI workflow on GitHub](https://github.com/niantl/skew/actions/runs/52493292468) passed on Ubuntu 24.04 on 2026-12-29, with the
+  demonstration. The full Docker suite and the separate network experiments ran only in WSL2 with Docker Desktop.
 - A plain `--internal` network still lets containers reach the Docker VM through the bridge gateway (ADR 007).
 - Isolation was tested over IPv4 and TCP, on one computer, with Docker Desktop.
 - An isolated app can still reach every other container on its own network, including PostgreSQL.

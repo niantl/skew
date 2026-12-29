@@ -42,7 +42,7 @@ messages, quick start, README, demonstration, CI and licensing, checks before pu
 | F-T2 ackify investigated, report drafted | verified by hand; not sent | - | `evidence/ackify/` | not measured | 5 min |
 | F-T3 CLI messages, progress, estimate | verified: 214 of 214 tests, with Docker | 8c41442 | `evidence/finalize/suite/` | not measured | 72 min |
 | F-T4 to F-T6 Quick start, README, demonstration | verified on this computer: install from a fresh clone, demonstration | - | `evidence/finalize/demo.txt` | not measured | 7 min |
-| F-T7 CI, licence, release preparation | partially verified: the workflow passes a linter but never ran on GitHub; MIT licence added | - | `RELEASE.md` | not measured | - |
+| F-T7 CI, licence, release preparation | verified: the workflow passed on GitHub, with the demonstration ([run](https://github.com/niantl/skew/actions/runs/52493292468)) | - | `RELEASE.md` | not measured | - |
 
 P1 acceptance: 20 sessions in a row left the computer's Docker resources unchanged (`evidence/p1/sessions-in-a-row.txt`).
 An earlier attempt stopped after 19, when WSL restarted (`sessions-in-a-row-interrupted.txt`).
@@ -59,12 +59,12 @@ Docker tests of P6: the complete run on 1a80677 had 2 failures (`docker-all-two-
 1. The owner answered the three "defend" questions in conversation on 2026-12-25. `docs/learning/P0.md`, which the owner
    writes, doesn't exist yet.
 2. Closed: the test time limit that made one P1 run fail was corrected with approval (`test-integrity.md`).
-3. NOT VERIFIED: IPv6 isolation, native Linux, and the CI workflow on GitHub.
+3. NOT VERIFIED: IPv6 isolation, macOS, and the full Docker suite on native Linux. CI on GitHub covers the checks and the demonstration.
 4. Closed: cloning is slower than assumed, but the 15-minute target is met (9.5 and 9.8 min).
 5. WSL2 has 3.7 GiB of memory. That may limit parallel workers in P7.
 6. Closed: a session still takes about a minute to start, which the measured 15-minute target includes.
 7. The development computer often shuts down without warning. Long measurements must therefore be able to continue after a restart.
 8. P4 to P6 are one commit instead of one per task, because they were written together and share types.
 9. Nobody but their author has reviewed P2 to P6.
-10. The finalization isn't published. Open: whether to send the ackify report (`RELEASE.md`).
+10. Published on 2026-12-29. Open: whether to send the ackify report (`RELEASE.md`).
 11. The evaluated engine is `engine-b1` (1cd3fc6). Later changes touch messages, progress output and the time estimate, not how schedules run or are compared.

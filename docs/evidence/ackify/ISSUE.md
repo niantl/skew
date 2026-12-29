@@ -33,7 +33,7 @@ ERROR:  duplicate key value violates unique constraint "idx_expected_signers_doc
 ### Cause
 
 `AddExpected` lower-cases the address and then uses `ON CONFLICT (doc_id, email) DO NOTHING`. The stored row is `Sam.Hill@…`, so that clause doesn't match it, and the new
-unique index on `(doc_id, LOWER(email))` rejects the insert.
+unique index on `(doc_id, LOWER(email))` rejects the insert. The clause is still the same on the main branch (`3272fd5`).
 
 ### Possible fix
 

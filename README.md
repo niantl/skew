@@ -31,7 +31,7 @@ together gave wrong results. Three of them are rebuilt here as small apps.
 ## Quick start
 
 You need Docker with the Compose plugin (developed with Docker 29.9 and Compose 5.7; older versions are untested), [rustup](https://rustup.rs) and a C linker (`build-essential` on Ubuntu). Developed on Ubuntu in WSL2 with Docker Desktop.
-**Native Linux and macOS have not been tested.**
+On native Linux, [CI](https://github.com/niantl/skew/actions) runs the checks and the demonstration, but not the full Docker suite. **macOS has not been tested.**
 
 ```bash
 git clone https://github.com/niantl/skew.git && cd skew
@@ -165,7 +165,7 @@ how it caught the one defect that the other tool missed: the example above.
 - Only HTTP and PostgreSQL. Requests are sent one after another, so races between simultaneous requests are not found.
 - A divergence is evidence, not proof of a bug. Intended differences are reported until a rule allows them.
 - A delay that is the same in every run, such as a background job, can look like a divergence.
-- IPv6 isolation, native Linux and the GitHub Actions workflow are **not verified**.
+- IPv6 isolation and macOS are **not verified**. Native Linux is **partially verified**: the demonstration passes there, but the full Docker suite only ran in WSL2.
 - **Only use Skew with code you trust.** Building an image runs its Dockerfile. Skew is not a sandbox for hostile code.
 - Private details in the saved evidence were [redacted before publication](docs/evidence/REDACTION.md). No result was changed.
 
